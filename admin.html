@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel administratora — ASTROBLOG ADAMA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 14px;background:#071426;color:#eaf2ff;font:16px/1.6 Arial,sans-serif}
+main{max-width:900px;margin:auto}section,.item{background:#10233d;border:1px solid #31577f;border-radius:12px;padding:18px;margin:16px 0}
+h1,h2{color:#9bcfff}label{display:block;margin:10px 0 5px}input{width:100%;padding:11px;border-radius:7px;border:1px solid #55799d;background:#07182c;color:white}
+button{padding:9px 14px;margin:8px 8px 0 0;border:0;border-radius:7px;background:#2878c7;color:white;font-weight:bold;cursor:pointer}
+button.reject{background:#8c3947}button:disabled{opacity:.6}.muted{color:#b9cce3}.item p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body><main>
+<h1>Panel administratora</h1>
+<p class="muted">Zaloguj się kontem administratora Supabase. Nie udostępniaj nikomu hasła.</p>
+<section id="login-box">
+<label for="email">E-mail administratora</label><input id="email" type="email" autocomplete="username">
+<label for="password">Hasło</label><input id="password" type="password" autocomplete="current-password">
+<button id="login">Zaloguj się</button><p id="login-status" role="status"></p>
+</section>
+<section id="panel" hidden>
+<p id="who"></p><button id="refresh">Odśwież</button><button id="logout">Wyloguj</button>
+<h2>Komentarze oczekujące</h2><div id="pending"></div>
+<h2>Opublikowane</h2><div id="approved"></div>
+<h2>Odrzucone</h2><div id="rejected"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const url=window.SUPABASE_URL,key=window.SUPABASE_ANON_KEY;
+ if(!url||!key||url.includes("WSTAW_TUTAJ")||key.includes("WSTAW_TUTAJ")){
+   $("login-status").textContent="Najpierw skonfiguruj supabase-config.js.";
+   $("login").disabled=true;return;
+ }
+ const db=window.supabase.createClient(url,key);
+ async function showPanel(){
+   const {data:{user}}=await db.auth.getUser();
+   if(!user){$("login-box").hidden=false;$("panel").hidden=true;return;}
+   const {data:role,error:roleError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+   if(roleError||!role){$("login-status").textContent="To konto nie ma uprawnień administratora.";await db.auth.signOut();return;}
+   $("login-box").hidden=true;$("panel").hidden=false;$("who").textContent="Zalogowano jako "+user.email;
+   await loadAll();
+ }
+ async function loadAll(){
+   ["pending","approved","rejected"].forEach(id=>$(id).textContent="Ładowanie…");
+   const {data,error}=await db.from("comments").select("id,nickname,body,article_slug,status,created_at").order("created_at",{ascending:false}).limit(300);
+   if(error){$("pending").textContent="Błąd pobierania: "+error.message;return;}
+   ["pending","approved","rejected"].forEach(id=>{
+     const root=$(id);root.replaceChildren();
+     const rows=(data||[]).filter(x=>x.status===id);
+     if(!rows.length){root.textContent="Brak komentarzy.";return;}
+     rows.forEach(item=>{
+       const card=document.createElement("article");card.className="item";
+       const meta=document.createElement("p");meta.className="muted";
+       meta.textContent=item.nickname+" · "+item.article_slug+" · "+new Date(item.created_at).toLocaleString("pl-PL");
+       const body=document.createElement("p");body.textContent=item.body;card.append(meta,body);
+       if(id!=="approved"){const b=document.createElement("button");b.textContent="Zatwierdź";b.onclick=()=>setStatus(item.id,"approved");card.append(b);}
+       if(id!=="rejected"){const b=document.createElement("button");b.className="reject";b.textContent="Odrzuć";b.onclick=()=>setStatus(item.id,"rejected");card.append(b);}
+       if(id!=="pending"){const b=document.createElement("button");b.textContent="Przenieś do oczekujących";b.onclick=()=>setStatus(item.id,"pending");card.append(b);}
+       root.append(card);
+     });
+   });
+ }
+ async function setStatus(id,status){const {error}=await db.from("comments").update({status}).eq("id",id);if(error)alert("Nie udało się zmienić statusu komentarza.");else await loadAll();}
+ $("login").onclick=async()=>{ $("login-status").textContent="Logowanie…";const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("login-status").textContent=error?"Logowanie nie powiodło się. Sprawdź dane.":"";if(!error)await showPanel();};
+ $("logout").onclick=async()=>{await db.auth.signOut();$("login-box").hidden=false;$("panel").hidden=true;};
+ $("refresh").onclick=loadAll;
+ db.auth.getSession().then(showPanel);
+})();
+</script></body></html>

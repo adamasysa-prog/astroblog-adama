@@ -1,0 +1,44 @@
+ASTROBLOG ADAMA — KOMENTARZE
+
+CO ZAWIERA PACZKA
+- index.html, betelgeza.html, teoria-ciemno-skutkowa.html — strony bloga z dodanym miejscem na komentarze
+- style.css — dotychczasowy arkusz stylów, skopiowany bez zmian
+- comments.js — obsługa komentarzy
+- supabase-config.js — miejsce na publiczną konfigurację Supabase
+- admin.html — panel do zatwierdzania komentarzy
+
+WAŻNE — KONFIGURACJA Z RODZICEM/OPIEKUNEM
+1. W Supabase otwórz Project Settings → API (albo sekcję API Keys).
+2. Skopiuj Project URL oraz publishable key (w starszym widoku może nazywać się anon/public key).
+3. W pliku supabase-config.js zastąp:
+   WSTAW_TUTAJ_PROJECT_URL
+   WSTAW_TUTAJ_PUBLISHABLE_LUB_ANON_KEY
+   właściwymi wartościami.
+4. NIGDY nie używaj klucza service_role/secret ani hasła do bazy w plikach strony.
+5. Otwórz admin.html po opublikowaniu, zaloguj się kontem administratora Supabase.
+   Administrator musi być wpisany do tabeli public.admin_users.
+
+WYMAGANE W BAZIE
+Tabela public.comments powinna mieć kolumny:
+id, nickname, body, status, created_at, article_slug.
+RLS i polityki powinny pozwalać:
+- anonimowo dodawać wyłącznie komentarze ze statusem pending,
+- anonimowo czytać wyłącznie zatwierdzone komentarze,
+- administratorowi czytać wszystkie i zmieniać status,
+- nie pozwalać anonimowym osobom zmieniać ani usuwać komentarzy.
+
+Ważne: kolumna article_slug została dodana w SQL w poprzednim etapie. Wartości stron:
+- index
+- betelgeza
+- teoria-ciemno-skutkowa
+
+BEZPIECZEŃSTWO I MODERACJA
+- Ten panel nie udostępnia haseł administratora.
+- Treść komentarzy jest wyświetlana jako zwykły tekst, nie jako HTML.
+- Formularz ma proste zabezpieczenie honeypot i minutową przerwę w tej samej karcie przeglądarki. To ograniczenie podstawowe, nie pełna ochrona przed spamem.
+- Przed szerokim udostępnieniem formularza rodzic/opiekun powinien dodać serwerową ochronę antyspamową, np. CAPTCHA/Turnstile weryfikowaną po stronie serwera lub funkcję pośredniczącą. Nie umieszczaj sekretów w JavaScript.
+- Komentarze powinny być moderowane; nie publikuj danych osobowych, adresów, numerów telefonu ani innych prywatnych informacji.
+
+JAK WGRAC
+Po skonfigurowaniu pliku supabase-config.js wgraj do głównego folderu repozytorium wszystkie pliki z paczki, zastępując stare wersje trzech plików HTML i zachowując style.css. Dodaj też comments.js, supabase-config.js oraz admin.html.
+Nie usuwaj istniejących plików graficznych ani innych zasobów repozytorium.

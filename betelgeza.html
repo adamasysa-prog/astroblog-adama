@@ -33,6 +33,44 @@ footer{text-align:center;padding:22px;color:#9eb4d1;background:#08182b;border-to
 <figure><img src="https://www.eso.org/public/archives/images/screen/eso1001a.jpg" alt="Gwiazdozbiór Oriona na nocnym niebie"><figcaption>Gwiazdozbiór Oriona. Betelgeza jest jego jasną, czerwonawą gwiazdą. Zdjęcie: ESO.</figcaption></figure>
 <section class="facts"><h2>Betelgeza – najważniejsze fakty</h2><ul><li><strong>Rodzaj:</strong> czerwony nadolbrzym</li><li><strong>Gwiazdozbiór:</strong> Orion</li><li><strong>Kolor:</strong> pomarańczowoczerwony</li><li><strong>Odległość:</strong> około 500–600 lat świetlnych (szacunek)</li><li><strong>Przyszłość:</strong> prawdopodobnie zakończy życie jako supernowa</li></ul></section>
 <p><strong>Ciekawostka:</strong> Światło Betelgezy potrzebuje setek lat, aby dotrzeć do Ziemi. Kiedy patrzymy na tę gwiazdę, widzimy ją taką, jaka była w przeszłości.</p>
+
+<style>
+.comments-area{max-width:900px;margin:26px auto;padding:22px;background:rgba(13,31,57,.96);border:1px solid #347fc2;border-radius:14px;color:#eaf2ff}
+.comments-area h2,.comments-area h3{color:#9bcfff;margin-top:0}
+.comments-area label{display:block;margin:12px 0 5px;font-weight:bold}
+.comments-area input,.comments-area textarea{width:100%;padding:11px;border:1px solid #52769b;border-radius:8px;background:#07182c;color:#fff;font:inherit}
+.comments-area textarea{min-height:110px;resize:vertical}
+.comments-area button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#2878c7;color:white;font-weight:bold;font-size:1rem;cursor:pointer}
+.comments-area button:disabled{opacity:.6;cursor:wait}
+.comment-card{padding:13px 15px;margin:12px 0;background:rgba(35,65,101,.65);border:1px solid #345477;border-radius:10px;overflow-wrap:anywhere}
+.comment-card p{white-space:pre-wrap;margin:8px 0 0}
+.comment-meta{color:#b6cce6;font-size:.88rem}
+.comment-status{min-height:1.5em;color:#b9d8ff}
+.comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}
+</style>
+
+<section class="comments-area" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">💬 Komentarze</h2>
+  <p>Możesz podzielić się pytaniem lub przemyśleniem. Komentarz pojawi się po zatwierdzeniu przez administratora.</p>
+  <form class="comment-form" data-article="betelgeza">
+    <label for="comment-nickname-betelgeza">Pseudonim (do 24 znaków)</label>
+    <input id="comment-nickname-betelgeza" name="nickname" maxlength="24" required autocomplete="nickname">
+    <label for="comment-body-betelgeza">Treść komentarza (do 1000 znaków)</label>
+    <textarea id="comment-body-betelgeza" name="body" maxlength="1000" required></textarea>
+    <div class="comment-trap" aria-hidden="true">
+      <label>Nie wypełniaj tego pola <input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <button type="submit">Wyślij komentarz</button>
+    <p class="comment-status" role="status" aria-live="polite"></p>
+  </form>
+  <h3>Opublikowane komentarze</h3>
+  <div class="comments-list" aria-live="polite"><p>Ładowanie komentarzy…</p></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="comments.js"></script>
+
 <a class="back" href="index.html">← Wróć na stronę główną</a>
 </main><footer>© 2026 ASTROBLOG ADAMA • Kosmos jest pełen tajemnic</footer>
 </body></html>
