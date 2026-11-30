@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustaw nowe hasło — ASTROBLOG ADAMA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:28px 14px;background:#071426;color:#eaf2ff;font:16px/1.6 Arial,sans-serif}
+main{max-width:520px;margin:7vh auto;background:#10233d;border:1px solid #31577f;border-radius:12px;padding:22px}
+h1{color:#9bcfff}label{display:block;margin:14px 0 5px}input{width:100%;padding:11px;border-radius:7px;border:1px solid #55799d;background:#07182c;color:white}
+button{padding:10px 15px;margin-top:16px;border:0;border-radius:7px;background:#2878c7;color:white;font-weight:bold;cursor:pointer}
+</style></head>
+<body><main>
+<h1>Ustaw nowe hasło</h1>
+<p>Wpisz nowe hasło do konta administratora.</p>
+<label for="password">Nowe hasło</label><input id="password" type="password" autocomplete="new-password" minlength="8">
+<label for="confirm">Powtórz nowe hasło</label><input id="confirm" type="password" autocomplete="new-password" minlength="8">
+<button id="save">Zapisz nowe hasło</button>
+<p id="status" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(async()=>{
+ const status=document.getElementById("status"),save=document.getElementById("save");
+ const url=window.SUPABASE_URL,key=window.SUPABASE_ANON_KEY;
+ if(!url||!key||url.includes("WSTAW_TUTAJ")||key.includes("WSTAW_TUTAJ")){
+   status.textContent="Brak konfiguracji Supabase. Poproś opiekuna o sprawdzenie supabase-config.js.";save.disabled=true;return;
+ }
+ const db=window.supabase.createClient(url,key);
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){status.textContent="Link resetujący jest nieprawidłowy, wygasł albo został już użyty. Wróć do panelu administratora i poproś o nowy link.";save.disabled=true;return;}
+ save.onclick=async()=>{
+   const p=document.getElementById("password").value,c=document.getElementById("confirm").value;
+   if(p.length<8){status.textContent="Hasło musi mieć co najmniej 8 znaków.";return;}
+   if(p!==c){status.textContent="Hasła nie są takie same.";return;}
+   save.disabled=true;status.textContent="Zapisywanie…";
+   const {error}=await db.auth.updateUser({password:p});
+   if(error){status.textContent="Nie udało się zmienić hasła: "+error.message;save.disabled=false;return;}
+   status.textContent="Hasło zostało zmienione. Możesz przejść do panelu administratora i się zalogować.";
+   await db.auth.signOut();
+ };
+})();
+</script></body></html>

@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel administratora — ASTROBLOG ADAMA</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;padding:24px 14px;background:#071426;color:#eaf2ff;font:16px/1.6 Arial,sans-serif}
 main{max-width:900px;margin:auto}section,.item{background:#10233d;border:1px solid #31577f;border-radius:12px;padding:18px;margin:16px 0}
@@ -19,7 +16,9 @@ button.reject{background:#8c3947}button:disabled{opacity:.6}.muted{color:#b9cce3
 <section id="login-box">
 <label for="email">E-mail administratora</label><input id="email" type="email" autocomplete="username">
 <label for="password">Hasło</label><input id="password" type="password" autocomplete="current-password">
-<button id="login">Zaloguj się</button><p id="login-status" role="status"></p>
+<button id="login">Zaloguj się</button>
+<button id="forgot" type="button">Wyślij link do ustawienia nowego hasła</button>
+<p id="login-status" role="status"></p>
 </section>
 <section id="panel" hidden>
 <p id="who"></p><button id="refresh">Odśwież</button><button id="logout">Wyloguj</button>
@@ -28,7 +27,7 @@ button.reject{background:#8c3947}button:disabled{opacity:.6}.muted{color:#b9cce3
 <h2>Odrzucone</h2><div id="rejected"></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script>
 (() => {
@@ -36,7 +35,7 @@ button.reject{background:#8c3947}button:disabled{opacity:.6}.muted{color:#b9cce3
  const url=window.SUPABASE_URL,key=window.SUPABASE_ANON_KEY;
  if(!url||!key||url.includes("WSTAW_TUTAJ")||key.includes("WSTAW_TUTAJ")){
    $("login-status").textContent="Najpierw skonfiguruj supabase-config.js.";
-   $("login").disabled=true;return;
+   $("login").disabled=true;$("forgot").disabled=true;return;
  }
  const db=window.supabase.createClient(url,key);
  async function showPanel(){
@@ -69,6 +68,14 @@ button.reject{background:#8c3947}button:disabled{opacity:.6}.muted{color:#b9cce3
  }
  async function setStatus(id,status){const {error}=await db.from("comments").update({status}).eq("id",id);if(error)alert("Nie udało się zmienić statusu komentarza.");else await loadAll();}
  $("login").onclick=async()=>{ $("login-status").textContent="Logowanie…";const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("login-status").textContent=error?"Logowanie nie powiodło się. Sprawdź dane.":"";if(!error)await showPanel();};
+ $("forgot").onclick=async()=>{
+   const email=$("email").value.trim();
+   if(!email){$("login-status").textContent="Najpierw wpisz adres e-mail administratora.";return;}
+   $("login-status").textContent="Wysyłanie linku…";
+   const redirectTo=window.location.origin+window.location.pathname.replace(/[^/]*$/,"")+"reset-hasla.html";
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+   $("login-status").textContent=error?"Nie udało się wysłać linku: "+error.message:"Jeśli konto istnieje, wysłaliśmy wiadomość z linkiem do ustawienia nowego hasła.";
+ };
  $("logout").onclick=async()=>{await db.auth.signOut();$("login-box").hidden=false;$("panel").hidden=true;};
  $("refresh").onclick=loadAll;
  db.auth.getSession().then(showPanel);
