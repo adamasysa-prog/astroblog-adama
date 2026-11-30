@@ -7,13 +7,12 @@ CO ZAWIERA PACZKA
 - supabase-config.js — miejsce na publiczną konfigurację Supabase
 - admin.html — panel do zatwierdzania komentarzy
 
-WAŻNE — KONFIGURACJA Z RODZICEM/OPIEKUNEM
+KONFIGURACJA SUPABASE (już uzupełniona w supabase-config.js)
 1. W Supabase otwórz Project Settings → API (albo sekcję API Keys).
 2. Skopiuj Project URL oraz publishable key (w starszym widoku może nazywać się anon/public key).
-3. W pliku supabase-config.js zastąp:
-   WSTAW_TUTAJ_PROJECT_URL
-   WSTAW_TUTAJ_PUBLISHABLE_LUB_ANON_KEY
-   właściwymi wartościami.
+3. W pliku supabase-config.js wpisz je jako SUPABASE_URL i SUPABASE_ANON_KEY.
+   Project URL ma wyglądać tak: https://TWOJ-PROJEKT.supabase.co
+   (BEZ końcówki /rest/v1/ — biblioteka dodaje ją sama).
 4. NIGDY nie używaj klucza service_role/secret ani hasła do bazy w plikach strony.
 5. Otwórz admin.html po opublikowaniu, zaloguj się kontem administratora Supabase.
    Administrator musi być wpisany do tabeli public.admin_users.
