@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* GWIEŹDZISTE TŁO */
     body {
       background-color: #030817;
       background-image:
@@ -143,12 +142,169 @@
       padding: 22px;
     }
 
+    /* GŁÓWNY QUIZ ASTRONOMICZNY */
+
+    #astro-quiz {
+      background: rgba(13, 23, 49, 0.97);
+      border: 1px solid #398fe0;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 40px 0;
+      color: #f3f5ff;
+      box-shadow: 0 0 25px rgba(50, 120, 220, 0.2);
+    }
+
+    #astro-quiz h2 {
+      color: #75c7ff;
+      text-align: center;
+      font-size: 28px;
+      margin-top: 0;
+    }
+
+    #astro-quiz .quiz-intro {
+      text-align: center;
+      line-height: 1.7;
+      color: #d0dcf5;
+    }
+
+    #astro-quiz .quiz-progress {
+      text-align: center;
+      color: #a9c5ff;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    #astro-quiz .quiz-track {
+      height: 8px;
+      background: #263656;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0 24px;
+    }
+
+    #astro-quiz .quiz-track-fill {
+      height: 100%;
+      background: #83aaff;
+      transition: width .25s;
+    }
+
+    #astro-quiz .quiz-question {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      margin: 20px 0;
+    }
+
+    #astro-quiz .quiz-answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    #astro-quiz .quiz-answer {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #536b9d;
+      border-radius: 10px;
+      background: #202e50;
+      color: white;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #astro-quiz .quiz-answer:hover:not(:disabled) {
+      background: #304777;
+      border-color: #a9c5ff;
+    }
+
+    #astro-quiz .quiz-answer:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    #astro-quiz .quiz-answer.correct {
+      background: #174b39;
+      border-color: #54d6a0;
+    }
+
+    #astro-quiz .quiz-answer.incorrect {
+      background: #572b39;
+      border-color: #ff8296;
+    }
+
+    #astro-quiz .quiz-feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(100, 130, 190, .16);
+      line-height: 1.6;
+    }
+
+    #astro-quiz .quiz-button {
+      display: block;
+      margin: 24px auto 0;
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 10px;
+      background: #83aaff;
+      color: #101b35;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #astro-quiz .quiz-button:hover {
+      background: #b1caff;
+    }
+
+    #astro-quiz .quiz-result {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    #astro-quiz .quiz-score {
+      color: #b9d5ff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    #astro-quiz .quiz-message {
+      line-height: 1.7;
+      color: #dce6ff;
+    }
+
+    #astro-quiz .quiz-error {
+      color: #ffb4c0;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    #astro-quiz .quiz-loading {
+      text-align: center;
+      color: #b9d5ff;
+      padding: 25px 0;
+    }
+
     footer {
       background: rgba(5, 17, 39, 0.95);
       text-align: center;
       padding: 20px;
       margin-top: 40px;
       border-top: 1px solid #24466f;
+    }
+
+    @media (max-width: 600px) {
+      #astro-quiz {
+        padding: 18px;
+      }
+
+      #astro-quiz h2 {
+        font-size: 1.6rem;
+      }
+
+      #astro-quiz .quiz-question {
+        font-size: 1.1rem;
+      }
     }
   </style>
 </head>
@@ -163,6 +319,7 @@
       <a href="#teoria">Moja teoria</a>
       <a href="teleskopy-dla-poczatkujacych.html">Teleskopy</a>
       <a href="kometa-halleya.html">Kometa Halleya</a>
+      <a href="#astro-quiz">Quiz astronomiczny</a>
       <a href="#onas">O mnie</a>
     </nav>
   </header>
@@ -187,6 +344,7 @@
             <p>Olbrzymie skupiska gwiazd, gazu i pyłu kosmicznego.</p>
           </div>
         </div>
+
         <div class="card">
           <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=700"
                alt="Gwiazdy na nocnym niebie">
@@ -195,6 +353,7 @@
             <p>Gorące kule gazu świecące w ogromnej przestrzeni kosmicznej.</p>
           </div>
         </div>
+
         <div class="card">
           <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=700"
                alt="Ziemia widziana z kosmosu">
@@ -231,12 +390,13 @@
         Dowiedz się, dlaczego zmienia jasność, jak wielka jest
         i co może się z nią wydarzyć w przyszłości.
       </p>
-      <a href="betelgeza.html" class="article-button">
+      <a href="betelgeza.html"
+         class="article-button"
+         data-quiz-source>
         Czytaj artykuł o Betelgezie →
       </a>
     </section>
 
-    <!-- WEJŚCIE DO TEORII CIEMNO-SKUTKOWEJ -->
     <section id="teoria" class="article-card">
       <h2>🌌 Teoria Ciemno-Skutkowa – mój pomysł na powstawanie Wszechświata</h2>
       <p>
@@ -255,12 +415,13 @@
         Chcesz rozpocząć obserwacje nieba? Dowiedz się, na co zwrócić uwagę
         przy wyborze pierwszego teleskopu i jak rozpocząć swoją kosmiczną przygodę.
       </p>
-      <a href="teleskopy-dla-poczatkujacych.html" class="article-button">
+      <a href="teleskopy-dla-poczatkujacych.html"
+         class="article-button"
+         data-quiz-source>
         Czytaj artykuł o teleskopach →
       </a>
     </section>
 
-    <!-- NOWY ARTYKUŁ: KOMETA HALLEYA -->
     <section id="kometa-halleya" class="article-card">
       <h2>☄️ Kometa Halleya – słynna kometa powracająca co około 76 lat</h2>
       <p>
@@ -272,9 +433,24 @@
         Sprawdź również, kiedy kometa Halleya ponownie pojawi się
         na naszym niebie.
       </p>
-      <a href="kometa-halleya.html" class="article-button">
+      <a href="kometa-halleya.html"
+         class="article-button"
+         data-quiz-source>
         Czytaj artykuł o komecie Halleya →
       </a>
+    </section>
+
+    <!-- JEDEN WSPÓLNY QUIZ -->
+    <section id="astro-quiz" aria-label="Wielki quiz astronomiczny">
+      <h2>🧠 Wielki Quiz Astronomiczny</h2>
+      <p class="quiz-intro">
+        Sprawdź swoją wiedzę o kosmosie!
+        Pytania pochodzą z artykułów o teleskopach,
+        Betelgezie i komecie Halleya.
+      </p>
+      <p class="quiz-loading">
+        Przygotowujemy kosmiczne pytania...
+      </p>
     </section>
 
     <section id="onas" class="about">
@@ -428,6 +604,7 @@
   <script src="supabase-config.js"></script>
   <script src="comments.js"></script>
   <script src="music.js"></script>
+  <script src="quiz.js" defer></script>
 
   <footer>
     <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
@@ -435,3 +612,4 @@
   </footer>
 </body>
 </html>
+```
