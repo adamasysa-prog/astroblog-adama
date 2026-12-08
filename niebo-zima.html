@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -52,6 +53,33 @@
             margin: 22px 0;
         }
 
+        /* Mapa zimowego nieba */
+        .winter-map {
+            margin: 30px 0;
+            padding: 12px;
+            background: linear-gradient(145deg, #101f40, #080d1b);
+            border: 1px solid #3769ad;
+            border-radius: 16px;
+            box-shadow: 0 0 22px rgba(55, 125, 255, 0.18);
+        }
+
+        .winter-map img {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+            margin: 0;
+        }
+
+        .winter-map figcaption {
+            color: #c4d9ff;
+            text-align: center;
+            font-size: 0.95rem;
+            padding: 12px 8px 5px;
+        }
+
         .info {
             background: #14213b;
             border-left: 4px solid #72a8ff;
@@ -74,6 +102,22 @@
 
         .article-list li {
             margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 15px;
+                margin: 15px auto;
+            }
+
+            article h1 {
+                font-size: 1.8rem;
+            }
+
+            .winter-map {
+                padding: 7px;
+                margin: 20px 0;
+            }
         }
     </style>
 </head>
@@ -108,6 +152,21 @@
             src="https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1400&q=85"
             alt="Rozgwieżdżone nocne niebo"
         >
+
+        <!-- NOWA MAPA ZIMOWEGO NIEBA -->
+        <figure class="winter-map">
+            <img
+                src="zimowe-niebo-mapa.png"
+                alt="Ilustrowana mapa zimowego nieba z liniami łączącymi gwiazdy w gwiazdozbiorach Oriona, Byka, Bliźniąt i Wielkiego Psa"
+                loading="lazy"
+            >
+            <figcaption>
+                Mapa zimowego nieba – poznaj Oriona, Byka,
+                Bliźnięta i Wielkiego Psa. Linie pomagają
+                rozpoznać charakterystyczne układy gwiazd.
+                Ilustracja poglądowa.
+            </figcaption>
+        </figure>
 
         <h2>⭐ 1. Orion – jeden z najłatwiejszych gwiazdozbiorów</h2>
 
