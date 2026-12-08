@@ -1,9 +1,10 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Astroblog Adama – odkrywaj tajemnice kosmosu, gwiazdy, planety, teleskopy i komety.">
   <title>ASTROBLOG ADAMA</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -168,23 +169,15 @@
     }
 
     #astro-quiz .quiz-progress {
-      text-align: center;
       color: #a9c5ff;
       font-weight: bold;
       margin: 20px 0;
     }
 
-    #astro-quiz .quiz-track {
-      height: 8px;
-      background: #263656;
-      border-radius: 10px;
-      overflow: hidden;
-      margin: 12px 0 24px;
-    }
-
-    #astro-quiz .quiz-track-fill {
-      height: 100%;
+    #astro-quiz .quiz-progress-bar {
+      height: 9px;
       background: #83aaff;
+      border-radius: 10px;
       transition: width .25s;
     }
 
@@ -239,7 +232,7 @@
       line-height: 1.6;
     }
 
-    #astro-quiz .quiz-button {
+    #astro-quiz .quiz-primary {
       display: block;
       margin: 24px auto 0;
       padding: 13px 25px;
@@ -252,7 +245,7 @@
       cursor: pointer;
     }
 
-    #astro-quiz .quiz-button:hover {
+    #astro-quiz .quiz-primary:hover {
       background: #b1caff;
     }
 
@@ -279,12 +272,6 @@
       line-height: 1.6;
     }
 
-    #astro-quiz .quiz-loading {
-      text-align: center;
-      color: #b9d5ff;
-      padding: 25px 0;
-    }
-
     footer {
       background: rgba(5, 17, 39, 0.95);
       text-align: center;
@@ -293,18 +280,104 @@
       border-top: 1px solid #24466f;
     }
 
+    .comments-area {
+      max-width: 900px;
+      margin: 26px auto;
+      padding: 22px;
+      background: rgba(13,31,57,.96);
+      border: 1px solid #347fc2;
+      border-radius: 14px;
+      color: #eaf2ff;
+    }
+
+    .comments-area h2, .comments-area h3 {
+      color: #9bcfff;
+      margin-top: 0;
+    }
+
+    .comments-area label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+    }
+
+    .comments-area input, .comments-area textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #52769b;
+      border-radius: 8px;
+      background: #07182c;
+      color: #fff;
+      font: inherit;
+    }
+
+    .comments-area textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .comments-area button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #2878c7;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .comments-area button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .comment-card {
+      padding: 13px 15px;
+      margin: 12px 0;
+      background: rgba(35,65,101,.65);
+      border: 1px solid #345477;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-card p {
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+
+    .comment-meta {
+      color: #b6cce6;
+      font-size: .88rem;
+    }
+
+    .comment-status {
+      min-height: 1.5em;
+      color: #b9d8ff;
+    }
+
+    .comment-trap {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
     @media (max-width: 600px) {
-      #astro-quiz {
-        padding: 18px;
+      #astro-quiz { padding: 18px; }
+
+      #astro-quiz h2 { font-size: 1.6rem; }
+
+      #astro-quiz .quiz-question { font-size: 1.1rem; }
+
+      .comments-area {
+        padding: 16px;
+        margin: 18px 12px;
       }
 
-      #astro-quiz h2 {
-        font-size: 1.6rem;
-      }
-
-      #astro-quiz .quiz-question {
-        font-size: 1.1rem;
-      }
+      .comments-area button { width: 100%; }
     }
   </style>
 </head>
@@ -471,104 +544,6 @@
     </section>
   </main>
 
-  <style>
-    .comments-area {
-      max-width: 900px;
-      margin: 26px auto;
-      padding: 22px;
-      background: rgba(13,31,57,.96);
-      border: 1px solid #347fc2;
-      border-radius: 14px;
-      color: #eaf2ff;
-    }
-
-    .comments-area h2, .comments-area h3 {
-      color: #9bcfff;
-      margin-top: 0;
-    }
-
-    .comments-area label {
-      display: block;
-      margin: 12px 0 5px;
-      font-weight: bold;
-    }
-
-    .comments-area input, .comments-area textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #52769b;
-      border-radius: 8px;
-      background: #07182c;
-      color: #fff;
-      font: inherit;
-    }
-
-    .comments-area textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .comments-area button {
-      margin-top: 12px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: #2878c7;
-      color: white;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .comments-area button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .comment-card {
-      padding: 13px 15px;
-      margin: 12px 0;
-      background: rgba(35,65,101,.65);
-      border: 1px solid #345477;
-      border-radius: 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .comment-card p {
-      white-space: pre-wrap;
-      margin: 8px 0 0;
-    }
-
-    .comment-meta {
-      color: #b6cce6;
-      font-size: .88rem;
-    }
-
-    .comment-status {
-      min-height: 1.5em;
-      color: #b9d8ff;
-    }
-
-    .comment-trap {
-      position: absolute !important;
-      left: -10000px !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
-    }
-
-    @media(max-width:600px) {
-      .comments-area {
-        padding: 16px;
-        margin: 18px 12px;
-      }
-
-      .comments-area button {
-        width: 100%;
-      }
-    }
-  </style>
-
   <section class="comments-area" aria-labelledby="comments-heading">
     <h2 id="comments-heading">💬 Komentarze</h2>
     <p>
@@ -612,4 +587,3 @@
   </footer>
 </body>
 </html>
-```
