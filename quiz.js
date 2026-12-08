@@ -2,38 +2,12 @@
 (() => {
   "use strict";
 
-  const QUESTIONS_PER_ROUND = 10;
   const ROOT_ID = "astro-quiz";
+  const SOURCE_SELECTOR = "a[data-quiz-source]";
+  const QUESTION_SELECTOR = "script.quiz-questions[type='application/json']";
+  const QUESTIONS_PER_GAME = 10;
 
   const styles = `
-    #astro-quiz {
-      max-width: 850px;
-      margin: 45px auto;
-      padding: 28px;
-      color: #f3f5ff;
-      background: rgba(13, 23, 49, .96);
-      border: 1px solid rgba(125, 165, 255, .4);
-      border-radius: 18px;
-      box-shadow: 0 0 30px rgba(50, 90, 180, .15);
-      font-family: inherit;
-    }
-
-    #astro-quiz * { box-sizing: border-box; }
-
-    #astro-quiz h2 {
-      color: #b9d5ff;
-      text-align: center;
-      margin: 0 0 12px;
-      font-size: 2rem;
-    }
-
-    #astro-quiz .quiz-intro {
-      text-align: center;
-      color: #d0dcf5;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
     #astro-quiz .quiz-progress {
       text-align: center;
       color: #a9c5ff;
@@ -51,7 +25,6 @@
 
     #astro-quiz .quiz-track-fill {
       height: 100%;
-      width: 0;
       background: #83aaff;
       transition: width .25s;
     }
@@ -60,6 +33,7 @@
       font-size: 1.25rem;
       line-height: 1.5;
       margin: 20px 0;
+      color: #ffffff;
     }
 
     #astro-quiz .quiz-answers {
@@ -77,7 +51,7 @@
       text-align: left;
       font-size: 1rem;
       cursor: pointer;
-      transition: .2s;
+      line-height: 1.5;
     }
 
     #astro-quiz .quiz-answer:hover:not(:disabled) {
@@ -106,6 +80,7 @@
       border-radius: 10px;
       background: rgba(100, 130, 190, .16);
       line-height: 1.6;
+      color: #eaf2ff;
     }
 
     #astro-quiz .quiz-button {
@@ -146,6 +121,7 @@
       color: #ffb4c0;
       text-align: center;
       line-height: 1.6;
+      padding: 15px;
     }
 
     #astro-quiz .quiz-loading {
@@ -154,25 +130,55 @@
       padding: 25px 0;
     }
 
-    @media (max-width: 600px) {
-      #astro-quiz {
-        padding: 18px;
-        margin: 25px auto;
-      }
-
-      #astro-quiz h2 { font-size: 1.6rem; }
-      #astro-quiz .quiz-question { font-size: 1.1rem; }
+    #astro-quiz .quiz-small {
+      text-align: center;
+      color: #b9c9e8;
+      font-size: .9rem;
     }
   `;
 
-  let questions = [];
-  let round = [];
-  let currentIndex = 0;
+  let root = null;
+  let allQuestions = [];
+  let gameQuestions = [];
+  let currentQuestion = 0;
   let score = 0;
   let answered = false;
 
-  function shuffle(items) {
-    const result = [...items];
+  function installStyles() {
+    if (document.getElementById("astro-quiz-styles")) {
+      return;
+    }
+
+    const style = document.createElement("style");
+    style.id = "astro-quiz-styles";
+    style.textContent = styles;
+    document.head.appendChild(style);
+  }
+
+  function getRoot() {
+    let element = document.getElementById(ROOT_ID);
+
+    if (element) {
+      return element;
+    }
+
+    element = document.createElement("section");
+    element.id = ROOT_ID;
+    element.setAttribute("aria-label", "Wielki quiz astronomiczny");
+
+    const main = document.querySelector("main");
+
+    if (main) {
+      main.appendChild(element);
+    } else {
+      document.body.appendChild(element);
+    }
+
+    return element;
+  }
+
+  function shuffle(array) {
+    const result = [...array];
 
     for (let i = result.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -182,117 +188,202 @@
     return result;
   }
 
-  function getRoot() {
-    let root = document.getElementById(ROOT_ID);
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
 
-    if (root) return root;
-
-    root = document.createElement("section");
-    root.id = ROOT_ID;
-
-    const style = document.createElement("style");
-    style.textContent = styles;
-    document.head.appendChild(style);
-
-    return root;
+      return entities[character];
+    });
   }
 
-  function showError(message) {
-    const root = getRoot();
+  function normalizeQuestion(question, sourceName) {
+    if (!question || typeof question !== "object") {
+      return null;
+    }
 
-    root.innerHTML = `
-      <h2>🌌 Quiz astronomiczny</h2>
-      <p class="quiz-error">${message}</p>
-    `;
-  }
+    const text = typeof question.question === "string"
+      ? question.question.trim()
+      : "";
 
-  function getArticleLinks() {
-    return [...document.querySelectorAll("a[data-quiz-source]")]
-      .map(link => link.getAttribute("href"))
-      .filter(Boolean)
-      .map(href => new URL(href, window.location.href))
-      .filter(url => url.origin === window.location.origin);
-  }
+    const answers = Array.isArray(question.answers)
+      ? question.answers
+      : [];
 
-  function validateQuestion(question) {
-    return (
-      question &&
-      typeof question.question === "string" &&
-      Array.isArray(question.answers) &&
-      question.answers.length === 4 &&
-      question.answers.every(answer => typeof answer === "string") &&
-      Number.isInteger(question.correct) &&
-      question.correct >= 0 &&
-      question.correct < 4 &&
-      typeof question.explanation === "string"
+    const correctAnswer = Number(question.correct);
+
+    if (
+      !text ||
+      answers.length < 2 ||
+      !Number.isInteger(correctAnswer) ||
+      correctAnswer < 0 ||
+      correctAnswer >= answers.length
+    ) {
+      return null;
+    }
+
+    const cleanedAnswers = answers.map(answer =>
+      typeof answer === "string" ? answer.trim() : ""
     );
+
+    if (cleanedAnswers.some(answer => !answer)) {
+      return null;
+    }
+
+    if (new Set(cleanedAnswers).size !== cleanedAnswers.length) {
+      return null;
+    }
+
+    return {
+      question: text,
+      answers: cleanedAnswers,
+      correct: correctAnswer,
+      explanation: typeof question.explanation === "string"
+        ? question.explanation.trim()
+        : "",
+      source: sourceName
+    };
   }
 
   async function loadQuestions() {
-    const links = getArticleLinks();
-
-    if (!links.length) {
-      throw new Error(
-        "Nie znaleziono artykułów oznaczonych jako źródła quizu. Dodaj do ich linków atrybut data-quiz-source."
-      );
-    }
-
-    const uniqueUrls = [...new Set(links.map(url => url.href))];
-
-    const results = await Promise.allSettled(
-      uniqueUrls.map(async url => {
-        const response = await fetch(url, { cache: "no-cache" });
-
-        if (!response.ok) {
-          throw new Error("Nie udało się pobrać artykułu: " + url.pathname);
-        }
-
-        const html = await response.text();
-        const doc = new DOMParser().parseFromString(html, "text/html");
-
-        const blocks = doc.querySelectorAll("script.quiz-questions");
-        const articleQuestions = [];
-
-        blocks.forEach(block => {
-          try {
-            const parsed = JSON.parse(block.textContent);
-
-            if (Array.isArray(parsed)) {
-              articleQuestions.push(...parsed.filter(validateQuestion));
-            }
-          } catch (error) {
-            console.warn("Nieprawidłowy bank pytań:", url.href, error);
-          }
-        });
-
-        return articleQuestions;
-      })
+    const links = Array.from(
+      document.querySelectorAll(SOURCE_SELECTOR)
     );
 
-    const loaded = results
-      .filter(result => result.status === "fulfilled")
-      .flatMap(result => result.value);
-
-    questions = loaded;
-
-    if (questions.length === 0) {
+    if (links.length === 0) {
       throw new Error(
-        "Nie znaleziono jeszcze pytań. Dodaj banki pytań do artykułów."
+        "Nie znaleziono artykułów oznaczonych jako źródła pytań."
       );
     }
 
-    return questions;
+    const collected = [];
+
+    for (const link of links) {
+      const address = link.getAttribute("href");
+
+      if (!address) {
+        continue;
+      }
+
+      const sourceName =
+        link.textContent.trim() || address;
+
+      let response;
+
+      try {
+        response = await fetch(address, {
+          method: "GET",
+          cache: "no-cache"
+        });
+      } catch (error) {
+        console.error("Błąd pobierania artykułu:", address, error);
+        continue;
+      }
+
+      if (!response.ok) {
+        console.error(
+          "Nie udało się pobrać artykułu:",
+          address,
+          response.status
+        );
+        continue;
+      }
+
+      const html = await response.text();
+
+      const parser = new DOMParser();
+      const articleDocument = parser.parseFromString(
+        html,
+        "text/html"
+      );
+
+      const banks = articleDocument.querySelectorAll(
+        QUESTION_SELECTOR
+      );
+
+      for (const bank of banks) {
+        try {
+          const parsed = JSON.parse(bank.textContent);
+
+          if (!Array.isArray(parsed)) {
+            continue;
+          }
+
+          for (const item of parsed) {
+            const question = normalizeQuestion(
+              item,
+              sourceName
+            );
+
+            if (question) {
+              collected.push(question);
+            }
+          }
+        } catch (error) {
+          console.error(
+            "Nieprawidłowy bank pytań w artykule:",
+            address,
+            error
+          );
+        }
+      }
+    }
+
+    const unique = [];
+    const seen = new Set();
+
+    for (const question of collected) {
+      const key = question.question.toLowerCase();
+
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(question);
+      }
+    }
+
+    return unique;
   }
 
-  function startQuiz() {
-    if (!questions.length) return;
+  function renderError(message) {
+    root.innerHTML = `
+      <h2>🧠 Wielki Quiz Astronomiczny</h2>
+      <p class="quiz-error">${escapeHTML(message)}</p>
+      <p class="quiz-small">
+        Sprawdź, czy artykuły zawierają banki pytań
+        i czy ich adresy są poprawne.
+      </p>
+      <button class="quiz-button" id="quiz-retry">
+        Spróbuj ponownie
+      </button>
+    `;
 
-    round = shuffle(questions).slice(
+    root.querySelector("#quiz-retry").addEventListener(
+      "click",
+      initialize
+    );
+  }
+
+  function startGame() {
+    if (allQuestions.length < QUESTIONS_PER_GAME) {
+      renderError(
+        "Zebraliśmy tylko " + allQuestions.length +
+        " poprawnych pytań. Potrzeba co najmniej " +
+        QUESTIONS_PER_GAME + ", aby rozpocząć quiz."
+      );
+      return;
+    }
+
+    gameQuestions = shuffle(allQuestions).slice(
       0,
-      Math.min(QUESTIONS_PER_ROUND, questions.length)
+      QUESTIONS_PER_GAME
     );
 
-    currentIndex = 0;
+    currentQuestion = 0;
     score = 0;
     answered = false;
 
@@ -300,205 +391,259 @@
   }
 
   function renderQuestion() {
-    const root = getRoot();
-    const question = round[currentIndex];
+    const question = gameQuestions[currentQuestion];
+
+    if (!question) {
+      renderResult();
+      return;
+    }
 
     answered = false;
 
     const shuffledAnswers = shuffle(
       question.answers.map((answer, index) => ({
         text: answer,
-        correct: index === question.correct
+        originalIndex: index
       }))
     );
 
+    const progress = currentQuestion + 1;
+    const percentage =
+      (currentQuestion / QUESTIONS_PER_GAME) * 100;
+
     root.innerHTML = `
-      <h2>🌌 Quiz astronomiczny</h2>
-      <p class="quiz-intro">
-        Sprawdź swoją wiedzę o kosmosie!
-        Pytania pochodzą z artykułów Astrobloga Adama.
+      <h2>🧠 Wielki Quiz Astronomiczny</h2>
+
+      <p class="quiz-progress">
+        Pytanie ${progress} z ${QUESTIONS_PER_GAME}
       </p>
 
-      <div class="quiz-progress">
-        Pytanie ${currentIndex + 1} z ${round.length}
+      <div
+        class="quiz-track"
+        role="progressbar"
+        aria-valuenow="${progress}"
+        aria-valuemin="0"
+        aria-valuemax="${QUESTIONS_PER_GAME}"
+      >
+        <div
+          class="quiz-track-fill"
+          style="width: ${percentage}%"
+        ></div>
       </div>
 
-      <div class="quiz-track">
-        <div class="quiz-track-fill"
-          style="width:${(currentIndex / round.length) * 100}%">
-        </div>
+      <p class="quiz-question">
+        ${escapeHTML(question.question)}
+      </p>
+
+      <div class="quiz-answers">
+        ${shuffledAnswers.map((answer, index) => `
+          <button
+            class="quiz-answer"
+            type="button"
+            data-answer="${answer.originalIndex}"
+          >
+            ${String.fromCharCode(65 + index)}.
+            ${escapeHTML(answer.text)}
+          </button>
+        `).join("")}
       </div>
 
-      <div class="quiz-question"></div>
-      <div class="quiz-answers"></div>
-      <div class="quiz-feedback" hidden aria-live="polite"></div>
-      <button class="quiz-button" id="quiz-next" hidden>
-        Następne pytanie
+      <div
+        class="quiz-feedback"
+        id="quiz-feedback"
+        hidden
+        aria-live="polite"
+      ></div>
+
+      <p class="quiz-small">
+        Pytanie z artykułu: ${escapeHTML(question.source)}
+      </p>
+
+      <button
+        class="quiz-button"
+        id="quiz-next"
+        type="button"
+        hidden
+      >
+        ${progress === QUESTIONS_PER_GAME
+          ? "Zobacz wynik"
+          : "Następne pytanie"}
       </button>
     `;
 
-    root.querySelector(".quiz-question").textContent =
-      question.question;
-
-    const answersContainer = root.querySelector(".quiz-answers");
-
-    shuffledAnswers.forEach((answer, index) => {
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.className = "quiz-answer";
-      button.textContent =
-        String.fromCharCode(65 + index) + ". " + answer.text;
-
+    root.querySelectorAll(".quiz-answer").forEach(button => {
       button.addEventListener("click", () => {
-        chooseAnswer(button, answer, shuffledAnswers);
+        checkAnswer(button, question);
       });
-
-      answersContainer.appendChild(button);
     });
 
-    root.querySelector("#quiz-next").addEventListener("click", () => {
-      currentIndex++;
+    root.querySelector("#quiz-next").addEventListener(
+      "click",
+      () => {
+        currentQuestion++;
 
-      if (currentIndex < round.length) {
-        renderQuestion();
-      } else {
-        renderResult();
+        if (currentQuestion >= QUESTIONS_PER_GAME) {
+          renderResult();
+        } else {
+          renderQuestion();
+        }
       }
-    });
+    );
   }
 
-  function chooseAnswer(selectedButton, selectedAnswer, answers) {
-    if (answered) return;
+  function checkAnswer(selectedButton, question) {
+    if (answered) {
+      return;
+    }
 
     answered = true;
 
-    const root = getRoot();
-    const buttons = root.querySelectorAll(".quiz-answer");
-    const feedback = root.querySelector(".quiz-feedback");
+    const selectedIndex = Number(
+      selectedButton.dataset.answer
+    );
 
-    if (selectedAnswer.correct) {
+    const isCorrect = selectedIndex === question.correct;
+
+    if (isCorrect) {
       score++;
-      selectedButton.classList.add("correct");
-      feedback.textContent =
-        "✅ Dobra odpowiedź! " + round[currentIndex].explanation;
-    } else {
-      selectedButton.classList.add("incorrect");
-
-      buttons.forEach(button => {
-        const index = [...buttons].indexOf(button);
-
-        if (answers[index].correct) {
-          button.classList.add("correct");
-        }
-      });
-
-      feedback.textContent =
-        "❌ To nie ta odpowiedź. " +
-        round[currentIndex].explanation;
     }
+
+    const buttons = root.querySelectorAll(".quiz-answer");
 
     buttons.forEach(button => {
       button.disabled = true;
+
+      const answerIndex = Number(
+        button.dataset.answer
+      );
+
+      if (answerIndex === question.correct) {
+        button.classList.add("correct");
+      } else if (button === selectedButton && !isCorrect) {
+        button.classList.add("incorrect");
+      }
     });
+
+    const feedback = root.querySelector("#quiz-feedback");
+    const correctText = question.answers[question.correct];
 
     feedback.hidden = false;
 
-    const nextButton = root.querySelector("#quiz-next");
-    nextButton.hidden = false;
+    feedback.innerHTML = `
+      <strong>
+        ${isCorrect
+          ? "✅ Dobra odpowiedź!"
+          : "❌ Tym razem niepoprawnie."}
+      </strong>
 
-    nextButton.textContent =
-      currentIndex === round.length - 1
-        ? "Zobacz wynik"
-        : "Następne pytanie";
+      <p>
+        Poprawna odpowiedź:
+        <strong>${escapeHTML(correctText)}</strong>
+      </p>
+
+      ${question.explanation
+        ? `<p>${escapeHTML(question.explanation)}</p>`
+        : ""}
+    `;
+
+    root.querySelector("#quiz-next").hidden = false;
   }
 
   function renderResult() {
-    const root = getRoot();
-    const percentage = Math.round((score / round.length) * 100);
+    const percentage = Math.round(
+      (score / QUESTIONS_PER_GAME) * 100
+    );
 
     let message;
 
-    if (percentage === 100) {
-      message = "Fantastycznie! Masz świetną wiedzę astronomiczną!";
-    } else if (percentage >= 70) {
-      message = "Bardzo dobrze! Znasz się na astronomii!";
-    } else if (percentage >= 40) {
-      message = "Dobry początek! Warto przeczytać kolejne artykuły.";
+    if (score === 10) {
+      message = "Niesamowicie! Masz kosmiczną wiedzę!";
+    } else if (score >= 8) {
+      message = "Świetny wynik! Znasz się na astronomii!";
+    } else if (score >= 6) {
+      message = "Bardzo dobrze! Twoja wiedza o kosmosie rośnie.";
+    } else if (score >= 4) {
+      message = "Nieźle! Warto jeszcze poczytać artykuły.";
     } else {
-      message = "Nie przejmuj się! Każdy astronom kiedyś zaczynał.";
+      message = "To dobry początek! Odkrywaj kosmos i spróbuj ponownie.";
     }
 
     root.innerHTML = `
       <div class="quiz-result">
-        <h2>🌌 Koniec quizu!</h2>
-        <div class="quiz-score">${score}/${round.length}</div>
-        <p class="quiz-message">
-          ${percentage}% poprawnych odpowiedzi
+        <h2>🏆 Koniec quizu!</h2>
+
+        <p class="quiz-score">
+          ${score} / ${QUESTIONS_PER_GAME}
         </p>
-        <p class="quiz-message">${message}</p>
-        <button class="quiz-button" id="quiz-restart">
-          Zagraj ponownie
+
+        <p class="quiz-message">
+          ${escapeHTML(message)}
+        </p>
+
+        <p class="quiz-message">
+          Poprawne odpowiedzi: ${percentage}%
+        </p>
+
+        <button
+          class="quiz-button"
+          id="quiz-restart"
+          type="button"
+        >
+          🔄 Zagraj ponownie
         </button>
       </div>
     `;
 
-    root.querySelector("#quiz-restart").addEventListener("click", startQuiz);
+    root.querySelector("#quiz-restart").addEventListener(
+      "click",
+      startGame
+    );
   }
 
-  async function init() {
-    const root = getRoot();
+  async function initialize() {
+    installStyles();
+    root = getRoot();
 
     root.innerHTML = `
-      <h2>🌌 Quiz astronomiczny</h2>
-      <p class="quiz-loading">Ładowanie pytań z artykułów...</p>
+      <h2>🧠 Wielki Quiz Astronomiczny</h2>
+      <p class="quiz-loading">
+        Pobieramy pytania z artykułów...
+      </p>
     `;
 
     try {
-      await loadQuestions();
+      allQuestions = await loadQuestions();
 
-      root.innerHTML = `
-        <h2>🌌 Quiz astronomiczny</h2>
-        <p class="quiz-intro">
-          Pytania z artykułów Astrobloga Adama.
-          W każdej rundzie czeka na Ciebie ${Math.min(
-            QUESTIONS_PER_ROUND,
-            questions.length
-          )} pytań.
-        </p>
-        <p class="quiz-intro">
-          Dostępna pula: ${questions.length} pytań.
-        </p>
-        <button class="quiz-button" id="quiz-start">
-          Rozpocznij quiz
-        </button>
-      `;
+      if (allQuestions.length < QUESTIONS_PER_GAME) {
+        renderError(
+          "Znaleźliśmy " + allQuestions.length +
+          " poprawnych pytań. Potrzeba co najmniej " +
+          QUESTIONS_PER_GAME +
+          ". Najpierw dodajemy banki pytań do artykułów."
+        );
+        return;
+      }
 
-      root.querySelector("#quiz-start").addEventListener("click", startQuiz);
+      startGame();
     } catch (error) {
-      console.error("Quiz astronomiczny:", error);
-      showError(error.message);
+      console.error("Błąd uruchamiania quizu:", error);
+
+      renderError(
+        "Nie udało się przygotować quizu. " +
+        "Sprawdź połączenie ze stroną i spróbuj ponownie."
+      );
     }
   }
 
-  function boot() {
-    const root = getRoot();
-
-    // Jeśli na stronie istnieje już przygotowana sekcja,
-    // quiz zostanie wyświetlony właśnie w niej.
-    const existing = document.getElementById(ROOT_ID);
-
-    if (!existing) {
-      const host = document.querySelector("main") || document.body;
-      host.appendChild(root);
-    }
-
-    init();
+  function start() {
+    installStyles();
+    root = getRoot();
+    initialize();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    boot();
+    start();
   }
 })();
