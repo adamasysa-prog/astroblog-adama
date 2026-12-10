@@ -425,13 +425,40 @@
 
       .comments-area button { width: 100%; }
     }
+
+    /* Menu na telefonie: zwinięte pod przyciskiem ☰ */
+    .menu-btn { display: none; }
+    @media (max-width: 600px) {
+      header { padding: 16px; }
+      header h1 { margin: 0 0 10px; }
+      .menu-btn {
+        display: inline-block;
+        padding: 9px 18px;
+        border: 1px solid #347fc2;
+        border-radius: 10px;
+        background: #102b4c;
+        color: white;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      header nav { display: none; margin-top: 10px; }
+      header.menu-open nav { display: block; }
+      header nav a {
+        display: block;
+        margin: 0;
+        padding: 10px;
+        border-top: 1px solid #24466f;
+      }
+    }
   </style>
 </head>
 
 <body>
   <header>
     <h1>🌌 ASTROBLOG ADAMA</h1>
-    <nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    <nav id="menu">
       <a href="#galeria">Galeria</a>
       <a href="#artykul">Czarne dziury</a>
       <a href="#betelgeza">Betelgeza</a>
@@ -743,10 +770,13 @@
         dotButtons.forEach(function (d, i) { d.classList.toggle("active", i === page); });
         info.textContent = "Strona " + (page + 1) + " z " + pages + (page === 0 ? " – najnowsze artykuły" : " – starsze artykuły");
       }
+      /* Na telefonie karty są jedna pod drugą, więc samo przeskakiwanie
+         zmieniałoby tekst pod palcem. Tam strony zmienia się tylko strzałkami. */
+      function waski() { return window.matchMedia && window.matchMedia("(max-width: 800px)").matches; }
       function restart() {
         clearInterval(timer);
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        timer = setInterval(function () { if (!paused) show(page + 1); }, AUTO_MS);
+        timer = setInterval(function () { if (!paused && !waski()) show(page + 1); }, AUTO_MS);
       }
 
       prev.addEventListener("click", function () { show(page - 1); restart(); });
@@ -785,5 +815,22 @@
     <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
     <p>Zdjęcia: Unsplash</p>
   </footer>
+  <script>
+    /* Przycisk ☰ Menu na telefonie: rozwija i zwija listę linków */
+    (function () {
+      var header = document.querySelector("header");
+      var btn = document.querySelector(".menu-btn");
+      if (!header || !btn) return;
+      function ustaw(otwarte) {
+        header.classList.toggle("menu-open", otwarte);
+        btn.setAttribute("aria-expanded", otwarte);
+        btn.textContent = otwarte ? "✕ Zamknij menu" : "☰ Menu";
+      }
+      btn.addEventListener("click", function () { ustaw(!header.classList.contains("menu-open")); });
+      document.querySelectorAll("#menu a").forEach(function (a) {
+        a.addEventListener("click", function () { ustaw(false); });
+      });
+    })();
+  </script>
 </body>
 </html>
