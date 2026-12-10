@@ -41,6 +41,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0 0 4px;font-
 dt{color:var(--dim)}dd{margin:0}
 #info .note{font-size:12.5px;color:var(--dim);padding:0}
 #hint{white-space:pre-line}
+#info #tHow{margin-top:0}
+#info #hint{padding-right:30px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 #infoX{position:absolute;top:8px;right:8px;width:36px;min-height:36px;height:36px;padding:0;font-size:18px;line-height:1;background:none;border-color:transparent;color:var(--dim)}
 #infoX:hover{color:var(--ink)}
 #bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 12px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
@@ -86,11 +88,11 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
 </header>
 <section id="info" hidden>
   <button id="infoX" aria-label="Zamknij opis" title="Zamknij opis">✕</button>
+  <h2 id="tHow">Jak sterować</h2>
+  <p class="note" id="hint"></p>
   <p id="desc">Ładowanie biblioteki 3D…</p>
   <dl id="facts"></dl>
   <p class="note" id="note"></p>
-  <h2 id="tHow">Jak sterować</h2>
-  <p class="note" id="hint"></p>
 </section>
 <nav id="bar" aria-label="Sterowanie">
   <div class="tabs" role="group" aria-label="Skala">
