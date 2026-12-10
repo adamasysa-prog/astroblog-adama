@@ -1,0 +1,69 @@
+/*
+  Wspólny wygląd podstron ASTROBLOGA ADAMA
+  Pasek na górze (.ab-bar), stopka na dole (.ab-stopka) i komentarze.
+  Jedna zmiana tutaj = zmiana na wszystkich podstronach.
+*/
+
+/* Pasek na górze każdej podstrony */
+.ab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 12px 20px;
+  background: rgba(5, 17, 39, 0.95);
+  border-bottom: 1px solid #24466f;
+  font: 15px/1.4 Arial, sans-serif;
+}
+.ab-bar a {
+  color: white;
+  text-decoration: none;
+}
+.ab-bar a:hover { color: #75c7ff; }
+.ab-bar .ab-logo {
+  color: #75c7ff;
+  font-size: 19px;
+  font-weight: bold;
+  text-shadow: 0 0 12px #2476c7;
+}
+.ab-bar .ab-linki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Stopka na dole każdej podstrony */
+.ab-stopka {
+  margin: 30px 0 0;
+  padding: 22px 20px 80px;
+  text-align: center;
+  color: #9fb6d4;
+  background: rgba(5, 17, 39, 0.95);
+  border-top: 1px solid #24466f;
+  font: 15px/1.6 Arial, sans-serif;
+}
+.ab-stopka p { margin: 6px 0; color: #9fb6d4; }
+.ab-stopka a { color: #8ccaff; }
+
+@media (max-width: 600px) {
+  .ab-bar { justify-content: center; padding: 10px 12px; text-align: center; }
+  .ab-bar .ab-logo { width: 100%; font-size: 18px; }
+  .ab-bar .ab-linki { justify-content: center; }
+}
+
+/* Komentarze (ten sam wygląd na każdej stronie) */
+.comments-area{max-width:900px;margin:26px auto;padding:22px;background:rgba(13,31,57,.96);border:1px solid #347fc2;border-radius:14px;color:#eaf2ff}
+.comments-area h2,.comments-area h3{color:#9bcfff;margin-top:0}
+.comments-area label{display:block;margin:12px 0 5px;font-weight:bold}
+.comments-area input,.comments-area textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #52769b;border-radius:8px;background:#07182c;color:#fff;font:inherit}
+.comments-area textarea{min-height:110px;resize:vertical}
+.comments-area button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#2878c7;color:white;font-weight:bold;font-size:1rem;cursor:pointer}
+.comments-area button:disabled{opacity:.6;cursor:wait}
+.comment-card{padding:13px 15px;margin:12px 0;background:rgba(35,65,101,.65);border:1px solid #345477;border-radius:10px;overflow-wrap:anywhere}
+.comment-card p{white-space:pre-wrap;margin:8px 0 0}
+.comment-meta{color:#b6cce6;font-size:.88rem}
+.comment-status{min-height:1.5em;color:#b9d8ff}
+.comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}

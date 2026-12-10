@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teleskopy dla początkujących – Astroblog Adama</title>
 <style>
-.back-top{display:inline-block;margin:14px 16px 0;padding:8px 14px;border:1px solid #347fc2;border-radius:10px;background:#102b4c;color:#eaf2ff;text-decoration:none;font:600 15px/1.3 system-ui,Arial,sans-serif}.back-top:hover{background:#174073}
 :root{color-scheme:dark;--bg:#08111f;--panel:#111f33;--text:#eaf1ff;--muted:#b6c5dc;--accent:#78c7ff;--line:#29415f}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#172d4a 0,#08111f 55%);color:var(--text);font:17px/1.7 system-ui,Arial,sans-serif}
@@ -51,10 +50,22 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 .comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="wspolne.css">
 </head>
 
 <body>
-<a class="back-top" href="index.html">← Astroblog Adama</a>
+<div class="ab-bar">
+  <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+  <span class="ab-linki">
+    <a href="index.html">Strona główna</a>
+    <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+    <a href="index.html#astro-quiz">Quiz</a>
+    <a href="index.html#onas">O mnie</a>
+  </span>
+</div>
 <header>
 <h1>Teleskopy dla początkujących obserwatorów</h1>
 <p>Praktyczny przewodnik: jak działa teleskop, jaki typ wybrać, co można zobaczyć i ile kosztuje rozpoczęcie obserwacji nieba.</p>
@@ -254,7 +265,6 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 
 </main>
 
-<footer>Astroblog Adama • Materiał edukacyjny dla początkujących obserwatorów</footer>
 
 <section class="comments-area" aria-labelledby="comments-heading">
   <h2 id="comments-heading">💬 Komentarze do artykułu o teleskopach</h2>
@@ -278,5 +288,10 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 <script src="supabase-config.js"></script>
 <script src="comments.js"></script>
 
+<div class="ab-stopka">
+  <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
+  <p><a href="index.html">← Wróć na stronę główną</a></p>
+</div>
+<script src="music.js"></script>
 </body>
 </html>
