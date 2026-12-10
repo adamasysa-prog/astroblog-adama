@@ -271,6 +271,53 @@
       line-height: 1.6;
     }
 
+    /* KARUZELA NAJNOWSZYCH ARTYKUŁÓW */
+    .news-carousel { margin: 35px 0; }
+    .news-carousel > h2 { color: #75c7ff; }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .news-grid .article-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      animation: newsFade .5s ease;
+    }
+    .news-grid .article-card .article-button { margin-top: auto; align-self: flex-start; }
+    .news-grid .article-card[hidden] { display: none; }
+    @keyframes newsFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .news-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .news-controls button {
+      background: #2476c7;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .news-controls button:hover { background: #398fe0; }
+    .news-dots { display: flex; gap: 8px; }
+    .news-dots button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      background: #2b4a70;
+    }
+    .news-dots button.active { background: #75c7ff; }
+    .news-info { text-align: center; color: #a9c5ff; font-size: .9rem; margin-top: 10px; }
+    @media (max-width: 800px) { .news-grid { grid-template-columns: 1fr; } }
+
     footer {
       background: rgba(5, 17, 39, 0.95);
       text-align: center;
@@ -386,7 +433,6 @@
     <h1>🌌 ASTROBLOG ADAMA</h1>
     <nav>
       <a href="#galeria">Galeria</a>
-      <a href="uklad-sloneczny/">Układ Słoneczny 3D</a>
       <a href="#artykul">Czarne dziury</a>
       <a href="#betelgeza">Betelgeza</a>
       <a href="#teoria">Moja teoria</a>
@@ -407,21 +453,6 @@
         Witaj na Astroblogu Adama! Poznaj galaktyki,
         czarne dziury, planety i niezwykłe zjawiska kosmiczne.
       </p>
-    </section>
-
-    <section id="uklad-sloneczny" class="article-card">
-      <h2>🪐 Układ Słoneczny w ruchu – animacja 3D</h2>
-      <p>
-        Zobacz, jak planety, księżyce i komety krążą wokół Słońca – od dzisiejszej daty.
-        Możesz przyspieszać czas, podlecieć do każdej planety i zobaczyć satelity wokół Ziemi.
-      </p>
-      <p>
-        Są też dwa widoki z daleka: lot Układu Słonecznego przez Galaktykę
-        i obieg Słońca wokół środka Drogi Mlecznej.
-      </p>
-      <a href="uklad-sloneczny/" class="article-button">
-        Otwórz animację →
-      </a>
     </section>
 
     <section id="galeria">
@@ -470,7 +501,7 @@
       </p>
     </article>
 
-    <section id="betelgeza" class="article-card">
+    <section id="betelgeza" class="article-card" data-date="2026-11-23">
       <h2>⭐ Betelgeza – olbrzymia gwiazda z Oriona</h2>
       <p>
         Czy wiesz, że na niebie znajduje się gwiazda
@@ -488,7 +519,7 @@
       </a>
     </section>
 
-    <section id="teoria" class="article-card">
+    <section id="teoria" class="article-card" data-date="2026-11-23">
       <h2>🌌 Teoria Ciemno-Skutkowa – mój pomysł na powstawanie Wszechświata</h2>
       <p>
         Czy czarne dziury mogą mieć związek z powstawaniem nowych wszechświatów?
@@ -500,7 +531,7 @@
       </a>
     </section>
 
-    <section id="teleskopy" class="article-card">
+    <section id="teleskopy" class="article-card" data-date="2026-12-02">
       <h2>🔭 Teleskopy dla początkujących – jak wybrać pierwszy teleskop?</h2>
       <p>
         Chcesz rozpocząć obserwacje nieba? Dowiedz się, na co zwrócić uwagę
@@ -513,7 +544,7 @@
       </a>
     </section>
 
-    <section id="kometa-halleya" class="article-card">
+    <section id="kometa-halleya" class="article-card" data-date="2026-12-08">
       <h2>☄️ Kometa Halleya – słynna kometa powracająca co około 76 lat</h2>
       <p>
         Poznaj jedną z najbardziej znanych komet w historii astronomii!
@@ -531,7 +562,7 @@
       </a>
     </section>
 
-    <section id="niebo-zima" class="article-card">
+    <section id="niebo-zima" class="article-card" data-date="2026-12-08">
       <h2>❄️ Co można zobaczyć zimą na niebie?</h2>
       <p>
         Zimowe niebo kryje wiele fascynujących obiektów!
@@ -548,7 +579,7 @@
     </section>
 
     <!-- NOWY ARTYKUŁ O TELESKOPIE ROMAN -->
-    <section id="roman" class="article-card">
+    <section id="roman" class="article-card" data-date="2026-12-09">
       <h2>🚀 Nancy Grace Roman – nowe oko NASA skierowane na Wszechświat</h2>
       <p>
         Poznaj nowy kosmiczny teleskop NASA, który został zaprojektowany
@@ -566,7 +597,7 @@
     </section>
 
     <!-- NOWY ARTYKUŁ O GEMINIDACH -->
-    <section id="geminidy" class="article-card">
+    <section id="geminidy" class="article-card" data-date="2026-12-10">
       <h2>🌠 Geminidy 2026 – najsilniejszy rój meteorów roku</h2>
       <p>
         W nocy z 13 na 14 grudnia na niebie pojawi się nawet kilkadziesiąt
@@ -642,6 +673,103 @@
       <p>Ładowanie komentarzy…</p>
     </div>
   </section>
+
+  <script>
+    /* Karuzela najnowszych artykułów.
+       Każda karta <section class="article-card" data-date="RRRR-MM-DD"> trafia tu automatycznie.
+       Pokazujemy po 4 najnowsze; gdy jest więcej, strony przewijają się same. */
+    (function () {
+      var PER_PAGE = 4;
+      var AUTO_MS = 8000;
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".article-card[data-date]"));
+      if (!cards.length) return;
+
+      cards.forEach(function (c, i) { c._order = i; });
+      cards.sort(function (a, b) {
+        if (a.dataset.date !== b.dataset.date) return a.dataset.date < b.dataset.date ? 1 : -1;
+        return b._order - a._order;
+      });
+
+      var wrap = document.createElement("section");
+      wrap.className = "news-carousel";
+      wrap.id = "najnowsze";
+      wrap.setAttribute("aria-label", "Najnowsze artykuły");
+      wrap.innerHTML = "<h2>📰 Najnowsze artykuły</h2>";
+      var grid = document.createElement("div");
+      grid.className = "news-grid";
+      wrap.appendChild(grid);
+
+      var firstCard = document.querySelector(".article-card[data-date]");
+      firstCard.parentNode.insertBefore(wrap, firstCard);
+      cards.forEach(function (c) { grid.appendChild(c); });
+
+      var pages = Math.ceil(cards.length / PER_PAGE);
+      if (pages <= 1) return;
+
+      var page = 0, timer = null, paused = false;
+      var controls = document.createElement("div");
+      controls.className = "news-controls";
+      var prev = document.createElement("button");
+      prev.type = "button"; prev.textContent = "←"; prev.setAttribute("aria-label", "Poprzednie artykuły");
+      var next = document.createElement("button");
+      next.type = "button"; next.textContent = "→"; next.setAttribute("aria-label", "Następne artykuły");
+      var dots = document.createElement("div");
+      dots.className = "news-dots";
+      var dotButtons = [];
+      for (var i = 0; i < pages; i++) {
+        (function (n) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.setAttribute("aria-label", "Strona " + (n + 1));
+          d.addEventListener("click", function () { show(n); restart(); });
+          dots.appendChild(d); dotButtons.push(d);
+        })(i);
+      }
+      controls.appendChild(prev); controls.appendChild(dots); controls.appendChild(next);
+      var info = document.createElement("p");
+      info.className = "news-info";
+      wrap.appendChild(controls); wrap.appendChild(info);
+
+      function show(n) {
+        page = (n + pages) % pages;
+        cards.forEach(function (c, i) {
+          c.hidden = Math.floor(i / PER_PAGE) !== page;
+        });
+        dotButtons.forEach(function (d, i) { d.classList.toggle("active", i === page); });
+        info.textContent = "Strona " + (page + 1) + " z " + pages + (page === 0 ? " – najnowsze artykuły" : " – starsze artykuły");
+      }
+      function restart() {
+        clearInterval(timer);
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        timer = setInterval(function () { if (!paused) show(page + 1); }, AUTO_MS);
+      }
+
+      prev.addEventListener("click", function () { show(page - 1); restart(); });
+      next.addEventListener("click", function () { show(page + 1); restart(); });
+      wrap.addEventListener("mouseenter", function () { paused = true; });
+      wrap.addEventListener("mouseleave", function () { paused = false; });
+      wrap.addEventListener("focusin", function () { paused = true; });
+      wrap.addEventListener("focusout", function () { paused = false; });
+      wrap.addEventListener("touchstart", function () { paused = true; }, { passive: true });
+
+      /* Linki z menu (np. #betelgeza) mają otwierać właściwą stronę karuzeli */
+      function goToHash() {
+        var id = location.hash.replace("#", "");
+        var idx = cards.findIndex(function (c) { return c.id === id; });
+        if (idx >= 0) {
+          show(Math.floor(idx / PER_PAGE));
+          cards[idx].scrollIntoView();
+          paused = true;
+        }
+      }
+      window.addEventListener("hashchange", goToHash);
+
+      show(0);
+      goToHash();
+      restart();
+    })();
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
   <script src="supabase-config.js"></script>
