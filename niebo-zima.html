@@ -120,9 +120,22 @@
             }
         }
     </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="wspolne.css">
 </head>
 
 <body>
+<div class="ab-bar">
+  <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+  <span class="ab-linki">
+    <a href="index.html">Strona główna</a>
+    <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+    <a href="index.html#astro-quiz">Quiz</a>
+    <a href="index.html#onas">O mnie</a>
+  </span>
+</div>
 
 <header>
     <h1>ASTROBLOG ADAMA</h1>
@@ -156,7 +169,7 @@
         <!-- NOWA MAPA ZIMOWEGO NIEBA -->
         <figure class="winter-map">
             <img
-                src="zimowe-niebo-mapa.png.png"
+                src="zimowe-niebo-mapa.jpg"
                 alt="Ilustrowana mapa zimowego nieba z liniami łączącymi gwiazdy w gwiazdozbiorach Oriona, Byka, Bliźniąt i Wielkiego Psa"
                 loading="lazy"
             >
@@ -372,7 +385,6 @@
             w prawdziwą kosmiczną przygodę!
         </p>
 
-        <a href="index.html" class="back-link">← Wróć na stronę główną</a>
 
         <script type="application/json" class="quiz-questions">
         [
@@ -500,11 +512,37 @@
         </script>
 
     </article>
+<section class="comments-area" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">💬 Komentarze</h2>
+  <p>Możesz podzielić się pytaniem lub przemyśleniem. Komentarz pojawi się po zatwierdzeniu przez administratora.</p>
+  <form class="comment-form" data-article="niebo-zima">
+    <label for="comment-nickname-niebo-zima">Pseudonim (do 24 znaków)</label>
+    <input id="comment-nickname-niebo-zima" name="nickname" maxlength="24" required autocomplete="nickname">
+
+    <label for="comment-body-niebo-zima">Treść komentarza (do 1000 znaków)</label>
+    <textarea id="comment-body-niebo-zima" name="body" maxlength="1000" required></textarea>
+
+    <div class="comment-trap" aria-hidden="true">
+      <label>Nie wypełniaj tego pola <input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <button type="submit">Wyślij komentarz</button>
+    <p class="comment-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <h3>Opublikowane komentarze</h3>
+  <div class="comments-list" aria-live="polite"><p>Ładowanie komentarzy…</p></div>
+</section>
 </main>
 
-<footer>
-    <p>© 2026 Astroblog Adama | Odkrywamy Wszechświat!</p>
-</footer>
 
+<div class="ab-stopka">
+  <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
+  <p><a href="index.html">← Wróć na stronę główną</a></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+<script src="supabase-config.js"></script>
+<script src="comments.js"></script>
+<script src="music.js"></script>
 </body>
 </html>
