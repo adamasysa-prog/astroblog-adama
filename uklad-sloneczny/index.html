@@ -45,8 +45,34 @@ dt{color:var(--dim)}dd{margin:0}
 #info #hint{padding-right:30px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 #infoX{position:absolute;top:8px;right:8px;width:36px;min-height:36px;height:36px;padding:0;font-size:18px;line-height:1;background:none;border-color:transparent;color:var(--dim)}
 #infoX:hover{color:var(--ink)}
+#card{position:fixed;top:12px;right:12px;width:min(340px,calc(100vw - 24px));padding:14px 18px 12px;background:rgba(6,9,22,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#card[hidden]{display:none}
+#card .ck{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);padding-right:34px}
+#card h2{margin:2px 0 6px;font-size:21px;font-weight:600;line-height:1.2;padding-right:34px}
+#card p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#c9d0e4}
+#card summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--accent);list-style:none;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}
+#card summary::-webkit-details-marker{display:none}
+#card summary::before{content:'▸';transition:transform .2s}
+#card details[open] summary::before{transform:rotate(90deg)}
+#card dl{margin:2px 0 10px}
+#card .note{font-size:13px;color:#c9d0e4}
+#card small{display:block;font-size:11.5px;color:var(--dim);margin-bottom:2px}
+#cardX{position:absolute;top:8px;right:8px;width:36px;min-height:36px;height:36px;padding:0;font-size:18px;line-height:1;background:none;border-color:transparent;color:var(--dim)}
+#cardX:hover,#cardMin:hover{color:var(--ink)}
+#cardMin{position:absolute;top:8px;right:44px;width:36px;min-height:36px;height:36px;padding:0;font-size:20px;line-height:1;background:none;border-color:transparent;color:var(--dim)}
+#card.min #cardD,#card.min details{display:none}
+#card.min h2{margin-bottom:0}
+#card h2,#card .ck{padding-right:76px}
+#moreBtn{display:none}
+.more{display:contents}
+#sats .sh{display:flex;justify-content:space-between;gap:10px;min-height:36px;padding:0;font-size:13px;font-weight:500;color:var(--ink);background:none;border:none}
+#sats .sh span{transition:transform .2s;color:var(--dim);font-size:16px}
+#sats.min .sh span{transform:rotate(-90deg)}
+#sats .sl{display:grid;gap:4px}
+#sats.min .sl{display:none}
 #bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 12px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.tabs .s{display:none}
 button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px;cursor:pointer}
 button:hover{background:rgba(255,255,255,.12)}
 .tabs button[aria-pressed=true]{background:var(--sun);color:#1c1204;border-color:var(--sun)}
@@ -71,11 +97,30 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
   #read{font-size:12px}
   #infoBtn b{display:none}
   #info{left:8px;width:calc(100vw - 16px)}
-  #bar{bottom:8px;gap:6px;padding:6px}
-  .tabs button{padding:0 10px;font-size:14px}
-  #spd{width:100px}
-  #sats{right:8px;bottom:auto;top:34vh;padding:8px 10px;max-width:210px;gap:3px}
-  #sats button{min-height:34px;padding:0 8px;font-size:12px}
+  #card{right:8px;width:calc(100vw - 16px)}
+  #bar{bottom:8px;width:calc(100vw - 16px);max-width:none;gap:6px;padding:6px;border-radius:12px}
+  .tabs{width:100%;flex-wrap:nowrap;gap:4px}
+  .tabs button{flex:1;min-height:36px;padding:0 4px;font-size:13px}
+  .tabs .l{display:none}
+  .tabs .s{display:inline}
+  .row{width:100%;flex-wrap:nowrap;gap:6px;justify-content:space-between}
+  button{min-height:36px;padding:0 10px;font-size:13px;border-radius:8px}
+  .speed{flex:1;gap:6px;font-size:12px}
+  #tTime{display:none}
+  #spd{flex:1;width:auto;height:36px}
+  #spdv{min-width:0;font-size:12px}
+  #moreBtn{display:block;width:36px;padding:0;font-size:18px;flex:none}
+  #moreBtn[aria-expanded=true]{background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.5)}
+  .more{display:none}
+  #bar.open .more{display:flex;width:100%;justify-content:center;gap:14px;order:3}
+  #bar.open .row{flex-wrap:wrap}
+  label.tg{min-height:36px;font-size:13px}
+  #sats{right:8px;bottom:var(--barH,120px);padding:4px 10px;max-width:220px;gap:3px}
+  #sats .sl button{min-height:32px;padding:0 8px;font-size:12px}
+  #sats small{font-size:11px}
+  #card{padding:10px 14px 8px}
+  #card h2{font-size:18px}
+  #card p{font-size:13px}
 }
 </style>
 </head>
@@ -94,6 +139,14 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
   <dl id="facts"></dl>
   <p class="note" id="note"></p>
 </section>
+<aside id="card" hidden aria-live="polite">
+  <button id="cardMin" aria-expanded="true" aria-label="Zwiń" title="Zwiń">▴</button>
+  <button id="cardX" aria-label="Zamknij" title="Zamknij">✕</button>
+  <p class="ck" id="cardK"></p>
+  <h2 id="cardT"></h2>
+  <p id="cardD"></p>
+  <details id="cardMore"><summary id="cardS">Najważniejsze fakty</summary><dl id="cardF"></dl><p class="note" id="cardN"></p><small id="cardSrc"></small></details>
+</aside>
 <nav id="bar" aria-label="Sterowanie">
   <div class="tabs" role="group" aria-label="Skala">
     <button data-m="solar" aria-pressed="true">1 · Układ Słoneczny</button>
@@ -104,9 +157,12 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
     <button id="play" aria-label="Pauza">Pauza</button>
     <button id="reset" aria-label="Zeruj licznik czasu">Od nowa</button>
     <label class="speed"><span id="tTime">Czas</span><input id="spd" type="range" min="0" max="100" value="53" aria-label="Prędkość czasu"><span id="spdv"></span></label>
+    <button id="moreBtn" aria-expanded="false" aria-controls="more" aria-label="Więcej ustawień">⋯</button>
+    <div class="more" id="more">
     <label class="tg"><input id="lb" type="checkbox" checked> <span id="tNames">Nazwy</span></label>
     <label class="tg"><input id="ob" type="checkbox" checked> <span id="tOrbits">Orbity</span></label>
     <button id="lang" aria-label="Switch to English">EN</button>
+    </div>
   </div>
 </nav>
 <div id="sats" role="group"></div>
@@ -138,13 +194,13 @@ const DAYS={pl:['dzień','dni','dni','dnia'],en:['day','days']};
 /* Poniżej 2 z ułamkiem (0,4 roku, 1,5 roku), od 2 w górę liczby całkowite (2 lata, 5 lat). */
 function count(n,d,forms,floor){return n>=2?qty(floor?Math.floor(n):Math.round(n),0,forms):qty(n,d,forms)}
 const UI={
- pl:{tabs:['1 · Układ Słoneczny','2 · Lot przez Galaktykę','3 · Droga Mleczna'],pause:'Pauza',start:'Start',reset:'Od nowa',resetA:'Zeruj licznik czasu',time:'Czas',speedA:'Prędkość czasu',names:'Nazwy',orbits:'Orbity',
-  hint:'Przeciągnij, by obrócić · kółko lub szczypanie, by przybliżyć · kliknij planetę lub jej nazwę, by do niej podlecieć, i przybliż, by zobaczyć księżyce · Esc lub kliknięcie Słońca wraca · ponowne kliknięcie przycisku widoku (1, 2, 3) wraca do jego widoku startowego · oddalaj dalej, by przejść do większej skali',about:'Opis',how:'Jak sterować',close:'Zamknij opis',
+ pl:{tabs:['1 · Układ Słoneczny','2 · Lot przez Galaktykę','3 · Droga Mleczna'],tabsS:['1 · Układ','2 · Lot','3 · Galaktyka'],more:'Więcej ustawień',fold:'Zwiń',unfold:'Rozwiń',pause:'Pauza',start:'Start',reset:'Od nowa',resetA:'Zeruj licznik czasu',time:'Czas',speedA:'Prędkość czasu',names:'Nazwy',orbits:'Orbity',
+  hint:'Przeciągnij, by obrócić · kółko lub szczypanie, by przybliżyć · kliknij planetę, księżyc lub kometę albo jej nazwę, by do niej podlecieć i zobaczyć opis z faktami; przybliż, by zobaczyć księżyce · Esc lub kliknięcie Słońca wraca · ponowne kliknięcie przycisku widoku (1, 2, 3) wraca do jego widoku startowego · oddalaj dalej, by przejść do większej skali',about:'Opis',how:'Jak sterować',close:'Zamknij opis',
   err:'Nie udało się wczytać biblioteki three.js. Sprawdź połączenie z internetem i odśwież stronę.',scale:'Skala',nav:'Sterowanie',canvas:'Animacja 3D: Układ Słoneczny i Droga Mleczna',
   langBtn:'EN',langA:'Switch to English',hours:'godz.',myr:'mln lat',since:'od startu',sinceG:'Od startu',around:'wokół centrum',flew:'Słońce przeleciało ok.',bkm:'mld km',
   satT:'Satelity wokół Ziemi',satTog:'Pokaż lub ukryj tę grupę',satCls:['Starlink','inne na niskiej orbicie','średnia orbita (GPS, Galileo…)','geostacjonarne','orbity wydłużone'],satSrc:'Kliknij grupę, by ją ukryć lub pokazać. Działające satelity, migawka CelesTrak z 10.12.2026. Czas satelitów: 1 s = 24 min.'},
- en:{tabs:['1 · Solar System','2 · Flight through the Galaxy','3 · Milky Way'],pause:'Pause',start:'Play',reset:'Restart',resetA:'Reset the time counter',time:'Time',speedA:'Time speed',names:'Names',orbits:'Orbits',
-  hint:'Drag to rotate · scroll or pinch to zoom · click a planet or its name to fly to it, then zoom in to see its moons · Esc or clicking the Sun goes back · clicking the current view button (1, 2, 3) again returns to its starting view · keep zooming out to move to a larger scale',about:'About',how:'How to use',close:'Close',
+ en:{tabs:['1 · Solar System','2 · Flight through the Galaxy','3 · Milky Way'],tabsS:['1 · System','2 · Flight','3 · Galaxy'],more:'More settings',fold:'Collapse',unfold:'Expand',pause:'Pause',start:'Play',reset:'Restart',resetA:'Reset the time counter',time:'Time',speedA:'Time speed',names:'Names',orbits:'Orbits',
+  hint:'Drag to rotate · scroll or pinch to zoom · click a planet, moon or comet, or its name, to fly to it and see its facts; zoom in to see the moons · Esc or clicking the Sun goes back · clicking the current view button (1, 2, 3) again returns to its starting view · keep zooming out to move to a larger scale',about:'About',how:'How to use',close:'Close',
   err:'Could not load the three.js library. Check your internet connection and reload the page.',scale:'Scale',nav:'Controls',canvas:'3D animation: the Solar System and the Milky Way',
   langBtn:'PL',langA:'Przełącz na polski',hours:'h',myr:'million years',since:'elapsed',sinceG:'Elapsed',around:'around the centre',flew:'The Sun has travelled approx.',bkm:'billion km',
   satT:'Satellites around Earth',satTog:'Show or hide this group',satCls:['Starlink','other low orbit','medium orbit (GPS, Galileo…)','geostationary','elongated orbits'],satSrc:'Click a group to hide or show it. Active satellites, CelesTrak snapshot of 10 Dec 2026. Satellite time: 1 s = 24 min.'}};
@@ -452,9 +508,9 @@ const SATC=['#dfe8ff','#5cc8ff','#ff8ad8','#ffc847','#ff8a5c'];
 /* zapamiętane ustawienia (widok, prędkości, przełączniki) — localStorage, ta sama przeglądarka */
 const SKEY='uklad-ust';
 const ust=(()=>{try{return JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){return{}}})();
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({mode,spd:spdVal,names:showLabels,orbits:$('#ob').checked,sats:sat.on,info:!$('#info').hidden}))}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({mode,spd:spdVal,names:showLabels,orbits:$('#ob').checked,sats:sat.on,info:!$('#info').hidden,more:$('#cardMore').open,satsMin:sat.min}))}catch(e){}}
 if(ust.spd){for(const k of ['solar','galaxy'])if(ust.spd[k]>=0&&ust.spd[k]<=100)spdVal[k]=+ust.spd[k]}
-const sat={n:0,el:null,pts:null,cnt:[0,0,0,0,0],on:Array.isArray(ust.sats)&&ust.sats.length===5?ust.sats.map(v=>v?1:0):[1,1,1,1,1],fade:0};
+const sat={n:0,el:null,pts:null,cnt:[0,0,0,0,0],on:Array.isArray(ust.sats)&&ust.sats.length===5?ust.sats.map(v=>v?1:0):[1,1,1,1,1],fade:0,min:typeof ust.satsMin==='boolean'?ust.satsMin:matchMedia('(max-width:700px)').matches};
 fetch('satelity.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
   const n=a.length;sat.A=new Float64Array(n);const el=new Float64Array(n*9),pos=new Float32Array(n*3),col=new Float32Array(n*3),c=new THREE.Color();
   sat.k=new Uint8Array(n);a.forEach(([k,mm,e,i,O,w,M,t],j)=>{sat.cnt[k]++;sat.k[j]=k;
@@ -475,28 +531,38 @@ function updateSats(){const n=sat.n,el=sat.el,P=sat.pts.geometry.attributes.posi
     const x=(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,y=(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,z=sw*sI*xp+cw*sI*yp;
     const s=R*(1+.4*Math.sqrt(Math.max(0,r-RE)/RE))/r;P[j*3]=x*s;P[j*3+1]=z*s;P[j*3+2]=-y*s}
   sat.pts.geometry.attributes.position.needsUpdate=true}
-$('#sats').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k;sat.on[k]=sat.on[k]?0:1;b.setAttribute('aria-pressed',!!sat.on[k]);save()});
+$('#sats').addEventListener('click',e=>{if(e.target.closest('.sh')){sat.min=!sat.min;satLegend();save();fitCard();return}const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k;sat.on[k]=sat.on[k]?0:1;b.setAttribute('aria-pressed',!!sat.on[k]);save()});
 function satLegend(){const b=$('#sats');if(!sat.n)return;const nm=tr('satCls');
-  b.innerHTML=`<b>${tr('satT')}: ${sat.n.toLocaleString(loc())}</b>`+[0,1,2,3,4].map(k=>`<button data-k="${k}" aria-pressed="${!!sat.on[k]}" title="${tr('satTog')}"><i style="--c:${SATC[k]}"></i>${nm[k]}: ${sat.cnt[k].toLocaleString(loc())}</button>`).join('')+`<small>${tr('satSrc')}</small>`}
+  b.classList.toggle('min',sat.min);
+  b.innerHTML=`<button class="sh" aria-expanded="${!sat.min}" title="${tr(sat.min?'unfold':'fold')}">${tr('satT')}: ${sat.n.toLocaleString(loc())}<span aria-hidden="true">▾</span></button><div class="sl">`+[0,1,2,3,4].map(k=>`<button data-k="${k}" aria-pressed="${!!sat.on[k]}" title="${tr('satTog')}"><i style="--c:${SATC[k]}"></i>${nm[k]}: ${sat.cnt[k].toLocaleString(loc())}</button>`).join('')+`<small>${tr('satSrc')}</small></div>`}
 /* ---------- podlot do planety lub komety: kamera podąża za wybranym ciałem ---------- */
 const SUNF={get:v=>v.set(0,0,0),view:168,min:6};
 const targets=[SUNF,...planets.map(p=>({get:v=>p.mesh.getWorldPosition(v),view:p.rad*6+(p.moons.length?p.moons[p.moons.length-1].d*2.2:0),min:p.rad*(p.name==='Ziemia'?1.6:2.5)})),
   ...comets.map(c=>({get:v=>c.head.getWorldPosition(v),view:14,min:1.5}))];
+planets.forEach((p,i)=>targets[i+1].key=p.name);comets.forEach((c,i)=>targets[planets.length+1+i].key=c.pl);
+/* księżyce: podlot jak do planety; klikalne tylko, gdy ich nazwa ma miejsce na ekranie (moonRoom), żeby z daleka nie „łapały” kliknięć planety */
+const moonTargets=[];
 let focus=null;const fv=new THREE.Vector3(),fd=new THREE.Vector3();
-function focusOn(f){if(mode!=='solar'||busy||tw)return;focus=f===SUNF?null:f;
+function focusOn(f){if(mode!=='solar'||busy||tw)return false;focus=f===SUNF?null:f;
   const t0=controls.target.clone(),p0=camera.position.clone(),dir=p0.clone().sub(t0).normalize();
   controls.minDistance=f.min;controls.enabled=false;
-  tween(1.6,e=>{f.get(fv);controls.target.lerpVectors(t0,fv,e);camera.position.lerpVectors(p0,fd.copy(fv).addScaledVector(dir,f.view),e)},()=>{controls.enabled=true})}
+  tween(1.6,e=>{f.get(fv);controls.target.lerpVectors(t0,fv,e);camera.position.lerpVectors(p0,fd.copy(fv).addScaledVector(dir,f.view),e)},()=>{controls.enabled=true});return true}
+/* wybór ciała: podlot + karta z opisem (Słońce: powrót do całości, karta się zamyka) */
+function pick(f){if(!focusOn(f))return;if(f.key)showCard(f.key);else hideCard()}
 function moonRoom(p,gap,d){return()=>{p.mesh.getWorldPosition(pv);const ppu=innerHeight/(2*Math.tan(camera.fov*D2R/2)*camera.position.distanceTo(pv));return gap*ppu>=16&&d*ppu>=40}}
-addLabel('Słońce','b',v=>sun.getWorldPosition(v),['solar','helix'],null,()=>focusOn(SUNF));
-planets.forEach((p,i)=>{addLabel(p.name,'',v=>p.mesh.getWorldPosition(v),['solar','helix'],null,()=>focusOn(targets[i+1]));p.moons.forEach((m,k)=>addLabel(m.name,'m',v=>m.mesh.getWorldPosition(v),['solar','helix'],moonRoom(p,m.d-(k?p.moons[k-1].d:p.rad),m.d)))});
-comets.forEach((c,i)=>addLabel([c.pl,c.en],'c',v=>c.head.getWorldPosition(v),['solar','helix'],null,()=>focusOn(targets[planets.length+1+i])));
+addLabel('Słońce','b',v=>sun.getWorldPosition(v),['solar','helix'],null,()=>pick(SUNF));
+planets.forEach((p,i)=>{addLabel(p.name,'',v=>p.mesh.getWorldPosition(v),['solar','helix'],null,()=>pick(targets[i+1]));p.moons.forEach((m,k)=>{
+  const room=moonRoom(p,m.d-(k?p.moons[k-1].d:p.rad),m.d),r=m.mesh.geometry.parameters.radius;
+  const t={get:v=>m.mesh.getWorldPosition(v),view:r*9,min:Math.max(r*2.5,.3),key:m.name,ok:room,pl:p,per:Math.abs(m.per)};moonTargets.push(t);
+  addLabel(m.name,'m',v=>m.mesh.getWorldPosition(v),['solar','helix'],room,()=>pick(t))})});
+targets.push(...moonTargets);
+comets.forEach((c,i)=>addLabel([c.pl,c.en],'c',v=>c.head.getWorldPosition(v),['solar','helix'],null,()=>pick(targets[planets.length+1+i])));
 /* kliknięcie (nie przeciągnięcie) na scenie: najbliższe ciało w promieniu 28 px */
 let downXY=null;
 canvas.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY]});
 canvas.addEventListener('pointerup',e=>{if(!downXY||Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>6||mode!=='solar')return;
-  let best=null,bd=28;for(const f of targets){f.get(fv).project(camera);if(fv.z>1)continue;const d=Math.hypot((fv.x+1)/2*innerWidth-e.clientX,(1-fv.y)/2*innerHeight-e.clientY);if(d<bd){bd=d;best=f}}
-  if(best)focusOn(best)});
+  let best=null,bd=28;for(const f of targets){if(f.ok&&!f.ok())continue;f.get(fv).project(camera);if(fv.z>1)continue;const d=Math.hypot((fv.x+1)/2*innerWidth-e.clientX,(1-fv.y)/2*innerHeight-e.clientY);if(d<bd){bd=d;best=f}}
+  if(best)pick(best)});
 addLabel(['kierunek lotu → (gwiazdozbiór Łabędzia)','direction of travel → (towards Cygnus)'],'m',v=>v.copy(sys.position).setX(sys.position.x+95),['helix']);
 addLabel(['płaszczyzna Galaktyki','galactic plane'],'m',v=>v.set(Math.round(sys.position.x/GS)*GS-500,0,500),['helix']);
 addLabel('Słońce','b',v=>v.copy(gSun.position),['galaxy']);
@@ -504,7 +570,7 @@ addLabel(['Centrum Galaktyki (Sagittarius A*)','Galactic Centre (Sagittarius A*)
 
 /* ---------- treść panelu ---------- */
 const INFO={pl:{
- solar:{t:'Układ Słoneczny',d:'Słońce, osiem planet, ich największe księżyce i sześć znanych komet. Okresy obiegu są prawdziwe, a pozycje planet i komet przybliżone na dzisiejszą datę. Kliknij planetę lub kometę albo jej nazwę, by do niej podlecieć; po przybliżeniu pojawią się nazwy księżyców. Podleć do Ziemi, by zobaczyć tłok satelitów. Kliknięcie Słońca wraca do całości.',
+ solar:{t:'Układ Słoneczny',d:'Słońce, osiem planet, ich największe księżyce i sześć znanych komet. Okresy obiegu są prawdziwe, a pozycje planet i komet przybliżone na dzisiejszą datę. Kliknij planetę, księżyc lub kometę albo jej nazwę, by do niej podlecieć i przeczytać najważniejsze fakty; po przybliżeniu pojawią się nazwy księżyców. Podleć do Ziemi, by zobaczyć tłok satelitów. Kliknięcie Słońca wraca do całości.',
   f:[['Ziemia','1 obieg = 365,26 dnia'],['Jowisz','1 obieg ≈ 11,9 roku'],['Neptun','1 obieg ≈ 165 lat'],['Merkury','orbita nachylona o 7°, najbardziej wydłużona'],['Księżyc','obiega Ziemię w 27,3 dnia, orbita nachylona o 5° do orbity Ziemi'],['Kometa Halleya','1 obieg ≈ 76 lat, ostatnio przy Słońcu w 1986 r.']],
   n:'Kształty i nachylenia orbit planet są prawdziwe (dane NASA/JPL), widać je najlepiej z boku. Odległości i rozmiary są ściśnięte, by wszystko zmieściło się na ekranie; najszybsze księżyce są spowolnione. Orbity komet ściśnięto tą samą skalą, więc są mniej wydłużone niż w rzeczywistości. Kometa ma dwa warkocze, zawsze skierowane od Słońca: niebieski jonowy (prosty) i jasny pyłowy (zakrzywiony do tyłu wzdłuż orbity); oba rosną w pobliżu Słońca, a daleko od niego znikają. Jądro komety (bryła lodu i pyłu) widać po podlocie; jest mocno powiększone, a kształt umowny, poza dwupłatową 67P. Księżyce zwrócone są do planety zawsze tą samą stroną, jak w rzeczywistości. Tytan wygląda jak pomarańczowa kula, bo jego powierzchnię zasłania gęsta mgła. Części księżyców, których żadna sonda nie sfotografowała (np. północ księżyców Urana), są wypełnione jednolitym kolorem; barwy map z sondy Cassini są przygaszone. Tekstury planet, Słońca i Księżyca: Solar System Scope (solarsystemscope.com), licencja CC BY 4.0. Mapy pozostałych księżyców: NASA/JPL/USGS oraz NASA/JPL-Caltech/Space Science Institute (Cassini). Satelity przy Ziemi: wszystkie działające według katalogu CelesTrak (migawka z 10.12.2026). Wysokość nad Ziemią jest ściśnięta, by orbity geostacjonarne zmieściły się wewnątrz umownej orbity Księżyca; kierunki i nachylenia orbit są prawdziwe, a oś i obrót Ziemi zgadzają się z prawdziwym czasem, więc satelity geostacjonarne wiszą nad tymi samymi miejscami równika. Ruch liczony uproszczonym modelem (bez oporu atmosfery), więc po kilku tygodniach pozycje pojedynczych satelitów się rozjeżdżają, choć obraz całości zostaje prawdziwy. Satelity i obrót Ziemi mają własny, wolniejszy zegar.'},
  helix:{t:'Lot przez Galaktykę',d:'Słońce nie stoi w miejscu: okrąża centrum Drogi Mlecznej i zabiera planety ze sobą. Płaszczyzna ich orbit jest nachylona do kierunku lotu, więc tory planet układają się w spirale.',
@@ -514,7 +580,7 @@ const INFO={pl:{
   f:[['Średnica dysku','ok. 100 000 lat świetlnych'],['Słońce od centrum','ok. 26 000 lat świetlnych'],['Rok galaktyczny','ok. 230 mln lat'],['Od narodzin Słońca','ok. 20 obiegów']],
   n:'Uproszczenia: ramiona obracają się jak sztywna całość, a wychylenia Słońca nad dysk są mocno przesadzone.'}},
 en:{
- solar:{t:'The Solar System',d:'The Sun, eight planets, their largest moons and six well-known comets. Orbital periods are real, and planet and comet positions are approximate for today’s date. Click a planet or comet, or its name, to fly to it; zoom in and the moons’ names appear. Fly to Earth to see how crowded its orbits are. Click the Sun to go back to the whole view.',
+ solar:{t:'The Solar System',d:'The Sun, eight planets, their largest moons and six well-known comets. Orbital periods are real, and planet and comet positions are approximate for today’s date. Click a planet, moon or comet, or its name, to fly to it and read the key facts; zoom in and the moons’ names appear. Fly to Earth to see how crowded its orbits are. Click the Sun to go back to the whole view.',
   f:[['Earth','1 orbit = 365.26 days'],['Jupiter','1 orbit ≈ 11.9 years'],['Neptune','1 orbit ≈ 165 years'],['Mercury','orbit tilted 7°, the most elongated'],['Moon','orbits Earth in 27.3 days, orbit tilted 5° to Earth’s orbit'],['Halley’s Comet','1 orbit ≈ 76 years, last near the Sun in 1986']],
   n:'Orbit shapes and tilts are real (NASA/JPL data) and show best from the side. Distances and sizes are compressed to fit on screen; the fastest moons are slowed down. Comet orbits are compressed with the same scale, so they look less elongated than they really are. A comet has two tails, always pointing away from the Sun: a blue ion tail (straight) and a bright dust tail (curving back along the orbit); both grow near the Sun and vanish far from it. Fly to a comet to see its nucleus (a lump of ice and dust); it is greatly enlarged and its shape is illustrative, except for the two-lobed 67P. Moons always keep the same face towards their planet, as they do in reality. Titan looks like an orange ball because a thick haze hides its surface. Parts of moons that no spacecraft has photographed (e.g. the northern halves of Uranus’s moons) are filled with a plain colour; colours of the Cassini maps are toned down. Planet, Sun and Moon textures: Solar System Scope (solarsystemscope.com), CC BY 4.0 licence. Other moon maps: NASA/JPL/USGS and NASA/JPL-Caltech/Space Science Institute (Cassini). Satellites near Earth: all active ones in the CelesTrak catalogue (snapshot of 10 Dec 2026). Height above Earth is compressed so that geostationary orbits fit inside the illustrative orbit of the Moon; orbit directions and tilts are real, and Earth’s axis and spin match real time, so geostationary satellites hover over the same spots on the equator. Motion uses a simplified model (no atmospheric drag), so after a few weeks individual satellites drift from their true positions, though the overall picture stays true. Satellites and Earth’s spin run on their own, slower clock.'},
  helix:{t:'Flight through the Galaxy',d:'The Sun is not standing still: it orbits the centre of the Milky Way and carries the planets along. Their orbital plane is tilted to the direction of travel, so the planets trace spirals.',
@@ -524,6 +590,125 @@ en:{
   f:[['Disc diameter','approx. 100,000 light years'],['Sun from centre','approx. 26,000 light years'],['Galactic year','approx. 230 million years'],['Since the Sun’s birth','approx. 20 orbits']],
   n:'Simplifications: the arms rotate as a rigid whole, and the Sun’s excursions above the disc are greatly exaggerated.'}}};
 function showInfo(m){const i=INFO[lang][m];$('#ttl').textContent=i.t;$('#desc').textContent=i.d;$('#facts').innerHTML=i.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('#note').textContent=i.n;syncSpeed()}
+/* ---------- karta „o obiekcie”: najważniejsze fakty po kliknięciu planety, księżyca lub komety ----------
+   Liczby planet: NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet/, aktualizacja 13.11.2026):
+   [średnica km, średnia odległość od Słońca mln km, doba słoneczna h, średnia temperatura °C, liczba księżyców, grawitacja m/s²].
+   Okres obiegu planet z tablicy P (JPL), żeby zgadzał się z animacją. Księżyce: promień średni JPL (ssd.jpl.nasa.gov/sats/phys_par/), okres z tablicy M.
+   Komety: okres, peryhelium i aphelium liczone z tablicy C; następny powrót Halleya wg NASA (2061), bo stały okres bez zaburzeń planet daje 2062. Opisy sprawdzone na stronach NASA (science.nasa.gov), 10.12.2026. */
+const FS={Merkury:[4879,57.9,4222.6,167,0,3.7],Wenus:[12104,108.2,2802.0,464,0,8.9],Ziemia:[12756,149.6,24.0,15,1,9.8],Mars:[6792,228.0,24.7,-65,2,3.7],
+ Jowisz:[142984,778.5,9.9,-110,95,23.1],Saturn:[120536,1432.0,10.7,-140,274,9.0],Uran:[51118,2867.0,17.2,-195,28,8.7],Neptun:[49528,4515.0,16.1,-200,16,11.0]};
+const RMOON={'Księżyc':1737.4,Fobos:11.08,Deimos:6.2,Amaltea:83.5,Io:1821.49,Europa:1560.8,Ganimedes:2631.2,Kallisto:2410.3,Mimas:198.2,Enceladus:252.1,Tetyda:531.1,Dione:561.4,Rea:763.5,Tytan:2574.76,Hyperion:135,Japet:734.3,Miranda:235.8,Ariel:578.9,Umbriel:584.7,Tytania:788.9,Oberon:761.4,Proteus:208,Tryton:1352.6};
+const GEN={Ziemia:'Ziemi',Mars:'Marsa',Jowisz:'Jowisza',Saturn:'Saturna',Uran:'Urana',Neptun:'Neptuna'};
+/* [opis, ciekawostki] po polsku i angielsku */
+const ABOUT={
+ Merkury:{pl:['Najmniejsza planeta i najbliższa Słońcu. Prawie nie ma atmosfery, więc nie zatrzymuje ciepła: w dzień jest na niej bardzo gorąco, a w nocy bardzo zimno.','Jeden dzień na Merkurym (od wschodu do wschodu Słońca) trwa tyle, co dwa jego lata.'],
+  en:['The smallest planet and the closest to the Sun. It has almost no atmosphere to hold heat, so days are scorching and nights freezing.','One day on Mercury (sunrise to sunrise) lasts as long as two of its years.']},
+ Wenus:{pl:['Najgorętsza planeta, choć nie leży najbliżej Słońca: gęsta atmosfera z dwutlenku węgla zatrzymuje ciepło jak szklarnia.','Obraca się bardzo wolno i w przeciwną stronę niż Ziemia: jeden jej obrót trwa dłużej niż jej rok.'],
+  en:['The hottest planet, even though it is not the closest to the Sun: its thick carbon dioxide atmosphere traps heat like a greenhouse.','It spins very slowly and the opposite way to Earth: one rotation takes longer than its year.']},
+ Ziemia:{pl:['Nasza planeta: jedyne znane miejsce, gdzie jest życie i ciekła woda na powierzchni.','Oś Ziemi jest nachylona o 23,4°, dlatego mamy pory roku. Podleć bliżej, by zobaczyć tysiące satelitów.'],
+  en:['Our planet: the only known place with life and liquid water on its surface.','Earth’s axis is tilted by 23.4°, which gives us the seasons. Fly closer to see thousands of satellites.']},
+ Mars:{pl:['Czerwona planeta: pył na jej powierzchni zawiera rdzę (tlenki żelaza). Doba trwa tu prawie tyle, co na Ziemi.','Na Marsie jest Olympus Mons, największy znany wulkan w Układzie Słonecznym. Mars ma dwa małe księżyce: Fobosa i Deimosa.'],
+  en:['The red planet: its dust contains rust (iron oxides). A day here is almost as long as on Earth.','Mars has Olympus Mons, the largest known volcano in the Solar System. It has two small moons, Phobos and Deimos.']},
+ Jowisz:{pl:['Największa planeta, gazowy olbrzym z wodoru i helu. Ma ponad dwa razy większą masę niż wszystkie pozostałe planety razem.','Wielka Czerwona Plama to burza większa od Ziemi. Jowisz obraca się najszybciej ze wszystkich planet: doba trwa tu niecałe 10 godzin.'],
+  en:['The largest planet, a gas giant of hydrogen and helium. It has more than twice the mass of all the other planets combined.','The Great Red Spot is a storm bigger than Earth. Jupiter spins the fastest of all planets: a day lasts under 10 hours.']},
+ Saturn:{pl:['Planeta z najpiękniejszymi pierścieniami, zbudowanymi z kawałków lodu i skał.','To jedyna planeta o średniej gęstości mniejszej niż woda. Ma najwięcej znanych księżyców ze wszystkich planet.'],
+  en:['The planet with the most beautiful rings, made of chunks of ice and rock.','It is the only planet with an average density lower than water. It has more known moons than any other planet.']},
+ Uran:{pl:['Lodowy olbrzym, który toczy się po orbicie „na boku”: jego oś jest nachylona o prawie 98°.','Odkrył go William Herschel w 1781 r. Obraca się w przeciwną stronę niż większość planet. W 1986 r. przeleciała przy nim sonda Voyager 2.'],
+  en:['An ice giant that rolls around the Sun “on its side”: its axis is tilted by almost 98°.','William Herschel discovered it in 1781. It spins the opposite way to most planets. Voyager 2 visited it in 1986.']},
+ Neptun:{pl:['Najdalsza planeta, niebieski lodowy olbrzym. Wieją na nim wiatry szybsze niż 2000 km/h.','Odkryto go w 1846 r. dzięki obliczeniom, zanim ktokolwiek go zobaczył. Jedyną sondą, która przy nim przeleciała, był Voyager 2 (1989).'],
+  en:['The farthest planet, a blue ice giant. Its winds blow faster than 2,000 km/h.','It was found in 1846 thanks to calculations, before anyone had seen it. Voyager 2 is the only spacecraft to have flown past it (1989).']},
+ 'Księżyc':{pl:['Jedyny naturalny satelita Ziemi. Zawsze widzimy tę samą jego stronę, bo obraca się w tym samym czasie, w którym okrąża Ziemię.','To jedyne ciało poza Ziemią, na którym stanęli ludzie (pierwszy raz Apollo 11 w 1969 r.). Jego grawitacja wywołuje pływy mórz.'],
+  en:['Earth’s only natural satellite. We always see the same side, because it spins once in the time it takes to orbit Earth.','The only world besides Earth where people have walked (first Apollo 11 in 1969). Its gravity causes the ocean tides.']},
+ Fobos:{pl:['Większy z dwóch małych księżyców Marsa, nieregularny jak ziemniak. Okrąża Marsa szybciej, niż Mars się obraca.','Powoli zbliża się do Marsa: za ok. 50 mln lat rozbije się o niego albo rozpadnie w pierścień.'],
+  en:['The larger of Mars’s two small moons, lumpy like a potato. It orbits faster than Mars spins.','It is slowly closing in on Mars: in about 50 million years it will crash into it or break up into a ring.']},
+ Deimos:{pl:['Mniejszy i dalszy z dwóch księżyców Marsa, nieregularna bryła.','Oba księżyce Marsa odkrył w 1877 r. Asaph Hall.'],
+  en:['The smaller and more distant of Mars’s two moons, an irregular lump.','Both moons of Mars were discovered by Asaph Hall in 1877.']},
+ Amaltea:{pl:['Mały księżyc o nieregularnym kształcie. Krąży bliżej Jowisza niż cztery wielkie księżyce galileuszowe.','Obiega Jowisza w ok. pół doby.'],
+  en:['A small, irregularly shaped moon. It orbits closer to Jupiter than the four big Galilean moons.','It circles Jupiter in about half a day.']},
+ Io:{pl:['Najbardziej aktywny wulkanicznie świat w Układzie Słonecznym, z setkami wulkanów.','Wnętrze Io rozgrzewają siły pływowe Jowisza. Io, Europę, Ganimedesa i Kallisto odkrył Galileusz w 1610 r.'],
+  en:['The most volcanically active world in the Solar System, with hundreds of volcanoes.','Io’s interior is heated by Jupiter’s tides. Galileo discovered Io, Europa, Ganymede and Callisto in 1610.']},
+ Europa:{pl:['Lodowy księżyc, pod którego skorupą najpewniej kryje się ocean słonej wody.','To jedno z najbardziej obiecujących miejsc do szukania warunków do życia. W 2024 r. NASA wysłała do niej sondę Europa Clipper.'],
+  en:['An icy moon that most likely hides an ocean of salty water beneath its crust.','One of the most promising places to look for conditions for life. NASA launched the Europa Clipper probe towards it in 2024.']},
+ Ganimedes:{pl:['Największy księżyc w Układzie Słonecznym, większy nawet od planety Merkury.','Jedyny znany księżyc z własnym polem magnetycznym.'],
+  en:['The largest moon in the Solar System, bigger even than the planet Mercury.','The only moon known to have its own magnetic field.']},
+ Kallisto:{pl:['Ciemny księżyc z lodu i skał, najgęściej pokryty kraterami obiekt Układu Słonecznego.','Jej powierzchnia jest bardzo stara, więc kratery zapisały miliardy lat uderzeń.'],
+  en:['A dark moon of ice and rock, the most heavily cratered object in the Solar System.','Its surface is very old, so the craters record billions of years of impacts.']},
+ Mimas:{pl:['Mały lodowy księżyc z ogromnym kraterem Herschel o średnicy 130 km.','Krater Herschel ma średnicę równą mniej więcej jednej trzeciej średnicy całego Mimasa.'],
+  en:['A small icy moon with the huge Herschel crater, 130 km across.','Herschel crater is about one third as wide as Mimas itself.']},
+ Enceladus:{pl:['Najjaśniejsze ciało w Układzie Słonecznym: jego lód odbija prawie całe światło.','Z okolic bieguna południowego tryskają gejzery pary wodnej, które zasilają pierścień E Saturna. Pod lodem najpewniej jest ocean.'],
+  en:['The most reflective body in the Solar System: its ice bounces back almost all sunlight.','Geysers of water vapour shoot from its south polar region and feed Saturn’s E ring. There is most likely an ocean under the ice.']},
+ Tetyda:{pl:['Jasny lodowy księżyc Saturna, gęsto pokryty kraterami.','Odkrył go Giovanni Cassini w 1684 r.'],
+  en:['A bright icy moon of Saturn, densely covered in craters.','Giovanni Cassini discovered it in 1684.']},
+ Dione:{pl:['Lodowy księżyc Saturna z jasnymi lodowymi klifami na jednej półkuli.','Odkrył go Giovanni Cassini w 1684 r.'],
+  en:['An icy moon of Saturn with bright ice cliffs on one hemisphere.','Giovanni Cassini discovered it in 1684.']},
+ Rea:{pl:['Drugi co do wielkości księżyc Saturna, zbudowany głównie z lodu.','Odkrył go Giovanni Cassini w 1672 r.'],
+  en:['Saturn’s second-largest moon, made mostly of ice.','Giovanni Cassini discovered it in 1672.']},
+ Tytan:{pl:['Drugi co do wielkości księżyc w Układzie Słonecznym, większy od Merkurego. Ma gęstą atmosferę, a na powierzchni jeziora i morza ciekłego metanu i etanu.','W 2028 r. ma do niego wystartować latający dron NASA Dragonfly. W animacji wygląda jak pomarańczowa kula, bo powierzchnię zasłania gęsta mgła.'],
+  en:['The second-largest moon in the Solar System, bigger than Mercury. It has a thick atmosphere and lakes and seas of liquid methane and ethane.','NASA’s Dragonfly rotorcraft is due to launch to Titan in 2028. In the animation it is an orange ball, because thick haze hides its surface.']},
+ Hyperion:{pl:['Nieregularny księżyc o gąbczastym wyglądzie.','Nie obraca się równo, tylko koziołkuje chaotycznie; widać to też w animacji.'],
+  en:['An irregular moon that looks like a sponge.','It does not spin steadily but tumbles chaotically, as you can see in the animation too.']},
+ Japet:{pl:['Księżyc dwóch kolorów: jedna półkula jest ciemna jak węgiel, druga dużo jaśniejsza.','Odkrył go Giovanni Cassini 25 października 1671 r.'],
+  en:['A two-toned moon: one hemisphere is as dark as coal, the other much brighter.','Giovanni Cassini discovered it on 25 October 1671.']},
+ Miranda:{pl:['Mały księżyc Urana o dziwnej, poszarpanej powierzchni z wielkimi klifami.','Z bliska sfotografowała go sonda Voyager 2 w 1986 r.'],
+  en:['A small moon of Uranus with a strange, jumbled surface and huge cliffs.','Voyager 2 photographed it up close in 1986.']},
+ Ariel:{pl:['Jasny lodowy księżyc Urana, poprzecinany dolinami.','Ariela i Umbriela odkrył William Lassell w 1851 r.'],
+  en:['A bright icy moon of Uranus, cut by valleys.','William Lassell discovered Ariel and Umbriel in 1851.']},
+ Umbriel:{pl:['Najciemniejszy z pięciu dużych księżyców Urana.','Ariela i Umbriela odkrył William Lassell w 1851 r.'],
+  en:['The darkest of Uranus’s five large moons.','William Lassell discovered Ariel and Umbriel in 1851.']},
+ Tytania:{pl:['Największy księżyc Urana.','Tytanię i Oberona odkrył William Herschel w 1787 r.'],
+  en:['The largest moon of Uranus.','William Herschel discovered Titania and Oberon in 1787.']},
+ Oberon:{pl:['Najdalszy z pięciu dużych księżyców Urana, stary i pokryty kraterami.','Tytanię i Oberona odkrył William Herschel w 1787 r.'],
+  en:['The outermost of Uranus’s five large moons, old and cratered.','William Herschel discovered Titania and Oberon in 1787.']},
+ Proteus:{pl:['Ciemny, nieregularny księżyc Neptuna.','Odkryto go na zdjęciach sondy Voyager 2 w 1989 r.'],
+  en:['A dark, irregular moon of Neptune.','It was found in Voyager 2 images in 1989.']},
+ Tryton:{pl:['Największy księżyc Neptuna i jedyny duży księżyc, który krąży wstecznie, w przeciwną stronę niż obrót planety.','Najpewniej to obiekt z Pasa Kuipera przechwycony przez Neptuna. Ma jedną z najzimniejszych powierzchni (−235 °C), a Voyager 2 odkrył na nim gejzery.'],
+  en:['Neptune’s largest moon and the only large moon that orbits backwards, against its planet’s spin.','It is most likely a Kuiper Belt object captured by Neptune. Its surface is one of the coldest known (−235 °C), and Voyager 2 found geysers on it.']},
+ 'Kometa Halleya':{pl:['Najsłynniejsza kometa: wraca w pobliże Słońca co ok. 76 lat i bywa wtedy widoczna gołym okiem.','Okruchy z niej dają co roku dwa roje meteorów: eta Akwarydy w maju i Orionidy w październiku.'],
+  en:['The most famous comet: it returns near the Sun about every 76 years and can then be seen with the naked eye.','Its debris causes two meteor showers every year: the Eta Aquariids in May and the Orionids in October.']},
+ 'Kometa Enckego':{pl:['Kometa o najkrótszym okresie obiegu ze wszystkich znanych komet: 3,3 roku.','Jest źródłem roju meteorów Taurydów.'],
+  en:['The comet with the shortest orbital period of any known comet: 3.3 years.','It is the parent of the Taurid meteor stream.']},
+ 'Kometa Swifta–Tuttle’a':{pl:['Duża kometa: jej jądro ma ok. 26 km średnicy.','Z jej okruchów pochodzą sierpniowe Perseidy.'],
+  en:['A big comet: its nucleus is about 26 km across.','The August Perseids come from its debris.']},
+ 'Kometa Tempela–Tuttle’a':{pl:['Mała kometa (jądro ok. 3,6 km), wracająca co ok. 33 lata.','Z jej okruchów pochodzą listopadowe Leonidy. Przy jej powrotach zdarzały się burze meteorów, np. w 1966 r.'],
+  en:['A small comet (nucleus about 3.6 km) that returns about every 33 years.','The November Leonids come from its debris. Its returns have brought meteor storms, for example in 1966.']},
+ 'Kometa Czuriumow–Gierasimienko (67P)':{pl:['Kometa w kształcie gumowej kaczki: jej jądro składa się z dwóch płatów.','W latach 2014–2016 krążyła przy niej europejska sonda Rosetta, a lądownik Philae jako pierwszy wylądował na jądrze komety.'],
+  en:['A comet shaped like a rubber duck: its nucleus is made of two lobes.','From 2014 to 2016 the European Rosetta probe orbited it, and the Philae lander became the first to land on a comet’s nucleus.']},
+ 'Kometa Hale’a–Boppa':{pl:['Bardzo jasna kometa: w latach 1996–1997 przez 18 miesięcy była widoczna gołym okiem.','Odkryli ją niezależnie Alan Hale i Thomas Bopp 23 lipca 1995 r.'],
+  en:['A very bright comet: it was visible to the naked eye for 18 months in 1996–1997.','Alan Hale and Thomas Bopp discovered it independently on 23 July 1995.']}};
+const CARD={pl:{facts:'Najważniejsze fakty',close:'Zamknij',rocky:'Planeta skalista',gas:'Gazowy olbrzym',ice:'Lodowy olbrzym',moonOf:'Księżyc ',short:'Kometa krótkookresowa',long:'Kometa długookresowa',
+  diam:'Średnica',dist:'Średnio od Słońca',year:'Rok (obieg Słońca)',day:'Doba słoneczna',temp:'Średnia temperatura',moons:'Księżyce',grav:'Grawitacja',orbit:'Obieg planety',per:'Obieg Słońca',q:'Najbliżej Słońca',Q:'Najdalej od Słońca',last:'Ostatnio przy Słońcu',next:'Następnie przy Słońcu',
+  mkm:'mln km',dEarth:'dni ziemskich',back:'wstecznie',earthG:'na Ziemi 9,8',hrs:'godz.',approx:'ok. ',nasa:'wg NASA, stan na 13.11.2026',
+  srcP:'Dane: NASA Planetary Fact Sheet (13.11.2026), NASA/JPL.',srcM:'Dane: NASA/JPL.',srcC:'Dane orbity: JPL Small-Body Database; opis: NASA.'},
+ en:{facts:'Key facts',close:'Close',rocky:'Rocky planet',gas:'Gas giant',ice:'Ice giant',moonOf:'Moon of ',short:'Short-period comet',long:'Long-period comet',
+  diam:'Diameter',dist:'Mean distance from Sun',year:'Year (orbit of the Sun)',day:'Solar day',temp:'Mean temperature',moons:'Moons',grav:'Gravity',orbit:'Orbit of planet',per:'Orbit of the Sun',q:'Closest to the Sun',Q:'Farthest from the Sun',last:'Last near the Sun',next:'Next near the Sun',
+  mkm:'million km',dEarth:'Earth days',back:'backwards',earthG:'Earth 9.8',hrs:'h',approx:'approx. ',nasa:'per NASA, as of 13 Nov 2026',
+  srcP:'Data: NASA Planetary Fact Sheet (13 Nov 2026), NASA/JPL.',srcM:'Data: NASA/JPL.',srcC:'Orbit data: JPL Small-Body Database; text: NASA.'}};
+const nm=k=>lang==='pl'?k:(EN_NAMES[k]||k);
+const per=d=>d<1?`${fmt(d*24,d*24<10?1:0)} ${CARD[lang].hrs}`:d<1000?qty(d,d<10?2:1,DAYS):qty(d/365.25,1,YEARS);
+const jdYear=jd=>new Date((jd-2440587.5)*864e5).getUTCFullYear();
+let cardKey=null;
+function cardData(key){const L=CARD[lang],a=ABOUT[key][lang];
+  const pi=planets.findIndex(p=>p.name===key);
+  if(pi>=0){const [di,ds,dy,tp,mn,g]=FS[key];
+    return {k:L[pi<4?'rocky':pi<6?'gas':'ice'],t:nm(key),a,src:L.srcP,f:[[L.diam,`${fmt(di,0)} km`],[L.dist,`${fmt(ds,1)} ${L.mkm}`],[L.year,per(P[pi][2])],
+      [L.day,dy>48?`${fmt(dy,1)} ${L.hrs} (≈ ${fmt(dy/24,0)} ${L.dEarth})`:`${fmt(dy,1)} ${L.hrs}`],[L.temp,`${fmt(tp,0)} °C`],[L.moons,`${mn} (${L.nasa})`],[L.grav,`${fmt(g,1)} m/s² (${L.earthG})`]]}}
+  const ci=comets.findIndex(c=>c.pl===key);
+  if(ci>=0){const c=C[ci],e=c[2],q=c[3],aa=q/(1-e),Q=aa*(1+e),tp=c[7],pd=c[8],nowJD=Date.now()/864e5+2440587.5;
+    const n=Math.floor((nowJD-tp)/pd),last=tp+n*pd,next=last+pd;
+    return {k:L[pd/365.25<200?'short':'long'],t:lang==='pl'?c[0]:c[1],a,src:L.srcC,f:[[L.per,per(pd)],[L.q,`${fmt(q*149.6,0)} ${L.mkm} (${fmt(q,2)} AU)`],[L.Q,`${fmt(Q*149.6,0)} ${L.mkm} (${fmt(Q,1)} AU)`],[L.last,String(jdYear(last))],[L.next,key==='Kometa Halleya'?'2061 (NASA)':(jdYear(next)-new Date().getFullYear()>50?L.approx:'')+jdYear(next)]]}}
+  const mt=moonTargets.find(t=>t.key===key),pn=mt.pl.name,m=mt.pl.moons.find(x=>x.name===key);
+  return {k:lang==='pl'?L.moonOf+GEN[pn]:L.moonOf+nm(pn),t:nm(key),a,src:L.srcM,f:[[L.diam,`${fmt(2*RMOON[key],0)} km`],[L.orbit,per(m.per)+(key==='Tryton'?` (${L.back})`:'')]]}}
+function showCard(key){if(key!==cardKey)setCardMin(false);cardKey=key;const d=cardData(key),L=CARD[lang];
+  $('#cardK').textContent=d.k;$('#cardT').textContent=d.t;$('#cardD').textContent=d.a[0];$('#cardS').textContent=L.facts;
+  $('#cardF').innerHTML=d.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('#cardN').textContent=d.a[1];$('#cardSrc').textContent=d.src;
+  $('#cardX').setAttribute('aria-label',L.close);$('#cardX').title=L.close;
+  if(narrow())setInfo(false);$('#card').hidden=false;fitCard()}
+function hideCard(){cardKey=null;$('#card').hidden=true}
+function setCardMin(v){$('#card').classList.toggle('min',v);const b=$('#cardMin');b.textContent=v?'▾':'▴';b.setAttribute('aria-expanded',!v);const t=tr(v?'unfold':'fold');b.setAttribute('aria-label',t);b.title=t;fitCard()}
+const narrow=()=>matchMedia('(max-width:700px)').matches;
+/* karta: na komputerze w prawym górnym rogu, nad legendą satelitów; na telefonie pod nagłówkiem, nad paskiem przycisków */
+function fitCard(){const c=$('#card');if(c.hidden)return;const bt=$('#bar').getBoundingClientRect().top,sb=$('#sats').style.display==='grid'?$('#sats').getBoundingClientRect().top:bt;
+  const top=narrow()?$('#head').getBoundingClientRect().bottom+8:12;c.style.top=top+'px';c.style.maxHeight=Math.max(120,Math.min(bt,sb)-top-10)+'px'}
 
 /* ---------- prędkość ---------- */
 const spd=$('#spd');
@@ -544,7 +729,7 @@ function camMove(p1,t1,dur,done){const p0=camera.position.clone(),t0=controls.ta
   tween(dur,e=>{camera.position.lerpVectors(p0,p1,e);controls.target.lerpVectors(t0,t1,e)},()=>{controls.enabled=true;done&&done()})}
 function fade(mid,done){const f=$('#fade');f.style.opacity=1;setTimeout(()=>{mid();f.style.opacity=0;setTimeout(done,400)},400)}
 function enter(m){
-  mode=m;focus=null;showInfo(m);tw=null;controls.enabled=true;
+  mode=m;focus=null;hideCard();showInfo(m);tw=null;controls.enabled=true;
   if(m==='galaxy'){scene=gScene;limits(30,9000,1);sunG(tMyr,tmp);controls.target.copy(tmp);camera.position.copy(tmp).add(V(9,7,14));
     gCount=0;gNext=tMyr;camMove(V(0,2500,3300),ZERO,4)}
   else{scene=sScene;sys.position.set(0,0,0);
@@ -555,12 +740,12 @@ function startHelix(){helixMoving=true;hStart=simDays;nextSample=simDays;resetTr
 function tabs(m){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 /* ponowne kliknięcie bieżącego widoku: kamera wraca do jego ujęcia startowego (z podlotu do planety też) */
 const hp=new THREE.Vector3(),ht=new THREE.Vector3();
-function home(){if(busy||tw)return;focus=null;
+function home(){if(busy||tw)return;focus=null;hideCard();
   if(mode==='galaxy'){camMove(V(0,2500,3300),ZERO,1.6);return}
   const goal=mode==='solar'?V(0,75,150):HOFF.clone();limits(mode==='solar'?6:20,mode==='solar'?420:1800,.1);
   hp.copy(camera.position).sub(sys.position);ht.copy(controls.target).sub(sys.position);controls.enabled=false;
   tween(1.6,e=>{camera.position.lerpVectors(hp,goal,e).add(sys.position);controls.target.copy(ht).multiplyScalar(1-e).add(sys.position)},()=>{controls.enabled=true})}
-function go(m){if(m===mode){home();return}if(busy)return;busy=true;focus=null;
+function go(m){if(m===mode){home();return}if(busy)return;busy=true;focus=null;hideCard();
   tabs(m);
   if(mode==='solar'&&m==='helix'){mode='helix';showInfo(m);limits(6,1800,.1);const p0=camera.position.clone(),t0=controls.target.clone();controls.enabled=false;
     tween(2.2,e=>{sys.rotation.z=-TILT*e;camera.position.lerpVectors(p0,HOFF,e);controls.target.lerpVectors(t0,ZERO,e)},()=>{controls.enabled=true;limits(20,1800,.1);startHelix();busy=false});save();return}
@@ -582,14 +767,14 @@ function resetClock(){if(busy||tw)return;
   readout()}
 $('#reset').addEventListener('click',resetClock);
 function applyLang(){document.documentElement.lang=lang;
-  document.querySelectorAll('.tabs button').forEach((b,i)=>b.textContent=tr('tabs')[i]);
+  document.querySelectorAll('.tabs button').forEach((b,i)=>b.innerHTML=`<span class="l">${tr('tabs')[i]}</span><span class="s">${tr('tabsS')[i]}</span>`);$('#moreBtn').setAttribute('aria-label',tr('more'));setCardMin($('#card').classList.contains('min'));
   $('#tTime').textContent=tr('time');$('#tNames').textContent=tr('names');$('#tOrbits').textContent=tr('orbits');
   $('#reset').textContent=tr('reset');$('#reset').setAttribute('aria-label',tr('resetA'));spd.setAttribute('aria-label',tr('speedA'));
   $('#hint').textContent='· '+tr('hint').replaceAll(' · ','\n· ');$('#err').textContent=tr('err');$('.tabs').setAttribute('aria-label',tr('scale'));$('#bar').setAttribute('aria-label',tr('nav'));canvas.setAttribute('aria-label',tr('canvas'));
   $('#infoBtn b').textContent=tr('about');$('#tHow').textContent=tr('how');$('#infoX').setAttribute('aria-label',tr('close'));$('#infoX').title=tr('close');
   $('#lang').textContent=tr('langBtn');$('#lang').setAttribute('aria-label',tr('langA'));
   for(const l of labels)l.el.textContent=l.t[lang];
-  setPlay();showInfo(mode);readout();satLegend()}
+  setPlay();showInfo(mode);readout();satLegend();if(cardKey)showCard(cardKey)}
 $('#lang').addEventListener('click',()=>{lang=lang==='pl'?'en':'pl';try{localStorage.setItem('uklad-lang',lang)}catch(e){}applyLang()});
 play.addEventListener('click',()=>{paused=!paused;setPlay()});
 let showLabels=ust.names!==false;$('#lb').checked=showLabels;$('#ob').checked=ust.orbits!==false;
@@ -597,17 +782,21 @@ $('#lb').addEventListener('change',e=>{showLabels=e.target.checked;save()});
 $('#ob').addEventListener('change',e=>{orbitLines.forEach(o=>o.visible=e.target.checked);save()});
 orbitLines.forEach(o=>o.visible=$('#ob').checked);
 /* dymek z opisem: otwierany przyciskiem „Opis”, zamykany ✕, Esc albo kliknięciem w scenę */
-function setInfo(o){$('#info').hidden=!o;$('#infoBtn').setAttribute('aria-expanded',o);if(o)fitPanel();save()}
+function setInfo(o){if(o&&narrow())hideCard();$('#info').hidden=!o;$('#infoBtn').setAttribute('aria-expanded',o);if(o)fitPanel();save()}
 $('#infoBtn').addEventListener('click',()=>setInfo($('#info').hidden));
 $('#infoX').addEventListener('click',()=>setInfo(false));
+$('#cardX').addEventListener('click',hideCard);
+$('#cardMin').addEventListener('click',()=>setCardMin(!$('#card').classList.contains('min')));
+$('#moreBtn').addEventListener('click',()=>{const o=!$('#bar').classList.contains('open');$('#bar').classList.toggle('open',o);$('#moreBtn').setAttribute('aria-expanded',o);fitPanel();fitCard()});
+$('#cardMore').open=!!ust.more;$('#cardMore').addEventListener('toggle',()=>{fitCard();save()});
 canvas.addEventListener('pointerdown',()=>{if(!$('#info').hidden)setInfo(false)});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1')go('solar');if(e.key==='2')go('helix');if(e.key==='3')go('galaxy');if(e.key==='Escape'){if(!$('#info').hidden)setInfo(false);else if(focus)focusOn(SUNF)}if(e.key===' '&&e.target===document.body){e.preventDefault();paused=!paused;setPlay()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1')go('solar');if(e.key==='2')go('helix');if(e.key==='3')go('galaxy');if(e.key==='Escape'){if(!$('#info').hidden)setInfo(false);else if(!$('#card').hidden||focus){hideCard();if(focus)focusOn(SUNF)}}if(e.key===' '&&e.target===document.body){e.preventDefault();paused=!paused;setPlay()}});
 
 /* ---------- rozmiar ---------- */
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();G.userData.mat.uniforms.uScale.value=h/2;dust.material.uniforms.uS.value=h/2}
 /* panel opisu kończy się nad paskiem przycisków; dłuższy tekst przewija się w panelu */
-function fitPanel(){const pn=$('#info'),top=$('#head').getBoundingClientRect().bottom+8,bt=$('#bar').getBoundingClientRect().top;pn.style.top=top+'px';pn.style.maxHeight=Math.max(120,bt-top-10)+'px'}
-addEventListener('resize',fitPanel);fitPanel();
+function fitPanel(){const pn=$('#info'),top=$('#head').getBoundingClientRect().bottom+8,bt=$('#bar').getBoundingClientRect().top;document.documentElement.style.setProperty('--barH',(innerHeight-bt+8)+'px');pn.style.top=top+'px';pn.style.maxHeight=Math.max(120,bt-top-10)+'px'}
+addEventListener('resize',fitPanel);fitPanel();addEventListener('resize',fitCard);
 addEventListener('resize',resize);resize();
 
 /* ---------- pętla ---------- */
@@ -622,7 +811,7 @@ function frame(){
   if(tw){tw.t+=dt;const k=Math.min(1,tw.t/tw.dur),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;tw.fn(e);if(k>=1){const d=tw.done;tw=null;d&&d()}}
   if(!paused){
     if(mode==='galaxy')tMyr+=dt*myrPerSec(spdVal.galaxy);
-    else{const dps=daysPerSec(spdVal.solar);simDays+=dt*dps;satDays+=dt*Math.min(dps,SATDPS);
+    else{const dps=focus&&focus.per?Math.min(daysPerSec(spdVal.solar),focus.per/8):daysPerSec(spdVal.solar);simDays+=dt*dps; /* podlot do księżyca: czas zwalnia do min. 8 s na jego obieg, żeby kamera nie wirowała */satDays+=dt*Math.min(dps,SATDPS);
       for(const p of planets)for(const m of p.moons){const per=Math.max(Math.abs(m.per)/dps,.8);m.ang+=Math.sign(m.per)*dt*TAU/per}}
   }
   if(scene===sScene){
@@ -630,7 +819,7 @@ function frame(){
       if(m.moon)m.mf.rotation.y=moonNode(simDays)*D2R})});
     updateComets(simDays,paused?0:dt);sun.rotation.y+=dt*.05;
     if(sat.n){earth.mesh.getWorldPosition(pv);const f=mode==='solar'?Math.min(1,Math.max(0,(16-camera.position.distanceTo(pv))/5)):0,on=f>0;
-      sat.pts.visible=on;sat.pts.material.opacity=.6*f;if(on)updateSats();if(on!==(sat.fade>0))$('#sats').style.display=on?'grid':'none';sat.fade=f}
+      sat.pts.visible=on;sat.pts.material.opacity=.6*f;if(on)updateSats();if(on!==(sat.fade>0)){$('#sats').style.display=on?'grid':'none';fitCard()}sat.fade=f}
     if(focus&&!tw){focus.get(fv);camera.position.add(fd.copy(fv).sub(controls.target));controls.target.copy(fv)}
     if(mode==='helix'&&helixMoving){const x=VS*(simDays-hStart),dx=x-sys.position.x;sys.position.x=x;camera.position.x+=dx;controls.target.x+=dx;sampleTrails()}
     if(mode==='helix'){dust.material.uniforms.uC.value.copy(sys.position);grid.position.x=Math.round(sys.position.x/GS)*GS}
