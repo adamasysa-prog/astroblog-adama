@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teleskopy dla początkujących – Astroblog Adama</title>
 <style>
+.back-top{display:inline-block;margin:14px 16px 0;padding:8px 14px;border:1px solid #347fc2;border-radius:10px;background:#102b4c;color:#eaf2ff;text-decoration:none;font:600 15px/1.3 system-ui,Arial,sans-serif}.back-top:hover{background:#174073}
 :root{color-scheme:dark;--bg:#08111f;--panel:#111f33;--text:#eaf1ff;--muted:#b6c5dc;--accent:#78c7ff;--line:#29415f}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#172d4a 0,#08111f 55%);color:var(--text);font:17px/1.7 system-ui,Arial,sans-serif}
@@ -31,6 +32,8 @@ td{color:var(--muted)}
 .card{background:#0b1829;border:1px solid var(--line);border-radius:14px;padding:16px}
 footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 @media(max-width:600px){main{padding:12px}section,.intro{padding:17px}body{font-size:16px}}
+/* Na telefonie każdy wiersz tabeli to osobna karta, żeby nie trzeba było przesuwać w bok */
+@media(max-width:600px){table,thead,tbody,tr,td{display:block;width:auto}thead{display:none}tr{background:#0b1829;border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:6px 0}td{border:0;min-width:0;padding:4px 14px}td:first-child{color:#fff;font-weight:bold;font-size:1.05rem;padding-top:8px}td:not(:first-child)::before{content:attr(data-label) " ";color:var(--accent);font-weight:600}}
 </style>
 
 <style>
@@ -51,6 +54,7 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 </head>
 
 <body>
+<a class="back-top" href="index.html">← Astroblog Adama</a>
 <header>
 <h1>Teleskopy dla początkujących obserwatorów</h1>
 <p>Praktyczny przewodnik: jak działa teleskop, jaki typ wybrać, co można zobaczyć i ile kosztuje rozpoczęcie obserwacji nieba.</p>
@@ -99,10 +103,10 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 <table>
 <thead><tr><th>Typ</th><th>Zalety</th><th>Ograniczenia</th><th>Dla kogo?</th></tr></thead>
 <tbody>
-<tr><td>Refraktor</td><td>Prosta obsługa, mało konserwacji</td><td>Większa apertura bywa droga</td><td>Osoby ceniące wygodę, Księżyc i planety</td></tr>
-<tr><td>Newton</td><td>Duża apertura w rozsądnej cenie</td><td>Możliwa kolimacja luster</td><td>Osoby chcące obserwować wiele rodzajów obiektów</td></tr>
-<tr><td>Dobson</td><td>Duża apertura, stabilna podstawa</td><td>Jest większy i mniej poręczny</td><td>Obserwatorzy mający miejsce na przechowywanie</td></tr>
-<tr><td>Maksutow</td><td>Kompaktowa konstrukcja, dobry do planet</td><td>Węższe pole widzenia, często droższy</td><td>Osoby obserwujące głównie Księżyc i planety</td></tr>
+<tr><td data-label="Typ:">Refraktor</td><td data-label="Zalety:">Prosta obsługa, mało konserwacji</td><td data-label="Ograniczenia:">Większa apertura bywa droga</td><td data-label="Dla kogo?">Osoby ceniące wygodę, Księżyc i planety</td></tr>
+<tr><td data-label="Typ:">Newton</td><td data-label="Zalety:">Duża apertura w rozsądnej cenie</td><td data-label="Ograniczenia:">Możliwa kolimacja luster</td><td data-label="Dla kogo?">Osoby chcące obserwować wiele rodzajów obiektów</td></tr>
+<tr><td data-label="Typ:">Dobson</td><td data-label="Zalety:">Duża apertura, stabilna podstawa</td><td data-label="Ograniczenia:">Jest większy i mniej poręczny</td><td data-label="Dla kogo?">Obserwatorzy mający miejsce na przechowywanie</td></tr>
+<tr><td data-label="Typ:">Maksutow</td><td data-label="Zalety:">Kompaktowa konstrukcja, dobry do planet</td><td data-label="Ograniczenia:">Węższe pole widzenia, często droższy</td><td data-label="Dla kogo?">Osoby obserwujące głównie Księżyc i planety</td></tr>
 </tbody>
 </table>
 </section>
@@ -113,12 +117,12 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 <table>
 <thead><tr><th>Model</th><th>Typ</th><th>Przykładowa cena</th><th>Uwagi</th></tr></thead>
 <tbody>
-<tr><td>Celestron AstroMaster 70 AZ</td><td>Refraktor 70/900</td><td>ok. 869 zł</td><td>Zestaw dla początkujących</td></tr>
-<tr><td>Sky-Watcher BK1149 EQ1</td><td>Newton 114/900</td><td>ok. 879 zł</td><td>Montaż równikowy</td></tr>
-<tr><td>Sky-Watcher Dobson 130</td><td>Newton 130 mm</td><td>ok. 939 zł</td><td>Kompaktowy Dobson</td></tr>
-<tr><td>Sky-Watcher Dobson 6&quot;</td><td>Newton 150 mm</td><td>ok. 1399 zł</td><td>Większa apertura</td></tr>
-<tr><td>Sky-Watcher Dobson 8&quot;</td><td>Newton 200 mm</td><td>ok. 1879 zł</td><td>Duża apertura, większe gabaryty</td></tr>
-<tr><td>Sky-Watcher BKMAK 127 SP OTA</td><td>Maksutow 127 mm</td><td>ok. 1699 zł</td><td>Sama tuba optyczna — montaż kupuje się osobno</td></tr>
+<tr><td data-label="Model:">Celestron AstroMaster 70 AZ</td><td data-label="Typ:">Refraktor 70/900</td><td data-label="Przykładowa cena:">ok. 869 zł</td><td data-label="Uwagi:">Zestaw dla początkujących</td></tr>
+<tr><td data-label="Model:">Sky-Watcher BK1149 EQ1</td><td data-label="Typ:">Newton 114/900</td><td data-label="Przykładowa cena:">ok. 879 zł</td><td data-label="Uwagi:">Montaż równikowy</td></tr>
+<tr><td data-label="Model:">Sky-Watcher Dobson 130</td><td data-label="Typ:">Newton 130 mm</td><td data-label="Przykładowa cena:">ok. 939 zł</td><td data-label="Uwagi:">Kompaktowy Dobson</td></tr>
+<tr><td data-label="Model:">Sky-Watcher Dobson 6&quot;</td><td data-label="Typ:">Newton 150 mm</td><td data-label="Przykładowa cena:">ok. 1399 zł</td><td data-label="Uwagi:">Większa apertura</td></tr>
+<tr><td data-label="Model:">Sky-Watcher Dobson 8&quot;</td><td data-label="Typ:">Newton 200 mm</td><td data-label="Przykładowa cena:">ok. 1879 zł</td><td data-label="Uwagi:">Duża apertura, większe gabaryty</td></tr>
+<tr><td data-label="Model:">Sky-Watcher BKMAK 127 SP OTA</td><td data-label="Typ:">Maksutow 127 mm</td><td data-label="Przykładowa cena:">ok. 1699 zł</td><td data-label="Uwagi:">Sama tuba optyczna — montaż kupuje się osobno</td></tr>
 </tbody>
 </table>
 <p class="note">Ceny są orientacyjne, nie stanowią oferty sprzedaży ani gwarancji aktualnej dostępności. Nie porównuj ceny samej tuby z ceną kompletnego zestawu.</p>
