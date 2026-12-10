@@ -8,7 +8,6 @@
 <title>Teleskopy dla początkujących – jaki wybrać? | AstroBlog Adama</title>
 
 <meta name="description" content="Jaki teleskop wybrać na początek? Poznaj refraktory, teleskopy Newtona, Dobsony i Maksutowy. Dowiedz się, co można zobaczyć na nocnym niebie i na co zwrócić uwagę przy zakupie.">
-
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://astroblog.com.pl/teleskopy-dla-poczatkujacych.html">
 
@@ -47,48 +46,279 @@
 </script>
 
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#111f33;--text:#eaf1ff;--muted:#b6c5dc;--accent:#78c7ff;--line:#29415f}
+:root{
+  color-scheme:dark;
+  --bg:#08111f;
+  --panel:#111f33;
+  --text:#eaf1ff;
+  --muted:#b6c5dc;
+  --accent:#78c7ff;
+  --line:#29415f
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#172d4a 0,#08111f 55%);color:var(--text);font:17px/1.7 system-ui,Arial,sans-serif}
-header{padding:64px 20px 46px;text-align:center;background:linear-gradient(180deg,#172e4b99,transparent)}
-header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:0 auto 16px;max-width:900px}
-header p{max-width:760px;margin:auto;color:var(--muted)}
-main{max-width:1050px;margin:auto;padding:20px}
-section,.intro{background:#101e31ef;border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 12px 35px #0003}
-h2{color:var(--accent);font-size:1.65rem;margin-top:0}
-h3{color:#d5e8ff;margin-bottom:8px}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#172d4a 0,#08111f 55%);
+  color:var(--text);
+  font:17px/1.7 system-ui,Arial,sans-serif
+}
+
+header{
+  padding:64px 20px 46px;
+  text-align:center;
+  background:linear-gradient(180deg,#172e4b99,transparent)
+}
+
+header h1{
+  font-size:clamp(2rem,5vw,3.4rem);
+  line-height:1.12;
+  margin:0 auto 16px;
+  max-width:900px
+}
+
+header p{
+  max-width:760px;
+  margin:auto;
+  color:var(--muted)
+}
+
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:20px
+}
+
+section,.intro{
+  background:#101e31ef;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  margin:22px 0;
+  box-shadow:0 12px 35px #0003
+}
+
+h2{
+  color:var(--accent);
+  font-size:1.65rem;
+  margin-top:0
+}
+
+h3{
+  color:#d5e8ff;
+  margin-bottom:8px
+}
+
 p,li{color:var(--muted)}
 strong{color:var(--text)}
-.heroimg{width:100%;max-height:430px;object-fit:contain;background:#07101c;border-radius:12px}
-figure{margin:18px 0}
-figcaption{font-size:.85rem;color:#a8bbd4;margin-top:7px}
-a{color:#8ed1ff}
-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:18px 0}
-th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;min-width:135px}
-th{background:#1b3452;color:#fff}
-td{color:var(--muted)}
-.note{border-left:4px solid #78c7ff;padding:12px 16px;background:#172a42;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#0b1829;border:1px solid var(--line);border-radius:14px;padding:16px}
-footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
-@media(max-width:600px){main{padding:12px}section,.intro{padding:17px}body{font-size:16px}}
-@media(max-width:600px){table,thead,tbody,tr,td{display:block;width:auto}thead{display:none}tr{background:#0b1829;border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:6px 0}td{border:0;min-width:0;padding:4px 14px}td:first-child{color:#fff;font-weight:bold;font-size:1.05rem;padding-top:8px}td:not(:first-child)::before{content:attr(data-label) " ";color:var(--accent);font-weight:600}}
-</style>
 
-<style>
-.comments-area{max-width:900px;margin:26px auto;padding:22px;background:rgba(13,31,57,.96);border:1px solid #347fc2;border-radius:14px;color:#eaf2ff}
-.comments-area h2,.comments-area h3{color:#9bcfff;margin-top:0}
-.comments-area label{display:block;margin:12px 0 5px;font-weight:bold}
-.comments-area input,.comments-area textarea{width:100%;padding:11px;border:1px solid #52769b;border-radius:8px;background:#07182c;color:#fff;font:inherit}
-.comments-area textarea{min-height:110px;resize:vertical}
-.comments-area button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#2878c7;color:white;font-weight:bold;font-size:1rem;cursor:pointer}
-.comments-area button:disabled{opacity:.6;cursor:wait}
-.comment-card{padding:13px 15px;margin:12px 0;background:rgba(35,65,101,.65);border:1px solid #345477;border-radius:10px;overflow-wrap:anywhere}
-.comment-card p{white-space:pre-wrap;margin:8px 0 0}
-.comment-meta{color:#b6cce6;font-size:.88rem}
-.comment-status{min-height:1.5em;color:#b9d8ff}
-.comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-@media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}
+.heroimg{
+  width:100%;
+  max-height:430px;
+  object-fit:contain;
+  background:#07101c;
+  border-radius:12px
+}
+
+figure{margin:18px 0}
+
+figcaption{
+  font-size:.85rem;
+  color:#a8bbd4;
+  margin-top:7px
+}
+
+a{color:#8ed1ff}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  display:block;
+  overflow-x:auto;
+  margin:18px 0
+}
+
+th,td{
+  border:1px solid var(--line);
+  padding:11px 13px;
+  text-align:left;
+  min-width:135px
+}
+
+th{
+  background:#1b3452;
+  color:#fff
+}
+
+td{color:var(--muted)}
+
+.note{
+  border-left:4px solid #78c7ff;
+  padding:12px 16px;
+  background:#172a42;
+  border-radius:8px
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px
+}
+
+.card{
+  background:#0b1829;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px
+}
+
+footer{
+  text-align:center;
+  color:#91a6c1;
+  padding:25px;
+  font-size:.9rem
+}
+
+@media(max-width:600px){
+  main{padding:12px}
+  section,.intro{padding:17px}
+  body{font-size:16px}
+}
+
+@media(max-width:600px){
+  table,thead,tbody,tr,td{
+    display:block;
+    width:auto
+  }
+
+  thead{display:none}
+
+  tr{
+    background:#0b1829;
+    border:1px solid var(--line);
+    border-radius:12px;
+    margin:12px 0;
+    padding:6px 0
+  }
+
+  td{
+    border:0;
+    min-width:0;
+    padding:4px 14px
+  }
+
+  td:first-child{
+    color:#fff;
+    font-weight:bold;
+    font-size:1.05rem;
+    padding-top:8px
+  }
+
+  td:not(:first-child)::before{
+    content:attr(data-label) " ";
+    color:var(--accent);
+    font-weight:600
+  }
+}
+
+/* WYGLĄD KOMENTARZY */
+
+.comments-area{
+  max-width:900px;
+  margin:26px auto;
+  padding:22px;
+  background:rgba(13,31,57,.96);
+  border:1px solid #347fc2;
+  border-radius:14px;
+  color:#eaf2ff
+}
+
+.comments-area h2,
+.comments-area h3{
+  color:#9bcfff;
+  margin-top:0
+}
+
+.comments-area label{
+  display:block;
+  margin:12px 0 5px;
+  font-weight:bold
+}
+
+.comments-area input,
+.comments-area textarea{
+  width:100%;
+  padding:11px;
+  border:1px solid #52769b;
+  border-radius:8px;
+  background:#07182c;
+  color:#fff;
+  font:inherit
+}
+
+.comments-area textarea{
+  min-height:110px;
+  resize:vertical
+}
+
+.comments-area button{
+  margin-top:12px;
+  padding:10px 16px;
+  border:0;
+  border-radius:8px;
+  background:#2878c7;
+  color:white;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer
+}
+
+.comments-area button:disabled{
+  opacity:.6;
+  cursor:wait
+}
+
+.comment-card{
+  padding:13px 15px;
+  margin:12px 0;
+  background:rgba(35,65,101,.65);
+  border:1px solid #345477;
+  border-radius:10px;
+  overflow-wrap:anywhere
+}
+
+.comment-card p{
+  white-space:pre-wrap;
+  margin:8px 0 0
+}
+
+.comment-meta{
+  color:#b6cce6;
+  font-size:.88rem
+}
+
+.comment-status{
+  min-height:1.5em;
+  color:#b9d8ff
+}
+
+.comment-trap{
+  position:absolute!important;
+  left:-10000px!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important
+}
+
+@media(max-width:600px){
+  .comments-area{
+    padding:16px;
+    margin:18px 12px
+  }
+
+  .comments-area button{width:100%}
+}
 </style>
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -98,6 +328,7 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 </head>
 
 <body>
+
 <div class="ab-bar">
   <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
   <span class="ab-linki">
@@ -114,6 +345,7 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 </header>
 
 <main>
+
 <div class="intro">
 <p><strong>Najważniejsza rada:</strong> przy wyborze teleskopu zwróć uwagę przede wszystkim na średnicę obiektywu lub lustra, stabilność montażu i łatwość obsługi. Nie kupuj sprzętu wyłącznie na podstawie obiecanego powiększenia.</p>
 </div>
@@ -134,6 +366,7 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 <h2>2. Najpopularniejsze rodzaje teleskopów</h2>
 
 <div class="grid">
+
 <div class="card">
 <h3>Refraktor – teleskop soczewkowy</h3>
 <figure>
@@ -160,6 +393,7 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 </figure>
 <p>To odmiana teleskopu Newtona na prostej, stabilnej podstawie. Jest ceniony za dużą aperturę i łatwość ręcznego prowadzenia.</p>
 </div>
+
 </div>
 </section>
 
@@ -287,91 +521,103 @@ footer{text-align:center;color:#91a6c1;padding:25px;font-size:.9rem}
 <p class="note"><strong>Bezpieczeństwo:</strong> nigdy nie kieruj teleskopu na Słońce bez specjalistycznego, prawidłowo zamocowanego filtra słonecznego przeznaczonego do obserwacji teleskopowych. Zwykłe okulary przeciwsłoneczne ani improwizowane filtry nie chronią wzroku.</p>
 </section>
 
-    <section id="zdjecia">
-      <h2>8. Zdjęcia i licencje</h2>
-      <p>
-        Zdjęcia w artykule powinny pochodzić z legalnych źródeł. Możesz
-        korzystać z własnych fotografii albo zdjęć udostępnionych na
-        odpowiednich licencjach.
-      </p>
-      <p>
-        Przed wykorzystaniem zdjęcia sprawdź jego licencję i wymagania
-        dotyczące podpisania autora.
-      </p>
-    </section>
+<section id="zdjecia">
+<h2>8. Zdjęcia i licencje</h2>
+<p>Zdjęcia w artykule powinny pochodzić z legalnych źródeł. Możesz korzystać z własnych fotografii albo zdjęć udostępnionych na odpowiednich licencjach.</p>
+<p>Przed wykorzystaniem zdjęcia sprawdź jego licencję i wymagania dotyczące podpisania autora.</p>
+</section>
 
-    <script type="application/json" class="quiz-questions">
-    [
-      {
-        "question": "Jaki teleskop jest dobrym wyborem na początek?",
-        "answers": [
-          "Duży teleskop profesjonalny",
-          "Prosty teleskop dopasowany do budżetu i miejsca obserwacji",
-          "Dowolny teleskop bez statywu"
-        ],
-        "correct": 1,
-        "explanation": "Na początek najlepiej wybrać teleskop, który odpowiada Twoim potrzebom i warunkom obserwacji."
-      },
-      {
-        "question": "Co oznacza skrót DS?",
-        "answers": [
-          "Deep Sky",
-          "Długi statyw",
-          "Dodatkowy sensor"
-        ],
-        "correct": 0,
-        "explanation": "DS oznacza Deep Sky, czyli obiekty głębokiego nieba, takie jak galaktyki, mgławice i gromady gwiazd."
-      },
-      {
-        "question": "Do czego najlepiej nadaje się teleskop Dobsona?",
-        "answers": [
-          "Do obserwacji obiektów na Ziemi",
-          "Do obserwacji nieba, w tym obiektów głębokiego nieba",
-          "Wyłącznie do fotografowania"
-        ],
-        "correct": 1,
-        "explanation": "Dobsony mają dużą aperturę w stosunku do ceny i dobrze sprawdzają się w obserwacjach wizualnych."
-      },
-      {
-        "question": "Co warto zrobić przed rozpoczęciem obserwacji?",
-        "answers": [
-          "Sprawdzić pogodę i przygotować sprzęt",
-          "Patrzeć bezpośrednio na Słońce",
-          "Nie sprawdzać ustawienia teleskopu"
-        ],
-        "correct": 0,
-        "explanation": "Dobra pogoda i przygotowany sprzęt pomagają w udanych obserwacjach."
-      }
-    ]
-    </script>
-  </main>
+<script type="application/json" class="quiz-questions">
+[
+  {
+    "question": "Jaki teleskop jest dobrym wyborem na początek?",
+    "answers": [
+      "Duży teleskop profesjonalny",
+      "Prosty teleskop dopasowany do budżetu i miejsca obserwacji",
+      "Dowolny teleskop bez statywu"
+    ],
+    "correct": 1,
+    "explanation": "Na początek najlepiej wybrać teleskop, który odpowiada Twoim potrzebom i warunkom obserwacji."
+  },
+  {
+    "question": "Co oznacza skrót DS?",
+    "answers": [
+      "Deep Sky",
+      "Długi statyw",
+      "Dodatkowy sensor"
+    ],
+    "correct": 0,
+    "explanation": "DS oznacza Deep Sky, czyli obiekty głębokiego nieba, takie jak galaktyki, mgławice i gromady gwiazd."
+  },
+  {
+    "question": "Do czego najlepiej nadaje się teleskop Dobsona?",
+    "answers": [
+      "Do obserwacji obiektów na Ziemi",
+      "Do obserwacji nieba, w tym obiektów głębokiego nieba",
+      "Wyłącznie do fotografowania"
+    ],
+    "correct": 1,
+    "explanation": "Dobsony mają dużą aperturę w stosunku do ceny i dobrze sprawdzają się w obserwacjach wizualnych."
+  },
+  {
+    "question": "Co warto zrobić przed rozpoczęciem obserwacji?",
+    "answers": [
+      "Sprawdzić pogodę i przygotować sprzęt",
+      "Patrzeć bezpośrednio na Słońce",
+      "Nie sprawdzać ustawienia teleskopu"
+    ],
+    "correct": 0,
+    "explanation": "Dobra pogoda i przygotowany sprzęt pomagają w udanych obserwacjach."
+  }
+]
+</script>
 
-  <section id="komentarze">
-    <h2>Komentarze</h2>
-    <p>Masz pytanie lub chcesz podzielić się swoimi obserwacjami? Napisz komentarz!</p>
+</main>
 
-    <form id="comment-form">
-      <label for="comment-name">Imię lub pseudonim:</label>
-      <input type="text" id="comment-name" name="name" required>
+<!-- POPRAWIONA SEKCJA KOMENTARZY -->
+<section id="komentarze" class="comments-area">
 
-      <label for="comment-text">Komentarz:</label>
-      <textarea id="comment-text" name="comment" rows="4" required></textarea>
+<h2>Komentarze</h2>
+<p>Masz pytanie lub chcesz podzielić się swoimi obserwacjami? Napisz komentarz!</p>
 
-      <button type="submit">Dodaj komentarz</button>
-    </form>
+<form id="comment-form" class="comment-form">
 
-    <div id="comments-list">
-      <p>Ładowanie komentarzy...</p>
-    </div>
-  </section>
+<label for="comment-name">Imię lub pseudonim:</label>
+<input
+  type="text"
+  id="comment-name"
+  name="name"
+  required
+>
 
-  <footer>
-    <p>&copy; 2026 Astroblog Adama. Wszelkie prawa zastrzeżone.</p>
-  </footer>
+<label for="comment-text">Komentarz:</label>
+<textarea
+  id="comment-text"
+  name="comment"
+  rows="4"
+  required
+></textarea>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="comments.js"></script>
-  <script src="music.js"></script>
+<button type="submit">Dodaj komentarz</button>
+
+<p class="comment-status" aria-live="polite"></p>
+
+</form>
+
+<div id="comments-list" class="comments-list">
+<p>Ładowanie komentarzy...</p>
+</div>
+
+</section>
+
+<footer>
+<p>&copy; 2026 Astroblog Adama. Wszelkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="comments.js"></script>
+<script src="music.js"></script>
+
 </body>
 </html>
