@@ -14,20 +14,20 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="AstroBlog Adama">
-<meta property="og:title" content="Teleskopy dla początkujących – jaki wybrać?">
+<meta property="og:title" content="Jaki teleskop dla początkujących? Poradnik wyboru – Astroblog Adama">
 <meta property="og:description" content="Praktyczny przewodnik po teleskopach dla początkujących miłośników astronomii.">
 <meta property="og:url" content="https://astroblog.com.pl/teleskopy-dla-poczatkujacych.html">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Teleskopy dla początkujących – AstroBlog Adama">
+<meta name="twitter:title" content="Jaki teleskop dla początkujących? Poradnik wyboru – AstroBlog Adama">
 <meta name="twitter:description" content="Dowiedz się, jaki teleskop wybrać na początek przygody z astronomią.">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Teleskopy dla początkujących obserwatorów",
-  "description": "Praktyczny przewodnik po teleskopach dla początkujących. Poznaj rodzaje teleskopów, ich zalety, ograniczenia i możliwości obserwacyjne.",
+  "headline": "Jaki teleskop dla początkujących? Poradnik wyboru",
+  "description": "Dowiedz się, jaki teleskop wybrać na początek. Poznaj refraktory, teleskopy Newtona, Dobsony i Maksutowy oraz ich zastosowania.",
   "inLanguage": "pl",
   "author": {
     "@type": "Organization",
@@ -340,7 +340,7 @@ footer{
 </div>
 
 <header>
-<h1>Teleskopy dla początkujących obserwatorów</h1>
+<h1>Jaki teleskop dla początkujących? Poradnik wyboru</h1>
 <p>Praktyczny przewodnik: jak działa teleskop, jaki typ wybrać, co można zobaczyć i ile kosztuje rozpoczęcie obserwacji nieba.</p>
 </header>
 
@@ -574,48 +574,23 @@ footer{
 
 </main>
 
-<!-- POPRAWIONA SEKCJA KOMENTARZY -->
-
 <section id="komentarze" class="comments-area">
   <h2>Komentarze</h2>
   <p>Możesz podzielić się swoją opinią lub zadać pytanie dotyczące teleskopów.</p>
 
-  <form
-    class="comment-form"
-    data-article="teleskopy-dla-poczatkujacych"
-  >
+  <form class="comment-form" data-article="teleskopy-dla-poczatkujacych">
     <label for="comment-nickname">Imię lub pseudonim:</label>
-    <input
-      type="text"
-      id="comment-nickname"
-      name="nickname"
-      maxlength="40"
-      required
-    >
+    <input type="text" id="comment-nickname" name="nickname" maxlength="40" required>
 
     <label for="comment-body">Komentarz:</label>
-    <textarea
-      id="comment-body"
-      name="body"
-      rows="4"
-      maxlength="2000"
-      required
-    ></textarea>
+    <textarea id="comment-body" name="body" rows="4" maxlength="2000" required></textarea>
 
-    <!-- Pole techniczne zabezpieczające przed spamem -->
     <div class="comment-trap" aria-hidden="true">
       <label for="comment-website">Strona internetowa:</label>
-      <input
-        type="text"
-        id="comment-website"
-        name="website"
-        tabindex="-1"
-        autocomplete="off"
-      >
+      <input type="text" id="comment-website" name="website" tabindex="-1" autocomplete="off">
     </div>
 
     <button type="submit">Dodaj komentarz</button>
-
     <p class="comment-status" aria-live="polite"></p>
   </form>
 
@@ -623,3 +598,15 @@ footer{
     <p>Ładowanie komentarzy...</p>
   </div>
 </section>
+
+<footer>
+  <p>© AstroBlog Adama – blog astronomiczny</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="comments.js"></script>
+<script src="music.js"></script>
+
+</body>
+</html>
