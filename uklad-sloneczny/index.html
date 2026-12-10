@@ -536,7 +536,7 @@ function satLegend(){const b=$('#sats');if(!sat.n)return;const nm=tr('satCls');
   b.classList.toggle('min',sat.min);
   b.innerHTML=`<button class="sh" aria-expanded="${!sat.min}" title="${tr(sat.min?'unfold':'fold')}">${tr('satT')}: ${sat.n.toLocaleString(loc())}<span aria-hidden="true">▾</span></button><div class="sl">`+[0,1,2,3,4].map(k=>`<button data-k="${k}" aria-pressed="${!!sat.on[k]}" title="${tr('satTog')}"><i style="--c:${SATC[k]}"></i>${nm[k]}: ${sat.cnt[k].toLocaleString(loc())}</button>`).join('')+`<small>${tr('satSrc')}</small></div>`}
 /* ---------- podlot do planety lub komety: kamera podąża za wybranym ciałem ---------- */
-const SUNF={get:v=>v.set(0,0,0),view:168,min:6};
+const SUNF={get:v=>v.set(0,0,0),view:168,min:6,key:'Słońce'};
 const targets=[SUNF,...planets.map(p=>({get:v=>p.mesh.getWorldPosition(v),view:p.rad*6+(p.moons.length?p.moons[p.moons.length-1].d*2.2:0),min:p.rad*(p.name==='Ziemia'?1.6:2.5)})),
   ...comets.map(c=>({get:v=>c.head.getWorldPosition(v),view:14,min:1.5}))];
 planets.forEach((p,i)=>targets[i+1].key=p.name);comets.forEach((c,i)=>targets[planets.length+1+i].key=c.pl);
@@ -547,7 +547,7 @@ function focusOn(f){if(mode!=='solar'||busy||tw)return false;focus=f===SUNF?null
   const t0=controls.target.clone(),p0=camera.position.clone(),dir=p0.clone().sub(t0).normalize();
   controls.minDistance=f.min;controls.enabled=false;
   tween(1.6,e=>{f.get(fv);controls.target.lerpVectors(t0,fv,e);camera.position.lerpVectors(p0,fd.copy(fv).addScaledVector(dir,f.view),e)},()=>{controls.enabled=true});return true}
-/* wybór ciała: podlot + karta z opisem (Słońce: powrót do całości, karta się zamyka) */
+/* wybór ciała: podlot + karta z opisem (Słońce: powrót do całości i karta Słońca) */
 function pick(f){if(!focusOn(f))return;if(f.key)showCard(f.key);else hideCard()}
 function moonRoom(p,gap,d){return()=>{p.mesh.getWorldPosition(pv);const ppu=innerHeight/(2*Math.tan(camera.fov*D2R/2)*camera.position.distanceTo(pv));return gap*ppu>=16&&d*ppu>=40}}
 addLabel('Słońce','b',v=>sun.getWorldPosition(v),['solar','helix'],null,()=>pick(SUNF));
@@ -601,6 +601,8 @@ const RMOON={'Księżyc':1737.4,Fobos:11.08,Deimos:6.2,Amaltea:83.5,Io:1821.49,E
 const GEN={Ziemia:'Ziemi',Mars:'Marsa',Jowisz:'Jowisza',Saturn:'Saturna',Uran:'Urana',Neptun:'Neptuna'};
 /* [opis, ciekawostki] po polsku i angielsku */
 const ABOUT={
+ 'Słońce':{pl:['Gwiazda w środku Układu Słonecznego: kula gorącego gazu, głównie wodoru i helu. Skupia 99,8% masy całego układu.','W jądrze, w temperaturze ok. 15 mln °C, wodór zamienia się w hel; ta energia daje Ziemi światło i ciepło. Słońce powstało ok. 4,6 mld lat temu.'],
+  en:['The star at the centre of the Solar System: a ball of hot gas, mostly hydrogen and helium. It holds 99.8% of the whole system’s mass.','In its core, at about 15 million °C, hydrogen turns into helium; this energy gives Earth light and warmth. The Sun formed about 4.6 billion years ago.']},
  Merkury:{pl:['Najmniejsza planeta i najbliższa Słońcu. Prawie nie ma atmosfery, więc nie zatrzymuje ciepła: w dzień jest na niej bardzo gorąco, a w nocy bardzo zimno.','Jeden dzień na Merkurym (od wschodu do wschodu Słońca) trwa tyle, co dwa jego lata.'],
   en:['The smallest planet and the closest to the Sun. It has almost no atmosphere to hold heat, so days are scorching and nights freezing.','One day on Mercury (sunrise to sunrise) lasts as long as two of its years.']},
  Wenus:{pl:['Najgorętsza planeta, choć nie leży najbliżej Słońca: gęsta atmosfera z dwutlenku węgla zatrzymuje ciepło jak szklarnia.','Obraca się bardzo wolno i w przeciwną stronę niż Ziemia: jeden jej obrót trwa dłużej niż jej rok.'],
@@ -675,11 +677,11 @@ const ABOUT={
   en:['A comet shaped like a rubber duck: its nucleus is made of two lobes.','From 2014 to 2016 the European Rosetta probe orbited it, and the Philae lander became the first to land on a comet’s nucleus.']},
  'Kometa Hale’a–Boppa':{pl:['Bardzo jasna kometa: w latach 1996–1997 przez 18 miesięcy była widoczna gołym okiem.','Odkryli ją niezależnie Alan Hale i Thomas Bopp 23 lipca 1995 r.'],
   en:['A very bright comet: it was visible to the naked eye for 18 months in 1996–1997.','Alan Hale and Thomas Bopp discovered it independently on 23 July 1995.']}};
-const CARD={pl:{facts:'Najważniejsze fakty',close:'Zamknij',rocky:'Planeta skalista',gas:'Gazowy olbrzym',ice:'Lodowy olbrzym',moonOf:'Księżyc ',short:'Kometa krótkookresowa',long:'Kometa długookresowa',
+const CARD={pl:{star:'Gwiazda (żółty karzeł)',mass:'Masa',earths:'mas Ziemi',surf:'Powierzchnia',core:'Jądro',coreV:'ok. 15 mln °C',fromE:'Od Ziemi',light:'światło leci 8 min 19 s',srcS:'Dane: NASA Sun Fact Sheet (9.05.2024), NASA (science.nasa.gov).',facts:'Najważniejsze fakty',close:'Zamknij',rocky:'Planeta skalista',gas:'Gazowy olbrzym',ice:'Lodowy olbrzym',moonOf:'Księżyc ',short:'Kometa krótkookresowa',long:'Kometa długookresowa',
   diam:'Średnica',dist:'Średnio od Słońca',year:'Rok (obieg Słońca)',day:'Doba słoneczna',temp:'Średnia temperatura',moons:'Księżyce',grav:'Grawitacja',orbit:'Obieg planety',per:'Obieg Słońca',q:'Najbliżej Słońca',Q:'Najdalej od Słońca',last:'Ostatnio przy Słońcu',next:'Następnie przy Słońcu',
   mkm:'mln km',dEarth:'dni ziemskich',back:'wstecznie',earthG:'na Ziemi 9,8',hrs:'godz.',approx:'ok. ',nasa:'wg NASA, stan na 13.11.2026',
   srcP:'Dane: NASA Planetary Fact Sheet (13.11.2026), NASA/JPL.',srcM:'Dane: NASA/JPL.',srcC:'Dane orbity: JPL Small-Body Database; opis: NASA.'},
- en:{facts:'Key facts',close:'Close',rocky:'Rocky planet',gas:'Gas giant',ice:'Ice giant',moonOf:'Moon of ',short:'Short-period comet',long:'Long-period comet',
+ en:{star:'Star (yellow dwarf)',mass:'Mass',earths:'Earth masses',surf:'Surface',core:'Core',coreV:'approx. 15 million °C',fromE:'From Earth',light:'light takes 8 min 19 s',srcS:'Data: NASA Sun Fact Sheet (9 May 2024), NASA (science.nasa.gov).',facts:'Key facts',close:'Close',rocky:'Rocky planet',gas:'Gas giant',ice:'Ice giant',moonOf:'Moon of ',short:'Short-period comet',long:'Long-period comet',
   diam:'Diameter',dist:'Mean distance from Sun',year:'Year (orbit of the Sun)',day:'Solar day',temp:'Mean temperature',moons:'Moons',grav:'Gravity',orbit:'Orbit of planet',per:'Orbit of the Sun',q:'Closest to the Sun',Q:'Farthest from the Sun',last:'Last near the Sun',next:'Next near the Sun',
   mkm:'million km',dEarth:'Earth days',back:'backwards',earthG:'Earth 9.8',hrs:'h',approx:'approx. ',nasa:'per NASA, as of 13 Nov 2026',
   srcP:'Data: NASA Planetary Fact Sheet (13 Nov 2026), NASA/JPL.',srcM:'Data: NASA/JPL.',srcC:'Orbit data: JPL Small-Body Database; text: NASA.'}};
@@ -688,6 +690,7 @@ const per=d=>d<1?`${fmt(d*24,d*24<10?1:0)} ${CARD[lang].hrs}`:d<1000?qty(d,d<10?
 const jdYear=jd=>new Date((jd-2440587.5)*864e5).getUTCFullYear();
 let cardKey=null;
 function cardData(key){const L=CARD[lang],a=ABOUT[key][lang];
+  if(key==='Słońce')return {k:L.star,t:nm(key),a,src:L.srcS,f:[[L.diam,`${fmt(1391400,0)} km`],[L.mass,`${fmt(332900,0)} ${L.earths}`],[L.surf,`${L.approx}5500 °C`],[L.core,L.coreV],[L.fromE,`${fmt(149.6,1)} ${L.mkm} (${L.light})`],[L.grav,`${fmt(274,0)} m/s² (${L.earthG})`]]};
   const pi=planets.findIndex(p=>p.name===key);
   if(pi>=0){const [di,ds,dy,tp,mn,g]=FS[key];
     return {k:L[pi<4?'rocky':pi<6?'gas':'ice'],t:nm(key),a,src:L.srcP,f:[[L.diam,`${fmt(di,0)} km`],[L.dist,`${fmt(ds,1)} ${L.mkm}`],[L.year,per(P[pi][2])],
@@ -818,7 +821,7 @@ function frame(){
     planets.forEach(p=>{orbitPos(p,simDays,p.pivot.position);if(p===earth)p.mesh.rotation.y=gmst(satDays);else p.mesh.rotation.y+=dt*.4;p.moons.forEach(m=>{m.mesh.position.set(Math.cos(m.ang)*m.d,0,-Math.sin(m.ang)*m.d);if(m.locked)m.mesh.rotation.y=m.ang+Math.PI;else m.mesh.rotation.y+=dt*.9; // obrót synchroniczny: ta sama strona (środek mapy, długość 0°) zawsze do planety; Hyperion koziołkuje chaotycznie
       if(m.moon)m.mf.rotation.y=moonNode(simDays)*D2R})});
     updateComets(simDays,paused?0:dt);sun.rotation.y+=dt*.05;
-    if(sat.n){earth.mesh.getWorldPosition(pv);const f=mode==='solar'?Math.min(1,Math.max(0,(16-camera.position.distanceTo(pv))/5)):0,on=f>0;
+    if(sat.n){earth.mesh.getWorldPosition(pv);const f=mode==='solar'&&focus===targets[3]?Math.min(1,Math.max(0,(16-camera.position.distanceTo(pv))/5)):0,on=f>0;
       sat.pts.visible=on;sat.pts.material.opacity=.6*f;if(on)updateSats();if(on!==(sat.fade>0)){$('#sats').style.display=on?'grid':'none';fitCard()}sat.fade=f}
     if(focus&&!tw){focus.get(fv);camera.position.add(fd.copy(fv).sub(controls.target));controls.target.copy(fv)}
     if(mode==='helix'&&helixMoving){const x=VS*(simDays-hStart),dx=x-sys.position.x;sys.position.x=x;camera.position.x+=dx;controls.target.x+=dx;sampleTrails()}
