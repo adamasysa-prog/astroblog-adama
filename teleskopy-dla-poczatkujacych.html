@@ -575,49 +575,51 @@ footer{
 </main>
 
 <!-- POPRAWIONA SEKCJA KOMENTARZY -->
+
 <section id="komentarze" class="comments-area">
+  <h2>Komentarze</h2>
+  <p>Możesz podzielić się swoją opinią lub zadać pytanie dotyczące teleskopów.</p>
 
-<h2>Komentarze</h2>
-<p>Masz pytanie lub chcesz podzielić się swoimi obserwacjami? Napisz komentarz!</p>
+  <form
+    class="comment-form"
+    data-article="teleskopy-dla-poczatkujacych"
+  >
+    <label for="comment-nickname">Imię lub pseudonim:</label>
+    <input
+      type="text"
+      id="comment-nickname"
+      name="nickname"
+      maxlength="40"
+      required
+    >
 
-<form id="comment-form" class="comment-form">
+    <label for="comment-body">Komentarz:</label>
+    <textarea
+      id="comment-body"
+      name="body"
+      rows="4"
+      maxlength="2000"
+      required
+    ></textarea>
 
-<label for="comment-name">Imię lub pseudonim:</label>
-<input
-  type="text"
-  id="comment-name"
-  name="name"
-  required
->
+    <!-- Pole techniczne zabezpieczające przed spamem -->
+    <div class="comment-trap" aria-hidden="true">
+      <label for="comment-website">Strona internetowa:</label>
+      <input
+        type="text"
+        id="comment-website"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      >
+    </div>
 
-<label for="comment-text">Komentarz:</label>
-<textarea
-  id="comment-text"
-  name="comment"
-  rows="4"
-  required
-></textarea>
+    <button type="submit">Dodaj komentarz</button>
 
-<button type="submit">Dodaj komentarz</button>
+    <p class="comment-status" aria-live="polite"></p>
+  </form>
 
-<p class="comment-status" aria-live="polite"></p>
-
-</form>
-
-<div id="comments-list" class="comments-list">
-<p>Ładowanie komentarzy...</p>
-</div>
-
+  <div id="comments-list" class="comments-list">
+    <p>Ładowanie komentarzy...</p>
+  </div>
 </section>
-
-<footer>
-<p>&copy; 2026 Astroblog Adama. Wszelkie prawa zastrzeżone.</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="comments.js"></script>
-<script src="music.js"></script>
-
-</body>
-</html>
