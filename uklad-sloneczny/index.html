@@ -26,12 +26,17 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .lbl.k{pointer-events:auto;cursor:pointer}
 .lbl.k:hover{color:#fff;text-decoration:underline}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .38s ease}
-#head{position:fixed;top:12px;left:12px;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 24px));padding:8px 8px 8px 14px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px}
+#head{position:fixed;top:12px;left:12px;display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100vw - 24px));padding:8px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px}
 #head .ht{flex:1}
 #head h1{font-size:17px;line-height:1.2;margin:0;font-weight:600;letter-spacing:.01em}
 #read{font-size:13px;color:var(--sun);font-variant-numeric:tabular-nums;margin:1px 0 0;line-height:1.3}
 #infoBtn{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;font-size:14px}
 #infoBtn span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:600;font-style:italic;font-family:Georgia,serif}
+#home{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;font-size:14px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px}
+#home:hover{background:rgba(255,255,255,.12)}
+#home:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#musicBtn{flex:none;min-height:40px;width:44px;padding:0;font-size:18px}
+#musicBtn[aria-pressed=true]{background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.5)}
 #infoBtn[aria-expanded=true]{background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.5)}
 #info{position:fixed;left:12px;width:min(360px,calc(100vw - 24px));padding:16px 18px 14px;background:rgba(6,9,22,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #info[hidden]{display:none}
@@ -92,10 +97,13 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
 #sats button[aria-pressed=false] i{background:none}
 #sats small{font-size:12px;color:var(--dim);margin-top:4px}
 @media(max-width:700px){
-  #head{top:8px;left:8px;max-width:calc(100vw - 16px);padding:6px 6px 6px 12px}
+  #head{top:8px;left:8px;max-width:calc(100vw - 16px);padding:6px;gap:8px}
   #head h1{font-size:15px}
   #read{font-size:12px}
   #infoBtn b{display:none}
+  #home{min-height:36px;padding:0 10px}
+  #home b{display:none}
+  #musicBtn{min-height:36px;width:38px;font-size:16px}
   #info{left:8px;width:calc(100vw - 16px)}
   #card{right:8px;width:calc(100vw - 16px)}
   #bar{bottom:8px;width:calc(100vw - 16px);max-width:none;gap:6px;padding:6px;border-radius:12px}
@@ -128,8 +136,10 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
 <canvas id="c" tabindex="0" aria-label="Animacja 3D: Układ Słoneczny i Droga Mleczna"></canvas>
 <div id="labels"></div>
 <header id="head">
+  <a id="home" href="../index.html" aria-label="Wróć na stronę główną bloga" title="Wróć na stronę główną bloga"><span aria-hidden="true">←</span><b>Blog</b></a>
   <div class="ht"><h1 id="ttl" aria-live="polite">Układ Słoneczny</h1><p id="read"></p><p id="err">Nie udało się wczytać biblioteki three.js. Sprawdź połączenie z internetem i odśwież stronę.</p></div>
   <button id="infoBtn" aria-expanded="false" aria-controls="info"><span aria-hidden="true">i</span><b>Opis</b></button>
+  <button id="musicBtn" aria-pressed="false" aria-label="Włącz muzykę" title="Włącz muzykę">🔇</button>
 </header>
 <section id="info" hidden>
   <button id="infoX" aria-label="Zamknij opis" title="Zamknij opis">✕</button>
@@ -171,6 +181,7 @@ label.tg input{width:18px;height:18px;accent-color:var(--sun);margin:0}
 <script>
 window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'||String(e.message).includes('three')){document.getElementById('err').style.display='block'}},true);
 </script>
+<script src="muzyka.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -197,12 +208,12 @@ const UI={
  pl:{tabs:['1 · Układ Słoneczny','2 · Lot przez Galaktykę','3 · Droga Mleczna'],tabsS:['1 · Układ','2 · Lot','3 · Galaktyka'],more:'Więcej ustawień',fold:'Zwiń',unfold:'Rozwiń',pause:'Pauza',start:'Start',reset:'Od nowa',resetA:'Zeruj licznik czasu',time:'Czas',speedA:'Prędkość czasu',names:'Nazwy',orbits:'Orbity',
   hint:'Przeciągnij, by obrócić · kółko lub szczypanie, by przybliżyć · kliknij planetę, księżyc lub kometę albo jej nazwę, by do niej podlecieć i zobaczyć opis z faktami; przybliż, by zobaczyć księżyce · Esc lub kliknięcie Słońca wraca · ponowne kliknięcie przycisku widoku (1, 2, 3) wraca do jego widoku startowego · oddalaj dalej, by przejść do większej skali',about:'Opis',how:'Jak sterować',close:'Zamknij opis',
   err:'Nie udało się wczytać biblioteki three.js. Sprawdź połączenie z internetem i odśwież stronę.',scale:'Skala',nav:'Sterowanie',canvas:'Animacja 3D: Układ Słoneczny i Droga Mleczna',
-  langBtn:'EN',langA:'Switch to English',hours:'godz.',myr:'mln lat',since:'od startu',sinceG:'Od startu',around:'wokół centrum',flew:'Słońce przeleciało ok.',bkm:'mld km',
+  langBtn:'EN',langA:'Switch to English',home:'Wróć na stronę główną bloga',hours:'godz.',myr:'mln lat',since:'od startu',sinceG:'Od startu',around:'wokół centrum',flew:'Słońce przeleciało ok.',bkm:'mld km',
   satT:'Satelity wokół Ziemi',satTog:'Pokaż lub ukryj tę grupę',satCls:['Starlink','inne na niskiej orbicie','średnia orbita (GPS, Galileo…)','geostacjonarne','orbity wydłużone'],satSrc:'Kliknij grupę, by ją ukryć lub pokazać. Działające satelity, migawka CelesTrak z 10.12.2026. Czas satelitów: 1 s = 24 min.'},
  en:{tabs:['1 · Solar System','2 · Flight through the Galaxy','3 · Milky Way'],tabsS:['1 · System','2 · Flight','3 · Galaxy'],more:'More settings',fold:'Collapse',unfold:'Expand',pause:'Pause',start:'Play',reset:'Restart',resetA:'Reset the time counter',time:'Time',speedA:'Time speed',names:'Names',orbits:'Orbits',
   hint:'Drag to rotate · scroll or pinch to zoom · click a planet, moon or comet, or its name, to fly to it and see its facts; zoom in to see the moons · Esc or clicking the Sun goes back · clicking the current view button (1, 2, 3) again returns to its starting view · keep zooming out to move to a larger scale',about:'About',how:'How to use',close:'Close',
   err:'Could not load the three.js library. Check your internet connection and reload the page.',scale:'Scale',nav:'Controls',canvas:'3D animation: the Solar System and the Milky Way',
-  langBtn:'PL',langA:'Przełącz na polski',hours:'h',myr:'million years',since:'elapsed',sinceG:'Elapsed',around:'around the centre',flew:'The Sun has travelled approx.',bkm:'billion km',
+  langBtn:'PL',langA:'Przełącz na polski',home:'Back to the blog home page',hours:'h',myr:'million years',since:'elapsed',sinceG:'Elapsed',around:'around the centre',flew:'The Sun has travelled approx.',bkm:'billion km',
   satT:'Satellites around Earth',satTog:'Show or hide this group',satCls:['Starlink','other low orbit','medium orbit (GPS, Galileo…)','geostationary','elongated orbits'],satSrc:'Click a group to hide or show it. Active satellites, CelesTrak snapshot of 10 Dec 2026. Satellite time: 1 s = 24 min.'}};
 const tr=k=>UI[lang][k];
 const EN_NAMES={'Słońce':'Sun','Merkury':'Mercury','Wenus':'Venus','Ziemia':'Earth','Jowisz':'Jupiter','Uran':'Uranus','Neptun':'Neptune','Księżyc':'Moon','Fobos':'Phobos','Ganimedes':'Ganymede','Kallisto':'Callisto','Rea':'Rhea','Tytan':'Titan','Tryton':'Triton','Tytania':'Titania','Japet':'Iapetus','Tetyda':'Tethys','Dione':'Dione','Hyperion':'Hyperion','Amaltea':'Amalthea'};
@@ -775,7 +786,7 @@ function applyLang(){document.documentElement.lang=lang;
   $('#reset').textContent=tr('reset');$('#reset').setAttribute('aria-label',tr('resetA'));spd.setAttribute('aria-label',tr('speedA'));
   $('#hint').textContent='· '+tr('hint').replaceAll(' · ','\n· ');$('#err').textContent=tr('err');$('.tabs').setAttribute('aria-label',tr('scale'));$('#bar').setAttribute('aria-label',tr('nav'));canvas.setAttribute('aria-label',tr('canvas'));
   $('#infoBtn b').textContent=tr('about');$('#tHow').textContent=tr('how');$('#infoX').setAttribute('aria-label',tr('close'));$('#infoX').title=tr('close');
-  $('#lang').textContent=tr('langBtn');$('#lang').setAttribute('aria-label',tr('langA'));
+  $('#home').setAttribute('aria-label',tr('home'));$('#home').title=tr('home');$('#lang').textContent=tr('langBtn');$('#lang').setAttribute('aria-label',tr('langA'));
   for(const l of labels)l.el.textContent=l.t[lang];
   setPlay();showInfo(mode);readout();satLegend();if(cardKey)showCard(cardKey)}
 $('#lang').addEventListener('click',()=>{lang=lang==='pl'?'en':'pl';try{localStorage.setItem('uklad-lang',lang)}catch(e){}applyLang()});
