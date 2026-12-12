@@ -9,6 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:#eaf2ff;font:16px/1.7 Arial,sans-serif}
@@ -29,11 +30,72 @@ figcaption{color:#a9bfdc;font-size:13px;margin-top:7px}
 .back{display:inline-block;margin:18px 0 30px;color:#9bd0ff;font-weight:bold}
 footer{text-align:center;padding:22px;color:#9eb4d1;background:#08182b;border-top:1px solid #203b5d}
 .related a,.sources a{color:#9bd0ff}
-@media(max-width:520px){nav a{display:inline-block;margin:5px 8px}article,.facts{padding:17px}}
+
+/* GALERIA ZDJĘĆ */
+.gallery{
+  margin:30px 0;
+  padding:22px;
+  background:linear-gradient(145deg,#102b4b,#0b1c32);
+  border:1px solid #347fc2;
+  border-radius:16px;
+}
+.gallery h2{
+  margin-top:0;
+  text-align:center;
+}
+.gallery-intro{
+  color:#c4d9f3;
+  text-align:center;
+  margin-bottom:22px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.gallery figure{
+  margin:0;
+  overflow:hidden;
+  background:#07182c;
+  border:1px solid #345477;
+  border-radius:12px;
+}
+.gallery img{
+  display:block;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+.gallery figure:hover img{
+  transform:scale(1.04);
+}
+.gallery figcaption{
+  padding:10px 12px;
+  margin:0;
+  line-height:1.5;
+}
+.gallery-note{
+  color:#9eb9d9;
+  font-size:12px;
+  text-align:center;
+  margin:18px 0 0;
+}
+@media(max-width:600px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery{padding:15px}
+}
+@media(max-width:520px){
+  nav a{display:inline-block;margin:5px 8px}
+  article,.facts{padding:17px}
+}
 </style>
+
 <link rel="stylesheet" href="wspolne.css">
 </head>
+
 <body>
+
 <div class="ab-bar">
   <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
   <span class="ab-linki">
@@ -50,6 +112,7 @@ footer{text-align:center;padding:22px;color:#9eb4d1;background:#08182b;border-to
 </header>
 
 <main>
+
 <div class="tag">Misje kosmiczne • Jowisz • Europa</div>
 
 <h2>Europa Clipper – misja NASA, która zbada tajemniczy ocean pod lodem księżyca Jowisza</h2>
@@ -61,9 +124,76 @@ posiadać warunki sprzyjające życiu.
 </p>
 
 <figure>
-<img src="https://science.nasa.gov/wp-content/uploads/2024/06/europa-clipper-europa-flyby4-16x9-1.jpg?crop=1&amp;format=jpeg&amp;w=4096" alt="Artystyczna wizja sondy NASA Europa Clipper przelatującej nad lodową powierzchnią Europy">
+<img src="https://science.nasa.gov/wp-content/uploads/2024/06/europa-clipper-europa-flyby4-16x9-1.jpg?crop=1&amp;format=jpeg&amp;w=4096"
+alt="Artystyczna wizja sondy NASA Europa Clipper przelatującej nad lodową powierzchnią Europy"
+loading="lazy">
 <figcaption>Artystyczna wizja sondy Europa Clipper podczas przelotu nad Europą. Ilustracja: NASA/JPL-Caltech.</figcaption>
 </figure>
+
+<!-- GALERIA ZDJĘĆ EUROPA CLIPPER -->
+<section class="gallery">
+<h2>📸 Galeria zdjęć – Europa Clipper i lodowy świat Europy</h2>
+
+<p class="gallery-intro">
+Zobacz, jak może wyglądać sonda NASA, jej podróż do Jowisza oraz tajemniczy księżyc Europa.
+</p>
+
+<div class="gallery-grid">
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/09/pia26068-europa-clipper-artists-concept.jpg"
+alt="Artystyczna wizja sondy Europa Clipper w przestrzeni kosmicznej"
+loading="lazy">
+<figcaption>Europa Clipper w przestrzeni kosmicznej – artystyczna wizja misji NASA.</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2023/06/ns-clppr-srfc-100622-031-00000-e1717777645312.jpg"
+alt="Wizja lodowej powierzchni księżyca Europa"
+loading="lazy">
+<figcaption>Lodowa powierzchnia Europy, którą sonda będzie badać podczas bliskich przelotów.</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/09/europas-mysterious-interior-artists-concept.jpg"
+alt="Przekrój przedstawiający wnętrze księżyca Europa i ocean pod lodem"
+loading="lazy">
+<figcaption>Co może kryć się pod lodową skorupą Europy? Wizja jej tajemniczego wnętrza.</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-liftoff-hi-res-1920x640-1.jpg?w=1024"
+alt="Start misji Europa Clipper"
+loading="lazy">
+<figcaption>Start misji Europa Clipper – początek podróży w kierunku Jowisza.</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/07/europa-clipper-takes-center-stage.jpg?w=1024"
+alt="Sonda Europa Clipper przygotowywana do misji"
+loading="lazy">
+<figcaption>Sonda Europa Clipper przygotowana do swojej niezwykłej misji.</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-separates-from-rocket-booster-16x9-1.jpg?w=1024"
+alt="Wizja sondy Europa Clipper oddzielającej się od rakiety"
+loading="lazy">
+<figcaption>Artystyczna wizja sondy oddzielającej się od rakiety nośnej.</figcaption>
+</figure>
+
+</div>
+
+<p class="gallery-note">
+Materiały wizualne: NASA / JPL-Caltech. Niektóre zdjęcia są ilustracjami artystycznymi, a nie fotografiami wykonanymi przez sondę.
+</p>
+</section>
 
 <article>
 <h2>Europa – lodowy księżyc Jowisza</h2>
@@ -95,7 +225,9 @@ sprzyjać życiu.
 </article>
 
 <figure>
-<img src="https://www.jpl.nasa.gov/site/NSET/static/assets/images/homepage/EuropaClipper.jpeg" alt="Wizja artystyczna sondy Europa Clipper nad księżycem Europa z Jowiszem w tle">
+<img src="https://www.jpl.nasa.gov/site/NSET/static/assets/images/homepage/EuropaClipper.jpeg"
+alt="Wizja artystyczna sondy Europa Clipper nad księżycem Europa z Jowiszem w tle"
+loading="lazy">
 <figcaption>Europa Clipper nad spękaną powierzchnią Europy, z Jowiszem w tle. Ilustracja koncepcyjna NASA/JPL-Caltech.</figcaption>
 </figure>
 
@@ -392,5 +524,6 @@ sprawia jednak, że jest to jedna z najbardziej fascynujących misji współczes
   <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
   <p><a href="index.html">← Wróć na stronę główną</a></p>
 </div>
+
 </body>
 </html>
