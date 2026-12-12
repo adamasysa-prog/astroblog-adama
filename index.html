@@ -91,9 +91,7 @@
       margin-top: 0;
     }
 
-    .solar-sim-card p {
-      color: #d7eaff;
-    }
+    .solar-sim-card p { color: #d7eaff; }
 
     header {
       background: rgba(5, 17, 39, 0.95);
@@ -164,8 +162,114 @@
       padding: 22px;
     }
 
-    /* GŁÓWNY QUIZ ASTRONOMICZNY */
+    /* WYSZUKIWARKA ARTYKUŁÓW */
+    .article-search {
+      background: rgba(13, 31, 57, 0.96);
+      border: 1px solid #398fe0;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 25px 0 35px;
+      box-shadow: 0 0 22px rgba(36, 118, 199, 0.2);
+    }
 
+    .article-search h2 {
+      color: #75c7ff;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .article-search > p {
+      color: #d7eaff;
+      text-align: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      max-width: 700px;
+      margin: 18px auto 0;
+    }
+
+    #article-search-input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px 48px 15px 16px;
+      border: 1px solid #398fe0;
+      border-radius: 10px;
+      background: #07182c;
+      color: white;
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #article-search-input::placeholder { color: #a9bfd8; }
+
+    #article-search-input:focus {
+      border-color: #75c7ff;
+      box-shadow: 0 0 0 3px rgba(117, 199, 255, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.3rem;
+      pointer-events: none;
+    }
+
+    #article-search-results {
+      max-width: 700px;
+      margin: 18px auto 0;
+    }
+
+    .search-result {
+      display: block;
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #345477;
+      border-radius: 10px;
+      background: rgba(35, 65, 101, 0.65);
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .search-result:hover {
+      border-color: #75c7ff;
+      background: rgba(36, 118, 199, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .search-result strong {
+      display: block;
+      color: #75c7ff;
+      margin-bottom: 6px;
+    }
+
+    .search-result span {
+      display: block;
+      color: #d7eaff;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .search-message {
+      color: #b9d8ff;
+      text-align: center;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    .search-count {
+      color: #a9c5ff;
+      text-align: center;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    /* GŁÓWNY QUIZ ASTRONOMICZNY */
     #astro-quiz {
       background: rgba(13, 23, 49, 0.97);
       border: 1px solid #398fe0;
@@ -266,9 +370,7 @@
       cursor: pointer;
     }
 
-    #astro-quiz .quiz-primary:hover {
-      background: #b1caff;
-    }
+    #astro-quiz .quiz-primary:hover { background: #b1caff; }
 
     #astro-quiz .quiz-result {
       text-align: center;
@@ -296,20 +398,32 @@
     /* KARUZELA NAJNOWSZYCH ARTYKUŁÓW */
     .news-carousel { margin: 35px 0; }
     .news-carousel > h2 { color: #75c7ff; }
+
     .news-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
+
     .news-grid .article-card {
       margin: 0;
       display: flex;
       flex-direction: column;
       animation: newsFade .5s ease;
     }
-    .news-grid .article-card .article-button { margin-top: auto; align-self: flex-start; }
+
+    .news-grid .article-card .article-button {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
     .news-grid .article-card[hidden] { display: none; }
-    @keyframes newsFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    @keyframes newsFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
     .news-controls {
       display: flex;
       align-items: center;
@@ -317,6 +431,7 @@
       gap: 14px;
       margin-top: 20px;
     }
+
     .news-controls button {
       background: #2476c7;
       color: white;
@@ -327,8 +442,10 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     .news-controls button:hover { background: #398fe0; }
     .news-dots { display: flex; gap: 8px; }
+
     .news-dots button {
       width: 12px;
       height: 12px;
@@ -336,9 +453,19 @@
       border-radius: 50%;
       background: #2b4a70;
     }
+
     .news-dots button.active { background: #75c7ff; }
-    .news-info { text-align: center; color: #a9c5ff; font-size: .9rem; margin-top: 10px; }
-    @media (max-width: 800px) { .news-grid { grid-template-columns: 1fr; } }
+
+    .news-info {
+      text-align: center;
+      color: #a9c5ff;
+      font-size: .9rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
 
     footer {
       background: rgba(5, 17, 39, 0.95);
@@ -435,9 +562,7 @@
 
     @media (max-width: 600px) {
       #astro-quiz { padding: 18px; }
-
       #astro-quiz h2 { font-size: 1.6rem; }
-
       #astro-quiz .quiz-question { font-size: 1.1rem; }
 
       .comments-area {
@@ -446,13 +571,16 @@
       }
 
       .comments-area button { width: 100%; }
+      .article-search { padding: 18px; }
     }
 
     /* Menu na telefonie: zwinięte pod przyciskiem ☰ */
     .menu-btn { display: none; }
+
     @media (max-width: 600px) {
       header { padding: 16px; }
       header h1 { margin: 0 0 10px; }
+
       .menu-btn {
         display: inline-block;
         padding: 9px 18px;
@@ -464,8 +592,10 @@
         font-weight: bold;
         cursor: pointer;
       }
+
       header nav { display: none; margin-top: 10px; }
       header.menu-open nav { display: block; }
+
       header nav a {
         display: block;
         margin: 0;
@@ -503,6 +633,28 @@
         Witaj na Astroblogu Adama! Poznaj galaktyki,
         czarne dziury, planety i niezwykłe zjawiska kosmiczne.
       </p>
+    </section>
+
+    <!-- WYSZUKIWARKA ARTYKUŁÓW -->
+    <section class="article-search" aria-labelledby="search-heading">
+      <h2 id="search-heading">🔎 Wyszukiwarka artykułów</h2>
+      <p>Wpisz temat, który Cię interesuje, np. Voyager, Mars, komety lub teleskopy.</p>
+
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="article-search-input"
+          placeholder="Czego szukasz w kosmosie?"
+          autocomplete="off"
+          aria-label="Wyszukaj artykuły"
+          aria-controls="article-search-results"
+        >
+        <span class="search-icon" aria-hidden="true">🔭</span>
+      </div>
+
+      <div id="article-search-results" aria-live="polite">
+        <p class="search-message">Zacznij pisać, aby znaleźć artykuły Astrobloga.</p>
+      </div>
     </section>
 
     <section id="galeria">
@@ -791,33 +943,49 @@
       var controls = document.createElement("div");
       controls.className = "news-controls";
       var prev = document.createElement("button");
-      prev.type = "button"; prev.textContent = "←"; prev.setAttribute("aria-label", "Poprzednie artykuły");
+      prev.type = "button";
+      prev.textContent = "←";
+      prev.setAttribute("aria-label", "Poprzednie artykuły");
+
       var next = document.createElement("button");
-      next.type = "button"; next.textContent = "→"; next.setAttribute("aria-label", "Następne artykuły");
+      next.type = "button";
+      next.textContent = "→";
+      next.setAttribute("aria-label", "Następne artykuły");
+
       var dots = document.createElement("div");
       dots.className = "news-dots";
       var dotButtons = [];
+
       for (var i = 0; i < pages; i++) {
         (function (n) {
           var d = document.createElement("button");
           d.type = "button";
           d.setAttribute("aria-label", "Strona " + (n + 1));
           d.addEventListener("click", function () { show(n); restart(); });
-          dots.appendChild(d); dotButtons.push(d);
+          dots.appendChild(d);
+          dotButtons.push(d);
         })(i);
       }
-      controls.appendChild(prev); controls.appendChild(dots); controls.appendChild(next);
+
+      controls.appendChild(prev);
+      controls.appendChild(dots);
+      controls.appendChild(next);
+
       var info = document.createElement("p");
       info.className = "news-info";
-      wrap.appendChild(controls); wrap.appendChild(info);
+      wrap.appendChild(controls);
+      wrap.appendChild(info);
 
       function show(n) {
         page = (n + pages) % pages;
         cards.forEach(function (c, i) {
           c.hidden = Math.floor(i / PER_PAGE) !== page;
         });
-        dotButtons.forEach(function (d, i) { d.classList.toggle("active", i === page); });
-        info.textContent = "Strona " + (page + 1) + " z " + pages + (page === 0 ? " – najnowsze artykuły" : " – starsze artykuły");
+        dotButtons.forEach(function (d, i) {
+          d.classList.toggle("active", i === page);
+        });
+        info.textContent = "Strona " + (page + 1) + " z " + pages +
+          (page === 0 ? " – najnowsze artykuły" : " – starsze artykuły");
       }
 
       function waski() {
@@ -851,10 +1019,119 @@
       }
 
       window.addEventListener("hashchange", goToHash);
-
       show(0);
       goToHash();
       restart();
+    })();
+  </script>
+
+  <!-- SKRYPT WYSZUKIWARKI -->
+  <script>
+    (function () {
+      var input = document.getElementById("article-search-input");
+      var results = document.getElementById("article-search-results");
+
+      if (!input || !results) return;
+
+      /*
+        Wyszukiwarka zbiera:
+        - karty artykułów w karuzeli,
+        - artykuł o czarnych dziurach.
+        Nowe karty z klasą article-card i datą będą dodawane automatycznie.
+      */
+
+      var articles = Array.prototype.slice.call(
+        document.querySelectorAll(".article-card[data-date], main > article")
+      );
+
+      function normalize(text) {
+        return String(text || "")
+          .toLocaleLowerCase("pl")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/ł/g, "l")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      var searchData = articles.map(function (article) {
+        var heading = article.querySelector("h2");
+        var paragraphs = Array.prototype.slice.call(article.querySelectorAll("p"));
+        var link = article.querySelector("a[href]");
+
+        var title = heading ? heading.textContent.trim() : "Artykuł";
+        var description = paragraphs.map(function (p) {
+          return p.textContent.trim();
+        }).join(" ");
+
+        var href = link
+          ? link.getAttribute("href")
+          : (article.id ? "#" + article.id : "#");
+
+        return {
+          title: title,
+          description: description,
+          href: href,
+          searchText: normalize(title + " " + description)
+        };
+      });
+
+      function showMessage(message) {
+        results.textContent = "";
+        var p = document.createElement("p");
+        p.className = "search-message";
+        p.textContent = message;
+        results.appendChild(p);
+      }
+
+      function search() {
+        var query = normalize(input.value);
+
+        if (!query) {
+          showMessage("Zacznij pisać, aby znaleźć artykuły Astrobloga.");
+          return;
+        }
+
+        var words = query.split(" ").filter(Boolean);
+
+        var matches = searchData.filter(function (article) {
+          return words.every(function (word) {
+            return article.searchText.includes(word);
+          });
+        });
+
+        results.textContent = "";
+
+        if (matches.length === 0) {
+          showMessage("Nie znaleziono artykułów. Spróbuj wpisać inną frazę, np. „Voyager” albo „teleskop”.");
+          return;
+        }
+
+        var count = document.createElement("p");
+        count.className = "search-count";
+        count.textContent = "Znaleziono artykułów: " + matches.length;
+        results.appendChild(count);
+
+        matches.forEach(function (article) {
+          var link = document.createElement("a");
+          link.className = "search-result";
+          link.href = article.href;
+
+          var title = document.createElement("strong");
+          title.textContent = article.title;
+
+          var description = document.createElement("span");
+          description.textContent = article.description.length > 190
+            ? article.description.slice(0, 187) + "..."
+            : article.description;
+
+          link.appendChild(title);
+          link.appendChild(description);
+          results.appendChild(link);
+        });
+      }
+
+      input.addEventListener("input", search);
     })();
   </script>
 
