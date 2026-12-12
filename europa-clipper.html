@@ -12,82 +12,233 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:#eaf2ff;font:16px/1.7 Arial,sans-serif}
-header{text-align:center;padding:28px 16px;background:linear-gradient(135deg,#102c55,#071426);border-bottom:1px solid #24466f}
-header h1{margin:0;font-size:clamp(28px,5vw,42px)}
-header p{margin:6px 0 0;color:#b8ccec}
-nav{text-align:center;background:#0c203b;padding:13px}
-nav a{color:#c9e2ff;text-decoration:none;margin:0 10px;font-weight:bold}
-main{width:min(900px,92%);margin:30px auto}
-.tag{color:#83c5ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
-h2{color:#8fcaff;line-height:1.25}
-.intro{font-size:19px;color:#d5e6ff}
-article,.facts{background:#10233d;border:1px solid #24466f;border-radius:14px;padding:22px;margin:20px 0}
-figure{margin:24px 0}
-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #345477}
-figcaption{color:#a9bfdc;font-size:13px;margin-top:7px}
-.facts ul{padding-left:22px}
-.back{display:inline-block;margin:18px 0 30px;color:#9bd0ff;font-weight:bold}
-footer{text-align:center;padding:22px;color:#9eb4d1;background:#08182b;border-top:1px solid #203b5d}
-.related a,.sources a{color:#9bd0ff}
 
-/* GALERIA ZDJĘĆ */
-.gallery{
-  margin:30px 0;
-  padding:22px;
-  background:linear-gradient(145deg,#102b4b,#0b1c32);
-  border:1px solid #347fc2;
-  border-radius:16px;
-}
-.gallery h2{
-  margin-top:0;
-  text-align:center;
-}
-.gallery-intro{
-  color:#c4d9f3;
-  text-align:center;
-  margin-bottom:22px;
-}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-.gallery figure{
+body{
   margin:0;
-  overflow:hidden;
-  background:#07182c;
-  border:1px solid #345477;
-  border-radius:12px;
+  background:#071426;
+  color:#eaf2ff;
+  font:16px/1.7 Arial,sans-serif;
 }
-.gallery img{
+
+header{
+  text-align:center;
+  padding:28px 16px;
+  background:linear-gradient(135deg,#102c55,#071426);
+  border-bottom:1px solid #24466f;
+}
+
+header h1{
+  margin:0;
+  font-size:clamp(28px,5vw,42px);
+}
+
+header p{
+  margin:6px 0 0;
+  color:#b8ccec;
+}
+
+nav{
+  text-align:center;
+  background:#0c203b;
+  padding:13px;
+}
+
+nav a{
+  color:#c9e2ff;
+  text-decoration:none;
+  margin:0 10px;
+  font-weight:bold;
+}
+
+main{
+  width:min(900px,92%);
+  margin:30px auto;
+}
+
+.tag{
+  color:#83c5ff;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+h2{
+  color:#8fcaff;
+  line-height:1.25;
+}
+
+.intro{
+  font-size:19px;
+  color:#d5e6ff;
+}
+
+article,.facts{
+  background:#10233d;
+  border:1px solid #24466f;
+  border-radius:14px;
+  padding:22px;
+  margin:20px 0;
+}
+
+figure{
+  margin:28px 0;
+  padding:10px;
+  background:#10233d;
+  border:1px solid #24466f;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+figure img{
   display:block;
   width:100%;
-  aspect-ratio:16/10;
-  object-fit:cover;
-  transition:transform .35s ease;
+  height:auto;
+  border-radius:10px;
+  border:1px solid #345477;
 }
-.gallery figure:hover img{
-  transform:scale(1.04);
+
+figcaption{
+  color:#a9bfdc;
+  font-size:13px;
+  margin-top:9px;
+  padding:0 4px;
 }
-.gallery figcaption{
-  padding:10px 12px;
-  margin:0;
-  line-height:1.5;
+
+.facts ul{
+  padding-left:22px;
 }
-.gallery-note{
-  color:#9eb9d9;
-  font-size:12px;
+
+.back{
+  display:inline-block;
+  margin:18px 0 30px;
+  color:#9bd0ff;
+  font-weight:bold;
+}
+
+footer{
   text-align:center;
-  margin:18px 0 0;
+  padding:22px;
+  color:#9eb4d1;
+  background:#08182b;
+  border-top:1px solid #203b5d;
 }
+
+.related a,.sources a{
+  color:#9bd0ff;
+}
+
+/* KOMENTARZE */
+.comments-area{
+  max-width:900px;
+  margin:26px auto;
+  padding:22px;
+  background:rgba(13,31,57,.96);
+  border:1px solid #347fc2;
+  border-radius:14px;
+  color:#eaf2ff;
+}
+
+.comments-area h2,.comments-area h3{
+  color:#9bcfff;
+  margin-top:0;
+}
+
+.comments-area label{
+  display:block;
+  margin:12px 0 5px;
+  font-weight:bold;
+}
+
+.comments-area input,.comments-area textarea{
+  width:100%;
+  padding:11px;
+  border:1px solid #52769b;
+  border-radius:8px;
+  background:#07182c;
+  color:#fff;
+  font:inherit;
+}
+
+.comments-area textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.comments-area button{
+  margin-top:12px;
+  padding:10px 16px;
+  border:0;
+  border-radius:8px;
+  background:#2878c7;
+  color:white;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.comments-area button:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
+.comment-card{
+  padding:13px 15px;
+  margin:12px 0;
+  background:rgba(35,65,101,.65);
+  border:1px solid #345477;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
+
+.comment-card p{
+  white-space:pre-wrap;
+  margin:8px 0 0;
+}
+
+.comment-meta{
+  color:#b6cce6;
+  font-size:.88rem;
+}
+
+.comment-status{
+  min-height:1.5em;
+  color:#b9d8ff;
+}
+
+.comment-trap{
+  position:absolute!important;
+  left:-10000px!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important;
+}
+
 @media(max-width:600px){
-  .gallery-grid{grid-template-columns:1fr}
-  .gallery{padding:15px}
+  .comments-area{
+    padding:16px;
+    margin:18px 12px;
+  }
+
+  .comments-area button{
+    width:100%;
+  }
 }
+
 @media(max-width:520px){
-  nav a{display:inline-block;margin:5px 8px}
-  article,.facts{padding:17px}
+  nav a{
+    display:inline-block;
+    margin:5px 8px;
+  }
+
+  article,.facts{
+    padding:17px;
+  }
+
+  figure{
+    padding:7px;
+    margin:20px 0;
+  }
 }
 </style>
 
@@ -124,85 +275,35 @@ posiadać warunki sprzyjające życiu.
 </p>
 
 <figure>
-<img src="https://science.nasa.gov/wp-content/uploads/2024/06/europa-clipper-europa-flyby4-16x9-1.jpg?crop=1&amp;format=jpeg&amp;w=4096"
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/06/europa-clipper-europa-flyby4-16x9-1.jpg?crop=1&amp;format=jpeg&amp;w=4096"
 alt="Artystyczna wizja sondy NASA Europa Clipper przelatującej nad lodową powierzchnią Europy"
 loading="lazy">
-<figcaption>Artystyczna wizja sondy Europa Clipper podczas przelotu nad Europą. Ilustracja: NASA/JPL-Caltech.</figcaption>
+<figcaption>
+Artystyczna wizja sondy Europa Clipper podczas przelotu nad Europą. Ilustracja: NASA/JPL-Caltech.
+</figcaption>
 </figure>
-
-<!-- GALERIA ZDJĘĆ EUROPA CLIPPER -->
-<section class="gallery">
-<h2>📸 Galeria zdjęć – Europa Clipper i lodowy świat Europy</h2>
-
-<p class="gallery-intro">
-Zobacz, jak może wyglądać sonda NASA, jej podróż do Jowisza oraz tajemniczy księżyc Europa.
-</p>
-
-<div class="gallery-grid">
 
 <figure>
 <img
 src="https://science.nasa.gov/wp-content/uploads/2024/09/pia26068-europa-clipper-artists-concept.jpg"
-alt="Artystyczna wizja sondy Europa Clipper w przestrzeni kosmicznej"
+alt="Sonda Europa Clipper w przestrzeni kosmicznej"
 loading="lazy">
-<figcaption>Europa Clipper w przestrzeni kosmicznej – artystyczna wizja misji NASA.</figcaption>
+<figcaption>
+Tak może wyglądać sonda Europa Clipper podczas swojej podróży przez Układ Słoneczny. Ilustracja NASA.
+</figcaption>
 </figure>
-
-<figure>
-<img
-src="https://science.nasa.gov/wp-content/uploads/2023/06/ns-clppr-srfc-100622-031-00000-e1717777645312.jpg"
-alt="Wizja lodowej powierzchni księżyca Europa"
-loading="lazy">
-<figcaption>Lodowa powierzchnia Europy, którą sonda będzie badać podczas bliskich przelotów.</figcaption>
-</figure>
-
-<figure>
-<img
-src="https://science.nasa.gov/wp-content/uploads/2024/09/europas-mysterious-interior-artists-concept.jpg"
-alt="Przekrój przedstawiający wnętrze księżyca Europa i ocean pod lodem"
-loading="lazy">
-<figcaption>Co może kryć się pod lodową skorupą Europy? Wizja jej tajemniczego wnętrza.</figcaption>
-</figure>
-
-<figure>
-<img
-src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-liftoff-hi-res-1920x640-1.jpg?w=1024"
-alt="Start misji Europa Clipper"
-loading="lazy">
-<figcaption>Start misji Europa Clipper – początek podróży w kierunku Jowisza.</figcaption>
-</figure>
-
-<figure>
-<img
-src="https://science.nasa.gov/wp-content/uploads/2024/07/europa-clipper-takes-center-stage.jpg?w=1024"
-alt="Sonda Europa Clipper przygotowywana do misji"
-loading="lazy">
-<figcaption>Sonda Europa Clipper przygotowana do swojej niezwykłej misji.</figcaption>
-</figure>
-
-<figure>
-<img
-src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-separates-from-rocket-booster-16x9-1.jpg?w=1024"
-alt="Wizja sondy Europa Clipper oddzielającej się od rakiety"
-loading="lazy">
-<figcaption>Artystyczna wizja sondy oddzielającej się od rakiety nośnej.</figcaption>
-</figure>
-
-</div>
-
-<p class="gallery-note">
-Materiały wizualne: NASA / JPL-Caltech. Niektóre zdjęcia są ilustracjami artystycznymi, a nie fotografiami wykonanymi przez sondę.
-</p>
-</section>
 
 <article>
 <h2>Europa – lodowy księżyc Jowisza</h2>
+
 <p>
 Europa jest jednym z czterech największych księżyców Jowisza, odkrytych przez Galileusza w 1610 roku.
 Jej powierzchnia jest pokryta lodem wodnym i przecinają ją liczne ciemne linie, pasma oraz pęknięcia.
 Ten charakterystyczny wygląd sprawia, że Europa jest jednym z najbardziej rozpoznawalnych księżyców
 w Układzie Słonecznym.
 </p>
+
 <p>
 Naukowcy mają mocne dowody na to, że pod lodową skorupą znajduje się ocean słonej, ciekłej wody.
 Nie można jednak zobaczyć go bezpośrednio z powierzchni. Właśnie dlatego potrzebne są specjalistyczne
@@ -210,13 +311,25 @@ badania z wykorzystaniem sond kosmicznych.
 </p>
 </article>
 
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2023/06/ns-clppr-srfc-100622-031-00000-e1717777645312.jpg"
+alt="Lodowa powierzchnia księżyca Europa"
+loading="lazy">
+<figcaption>
+Lodowa powierzchnia Europy. Jej charakterystyczne pęknięcia są jednym z najciekawszych obiektów badań naukowców.
+</figcaption>
+</figure>
+
 <article>
 <h2>Dlaczego Europa jest tak interesująca?</h2>
+
 <p>
 Na Ziemi życie występuje w wielu środowiskach, także w ciemnych głębinach oceanicznych. Z tego powodu
 naukowcy zastanawiają się, czy ocean Europy również może mieć odpowiednie warunki dla prostych form życia.
 Sama obecność wody nie oznacza jednak, że życie na pewno tam istnieje.
 </p>
+
 <p>
 Do rozwoju życia potrzebne są także inne czynniki, między innymi źródło energii i odpowiednie składniki
 chemiczne. Europa Clipper ma pomóc ustalić, czy na tym księżycu występują warunki, które mogłyby
@@ -225,18 +338,33 @@ sprzyjać życiu.
 </article>
 
 <figure>
-<img src="https://www.jpl.nasa.gov/site/NSET/static/assets/images/homepage/EuropaClipper.jpeg"
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/09/europas-mysterious-interior-artists-concept.jpg"
+alt="Przekrój wnętrza Europy z oceanem pod lodem"
+loading="lazy">
+<figcaption>
+Artystyczna wizja wnętrza Europy. Pod grubą lodową skorupą może znajdować się ogromny ocean słonej wody.
+</figcaption>
+</figure>
+
+<figure>
+<img
+src="https://www.jpl.nasa.gov/site/NSET/static/assets/images/homepage/EuropaClipper.jpeg"
 alt="Wizja artystyczna sondy Europa Clipper nad księżycem Europa z Jowiszem w tle"
 loading="lazy">
-<figcaption>Europa Clipper nad spękaną powierzchnią Europy, z Jowiszem w tle. Ilustracja koncepcyjna NASA/JPL-Caltech.</figcaption>
+<figcaption>
+Europa Clipper nad spękaną powierzchnią Europy, z Jowiszem w tle. Ilustracja koncepcyjna NASA/JPL-Caltech.
+</figcaption>
 </figure>
 
 <article>
 <h2>Start misji Europa Clipper</h2>
+
 <p>
 Sonda Europa Clipper wystartowała 14 października 2024 roku z Centrum Kosmicznego Kennedy'ego na Florydzie.
 Do wyniesienia jej w przestrzeń kosmiczną wykorzystano rakietę Falcon Heavy firmy SpaceX.
 </p>
+
 <p>
 Celem misji jest dotarcie do układu Jowisza i przeprowadzenie szczegółowego rozpoznania Europy.
 Podróż jest długa, dlatego sonda korzysta z asyst grawitacyjnych planet. Podczas takiego manewru
@@ -244,17 +372,30 @@ statek przelatuje w pobliżu planety i wykorzystuje jej grawitację do zmiany sw
 </p>
 </article>
 
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-liftoff-hi-res-1920x640-1.jpg?w=1024"
+alt="Start misji Europa Clipper"
+loading="lazy">
+<figcaption>
+Start misji Europa Clipper na pokładzie rakiety Falcon Heavy.
+</figcaption>
+</figure>
+
 <article>
 <h2>Przelot obok Marsa i Ziemi</h2>
+
 <p>
 1 marca 2025 roku Europa Clipper przeleciała w pobliżu Marsa. Manewr grawitacyjny pomógł odpowiednio
 ukierunkować sondę na dalszą część podróży do Jowisza.
 </p>
+
 <p>
 Kolejny ważny etap odbył się 3 grudnia 2026 roku. Tego dnia sonda przeleciała obok Ziemi i ponownie
 wykorzystała jej grawitację, aby zmienić tor lotu i zwiększyć prędkość w drodze do Jowisza.
 NASA poinformowała, że statek działa prawidłowo.
 </p>
+
 <p>
 Podczas przelotu zespół misji wykorzystał okazję do sprawdzenia i kalibracji instrumentów naukowych.
 Sonda wykonała również obserwacje Ziemi. 9 grudnia 2026 roku NASA opublikowała między innymi
@@ -262,14 +403,26 @@ podczerwony obraz naszej planety zarejestrowany przez instrument E-THEMIS.
 </p>
 </article>
 
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2017/12/europa-clipper-separates-from-rocket-booster-16x9-1.jpg?w=1024"
+alt="Artystyczna wizja sondy oddzielającej się od rakiety"
+loading="lazy">
+<figcaption>
+Artystyczna wizja sondy Europa Clipper podczas oddzielania się od rakiety nośnej.
+</figcaption>
+</figure>
+
 <article>
 <h2>Jak duża jest sonda Europa Clipper?</h2>
+
 <p>
 Europa Clipper jest ogromnym statkiem kosmicznym. Po rozłożeniu paneli słonecznych ma około 30,5 metra
 długości od końca do końca, czyli rozpiętość większą niż długość boiska do koszykówki.
 Duże panele są potrzebne, ponieważ w pobliżu Jowisza światło słoneczne jest znacznie słabsze niż
 w okolicach Ziemi.
 </p>
+
 <p>
 Sonda została zaprojektowana tak, aby jej elektronika mogła pracować w trudnym środowisku promieniowania
 w pobliżu Jowisza. Podczas misji będzie wielokrotnie przelatywać w pobliżu Europy, zamiast wchodzić
@@ -277,13 +430,25 @@ na orbitę bezpośrednio wokół tego księżyca.
 </p>
 </article>
 
+<figure>
+<img
+src="https://science.nasa.gov/wp-content/uploads/2024/07/europa-clipper-takes-center-stage.jpg?w=1024"
+alt="Sonda Europa Clipper przygotowana do misji"
+loading="lazy">
+<figcaption>
+Europa Clipper – sonda przygotowana do swojej niezwykłej misji badawczej.
+</figcaption>
+</figure>
+
 <article>
 <h2>Jakie instrumenty naukowe ma na pokładzie?</h2>
+
 <p>
 Europa Clipper ma dziewięć instrumentów naukowych oraz eksperyment grawitacyjny wykorzystujący
 system łączności sondy. Razem pozwolą one badać powierzchnię, cienką atmosferę, lodową skorupę
 i wnętrze księżyca.
 </p>
+
 <ul>
 <li><strong>EIS</strong> – system kamer, który wykona szczegółowe zdjęcia i pomoże sporządzić mapy powierzchni Europy.</li>
 <li><strong>REASON</strong> – radar przeznaczony do badania lodowej skorupy i struktur znajdujących się pod powierzchnią.</li>
@@ -295,6 +460,7 @@ i wnętrze księżyca.
 <li><strong>PIMS</strong> – instrument badający plazmę wokół księżyca.</li>
 <li><strong>Magnetometr</strong> – urządzenie mierzące pole magnetyczne, co pomoże badać wnętrze Europy i jej ocean.</li>
 </ul>
+
 <p>
 Dodatkowo naukowcy będą śledzić sygnały radiowe sondy. Niewielkie zmiany sygnału mogą dostarczyć
 informacji o polu grawitacyjnym Europy, a pośrednio także o jej budowie wewnętrznej.
@@ -303,15 +469,18 @@ informacji o polu grawitacyjnym Europy, a pośrednio także o jej budowie wewnę
 
 <article>
 <h2>Jak sonda zbada ocean ukryty pod lodem?</h2>
+
 <p>
 Europa Clipper nie będzie lądować na powierzchni księżyca i nie zanurzy się w jego oceanie.
 Zamiast tego wykona serię bliskich przelotów, za każdym razem obserwując inny obszar Europy.
 </p>
+
 <p>
 Radar REASON będzie wysyłał fale radiowe w kierunku lodowej skorupy. Pomoże to zbadać jej strukturę
 i poszukać granic między różnymi warstwami lodu. Pomiary pola magnetycznego oraz grawitacji dostarczą
 kolejnych wskazówek dotyczących wnętrza księżyca.
 </p>
+
 <p>
 Kamery i spektrometry zbadają natomiast powierzchnię, jej temperaturę oraz skład chemiczny.
 Wszystkie te dane zostaną połączone, aby stworzyć dokładniejszy obraz Europy.
@@ -320,10 +489,12 @@ Wszystkie te dane zostaną połączone, aby stworzyć dokładniejszy obraz Europ
 
 <article>
 <h2>Czy Europa Clipper znajdzie życie?</h2>
+
 <p>
 Nie. Sonda nie została zaprojektowana do bezpośredniego wykrywania organizmów żywych. Jej zadaniem jest
 sprawdzenie, czy Europa ma warunki, które mogłyby umożliwiać istnienie życia.
 </p>
+
 <p>
 Naukowcy będą badać między innymi wodę, skład chemiczny, geologię oraz możliwe źródła energii.
 Jeśli wyniki pokażą, że Europa jest potencjalnie przyjaznym środowiskiem, będzie to ważna wskazówka
@@ -333,11 +504,13 @@ dla przyszłych misji. Nadal nie będzie to jednak dowód, że życie rzeczywiś
 
 <article>
 <h2>Kiedy Europa Clipper dotrze do Jowisza?</h2>
+
 <p>
 Według harmonogramu NASA sonda ma wejść na orbitę wokół Jowisza w kwietniu 2030 roku.
 Następnie rozpocznie przygotowania do głównej części badań. Pierwsze bliskie przeloty Europy
 zaplanowano na 2031 rok.
 </p>
+
 <p>
 Plan misji przewiduje 49 bliskich przelotów obok Europy. Podczas najbliższych z nich sonda może
 znaleźć się około 25 kilometrów nad powierzchnią księżyca. Każdy przelot pozwoli zbadać inny fragment
@@ -347,6 +520,7 @@ tego lodowego świata.
 
 <section class="facts">
 <h2>Europa Clipper – najważniejsze fakty</h2>
+
 <ul>
 <li><strong>Agencja:</strong> NASA</li>
 <li><strong>Cel badań:</strong> Europa, księżyc Jowisza</li>
@@ -363,11 +537,13 @@ tego lodowego świata.
 
 <article>
 <h2>Dlaczego ta misja jest tak ważna?</h2>
+
 <p>
 Europa Clipper pomoże naukowcom lepiej zrozumieć lodowe księżyce i oceany, które mogą znajdować się
 pod ich powierzchnią. To ważne nie tylko dla poznania Jowisza, ale także dla poszukiwania środowisk
 sprzyjających życiu poza Ziemią.
 </p>
+
 <p>
 Na odpowiedź, czy Europa rzeczywiście może być miejscem przyjaznym życiu, będziemy musieli poczekać
 do rozpoczęcia badań w układzie Jowisza. Już sama możliwość istnienia tak ogromnego oceanu poza Ziemią
@@ -377,6 +553,7 @@ sprawia jednak, że jest to jedna z najbardziej fascynujących misji współczes
 
 <section class="facts related">
 <h2>Przeczytaj też</h2>
+
 <ul>
 <li><a href="teleskopy-dla-poczatkujacych.html">Teleskopy dla początkujących – jaki teleskop wybrać?</a></li>
 <li><a href="roman.html">Teleskop kosmiczny Nancy Grace Roman</a></li>
@@ -388,6 +565,7 @@ sprawia jednak, że jest to jedna z najbardziej fascynujących misji współczes
 
 <section class="facts sources">
 <h2>Źródła i materiały</h2>
+
 <ul>
 <li><a href="https://science.nasa.gov/mission/europa-clipper/" target="_blank" rel="noopener noreferrer">NASA – Europa Clipper: oficjalna strona misji</a></li>
 <li><a href="https://science.nasa.gov/mission/europa-clipper/mission-overview/" target="_blank" rel="noopener noreferrer">NASA – cele naukowe misji</a></li>
@@ -475,42 +653,57 @@ sprawia jednak, że jest to jedna z najbardziej fascynujących misji współczes
 ]
 </script>
 
-<style>
-.comments-area{max-width:900px;margin:26px auto;padding:22px;background:rgba(13,31,57,.96);border:1px solid #347fc2;border-radius:14px;color:#eaf2ff}
-.comments-area h2,.comments-area h3{color:#9bcfff;margin-top:0}
-.comments-area label{display:block;margin:12px 0 5px;font-weight:bold}
-.comments-area input,.comments-area textarea{width:100%;padding:11px;border:1px solid #52769b;border-radius:8px;background:#07182c;color:#fff;font:inherit}
-.comments-area textarea{min-height:110px;resize:vertical}
-.comments-area button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#2878c7;color:white;font-weight:bold;font-size:1rem;cursor:pointer}
-.comments-area button:disabled{opacity:.6;cursor:wait}
-.comment-card{padding:13px 15px;margin:12px 0;background:rgba(35,65,101,.65);border:1px solid #345477;border-radius:10px;overflow-wrap:anywhere}
-.comment-card p{white-space:pre-wrap;margin:8px 0 0}
-.comment-meta{color:#b6cce6;font-size:.88rem}
-.comment-status{min-height:1.5em;color:#b9d8ff}
-.comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-@media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}
-</style>
-
 <section class="comments-area" aria-labelledby="comments-heading">
-  <h2 id="comments-heading">💬 Komentarze</h2>
-  <p>Możesz podzielić się pytaniem lub przemyśleniem. Komentarz pojawi się po zatwierdzeniu przez administratora.</p>
-  <form class="comment-form" data-article="europa-clipper">
-    <label for="comment-nickname-europa-clipper">Pseudonim (do 24 znaków)</label>
-    <input id="comment-nickname-europa-clipper" name="nickname" maxlength="24" required autocomplete="nickname">
 
-    <label for="comment-body-europa-clipper">Treść komentarza (do 1000 znaków)</label>
-    <textarea id="comment-body-europa-clipper" name="body" maxlength="1000" required></textarea>
+  <h2 id="comments-heading">💬 Komentarze</h2>
+
+  <p>
+    Możesz podzielić się pytaniem lub przemyśleniem.
+    Komentarz pojawi się po zatwierdzeniu przez administratora.
+  </p>
+
+  <form class="comment-form" data-article="europa-clipper">
+
+    <label for="comment-nickname-europa-clipper">
+      Pseudonim (do 24 znaków)
+    </label>
+
+    <input
+      id="comment-nickname-europa-clipper"
+      name="nickname"
+      maxlength="24"
+      required
+      autocomplete="nickname">
+
+    <label for="comment-body-europa-clipper">
+      Treść komentarza (do 1000 znaków)
+    </label>
+
+    <textarea
+      id="comment-body-europa-clipper"
+      name="body"
+      maxlength="1000"
+      required></textarea>
 
     <div class="comment-trap" aria-hidden="true">
-      <label>Nie wypełniaj tego pola <input name="website" tabindex="-1" autocomplete="off"></label>
+      <label>
+        Nie wypełniaj tego pola
+        <input name="website" tabindex="-1" autocomplete="off">
+      </label>
     </div>
 
     <button type="submit">Wyślij komentarz</button>
+
     <p class="comment-status" role="status" aria-live="polite"></p>
+
   </form>
 
   <h3>Opublikowane komentarze</h3>
-  <div class="comments-list" aria-live="polite"><p>Ładowanie komentarzy…</p></div>
+
+  <div class="comments-list" aria-live="polite">
+    <p>Ładowanie komentarzy…</p>
+  </div>
+
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
