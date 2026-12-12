@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Voyager 1 – niezwykła sonda NASA, która opuściła heliosferę i podróżuje przez przestrzeń międzygwiezdną.">
+  <title>Voyager 1 – najdalsza sonda ludzkości | Astroblog</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080d1c;
+      color: #e9efff;
+      line-height: 1.8;
+    }
+
+    a {
+      color: #83caff;
+    }
+
+    .voyager-header {
+      min-height: 440px;
+      padding: 85px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(4, 9, 25, .48), rgba(4, 9, 25, .95)),
+        url("https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23645/PIA23645.jpg");
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid #26385f;
+    }
+
+    .voyager-header .tag {
+      color: #8bd6ff;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .voyager-header h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.1;
+      margin: 15px 0;
+      color: white;
+      text-shadow: 0 0 25px #4c9dff;
+    }
+
+    .voyager-header p {
+      max-width: 720px;
+      font-size: 19px;
+      color: #d3e6ff;
+    }
+
+    .voyager-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 35px 20px 70px;
+    }
+
+    .voyager-container h2 {
+      color: #83caff;
+      font-size: 29px;
+      margin-top: 55px;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .voyager-container h3 {
+      color: #b4dcff;
+      margin-top: 25px;
+    }
+
+    .intro {
+      font-size: 19px;
+      color: #d9e8ff;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .fact-card {
+      background: linear-gradient(145deg, #142442, #10182d);
+      border: 1px solid #30466d;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .fact-card strong {
+      display: block;
+      color: #8bd6ff;
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .fact-card span {
+      color: #c1d0e9;
+      font-size: 14px;
+    }
+
+    .voyager-image {
+      margin: 30px 0;
+      background: #111b31;
+      border: 1px solid #2b4168;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .voyager-image img {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+    }
+
+    .voyager-image figcaption {
+      padding: 12px 16px;
+      color: #a9bddb;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .info-box {
+      background: #142442;
+      border-left: 4px solid #55baff;
+      padding: 20px 23px;
+      border-radius: 9px;
+      margin: 28px 0;
+    }
+
+    .timeline {
+      border-left: 3px solid #4daeff;
+      margin: 30px 0;
+      padding-left: 25px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 9px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #70c5ff;
+      box-shadow: 0 0 12px #70c5ff;
+    }
+
+    .timeline-item strong {
+      color: #83caff;
+      font-size: 19px;
+    }
+
+    .golden-record {
+      background: linear-gradient(145deg, #2b2517, #171b2c);
+      border: 1px solid #8e7541;
+      border-radius: 15px;
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .golden-record h3 {
+      color: #f2d48a;
+      margin-top: 0;
+    }
+
+    .quiz {
+      margin-top: 55px;
+      padding: 25px;
+      border-radius: 16px;
+      background: #142442;
+      border: 1px solid #3b5b88;
+    }
+
+    .quiz h2 {
+      margin-top: 0;
+    }
+
+    .quiz-question {
+      margin: 22px 0;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #30466d;
+    }
+
+    .quiz label {
+      display: block;
+      margin: 9px 0;
+      cursor: pointer;
+      color: #d5e4ff;
+    }
+
+    .quiz input {
+      margin-right: 8px;
+      accent-color: #59baff;
+    }
+
+    .quiz button {
+      background: #168bd5;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 13px 23px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .quiz button:hover {
+      background: #36a9f2;
+    }
+
+    #quiz-result {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #8bd6ff;
+    }
+
+    .sources {
+      margin-top: 55px;
+      padding: 22px;
+      border-top: 1px solid #30466d;
+      color: #a9bddb;
+      font-size: 14px;
+    }
+
+    .sources li {
+      margin: 8px 0;
+    }
+
+    .voyager-footer {
+      text-align: center;
+      padding: 25px;
+      color: #8296b7;
+      background: #050916;
+      border-top: 1px solid #26385f;
+    }
+
+    @media (max-width: 600px) {
+      .voyager-header {
+        min-height: 350px;
+        padding: 55px 18px;
+      }
+
+      .voyager-header p {
+        font-size: 16px;
+      }
+
+      .voyager-container h2 {
+        font-size: 25px;
+      }
+
+      .intro {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="voyager-header">
+    <span class="tag">Wyprawy kosmiczne • NASA</span>
+    <h1>VOYAGER 1</h1>
+    <p>
+      Najdalszy obiekt stworzony przez człowieka.
+      Sonda, która opuściła otoczenie Słońca i od dziesięcioleci
+      przemierza przestrzeń międzygwiezdną.
+    </p>
+  </header>
+
+  <main class="voyager-container">
+
+    <p class="intro">
+      Wyobraź sobie niewielką maszynę, która została wystrzelona
+      z Ziemi w 1977 roku. Od tamtej pory nieustannie podróżuje
+      przez kosmos. Nie ma na pokładzie astronautów, nie potrzebuje
+      paliwa takiego jak samochód i nie może wrócić do domu.
+      To właśnie Voyager 1 – jedna z najbardziej niezwykłych
+      sond w historii eksploracji kosmosu.
+    </p>
+
+    <div class="fact-grid">
+      <div class="fact-card">
+        <strong>1977</strong>
+        <span>Rok wystrzelenia</span>
+      </div>
+
+      <div class="fact-card">
+        <strong>2012</strong>
+        <span>Wejście w przestrzeń międzygwiezdną</span>
+      </div>
+
+      <div class="fact-card">
+        <strong>~61 000 km/h</strong>
+        <span>Prędkość względem Słońca – w przybliżeniu</span>
+      </div>
+
+      <div class="fact-card">
+        <strong>1 dzień świetlny</strong>
+        <span>Odległość od Ziemi osiągnięta w listopadzie 2026</span>
+      </div>
+    </div>
+
+    <h2>1. Czym jest Voyager 1?</h2>
+
+    <p>
+      Voyager 1 to bezzałogowa sonda kosmiczna zbudowana przez NASA.
+      Jej głównym zadaniem było zbadanie zewnętrznych planet Układu
+      Słonecznego, przede wszystkim Jowisza i Saturna.
+    </p>
+
+    <p>
+      Sonda została wyposażona w liczne urządzenia naukowe,
+      antenę komunikacyjną oraz generatory energii wykorzystujące
+      ciepło powstające podczas rozpadu promieniotwórczego.
+      Dzięki temu mogła działać przez wiele dziesięcioleci,
+      nawet bardzo daleko od Słońca.
+    </p>
+
+    <figure class="voyager-image">
+      <img
+        src="https://cdn1.wionews.com/prod/wion/images/2025/20250811/image-1754898712250.jpg"
+        alt="Model sondy Voyager 1 z dużą anteną"
+        loading="lazy"
+      >
+      <figcaption>
+        Model sondy Voyager 1. Charakterystycznym elementem
+        konstrukcji jest duża antena służąca do komunikacji z Ziemią.
+      </figcaption>
+    </figure>
+
+    <div class="info-box">
+      <strong>Warto wiedzieć:</strong>
+      Voyager 1 nie jest statkiem kosmicznym przeznaczonym do
+      przewożenia ludzi. To automatyczne laboratorium, które
+      samodzielnie wykonuje pomiary i przesyła wyniki na Ziemię.
+    </div>
+
+    <h2>2. Start wielkiej misji – 1977 rok</h2>
+
+    <p>
+      Voyager 1 wystartował 5 września 1977 roku z przylądka
+      Canaveral na Florydzie. Jego bliźniacza sonda, Voyager 2,
+      została wystrzelona wcześniej – 20 sierpnia tego samego roku.
+    </p>
+
+    <p>
+      Obie sondy wykorzystały korzystne ustawienie wielkich planet.
+      Dzięki temu mogły odwiedzić kilka odległych światów,
+      wykorzystując ich grawitację do zmiany prędkości i kierunku lotu.
+      Takie manewry nazywamy asystą grawitacyjną.
+    </p>
+
+    <figure class="voyager-image">
+      <img
+        src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21746/PIA21746.jpg?fit=clip&h=1200&w=1800"
+        alt="Start sondy Voyager 1 w 1977 roku"
+        loading="lazy"
+      >
+      <figcaption>
+        Start Voyagera 1 we wrześniu 1977 roku.
+        Zdjęcie: NASA/JPL-Caltech/KSC.
+      </figcaption>
+    </figure>
+
+    <h2>3. Spotkanie z Jowiszem</h2>
+
+    <p>
+      W 1979 roku Voyager 1 dotarł do Jowisza.
+      Było to niezwykle ważne wydarzenie dla astronomii.
+      Sonda wykonała szczegółowe zdjęcia planety, jej atmosfery
+      oraz księżyców.
+    </p>
+
+    <p>
+      Jednym z najbardziej interesujących obiektów okazał się
+      Io – księżyc Jowisza. Obserwacje Voyagera pokazały,
+      że na jego powierzchni występują aktywne wulkany.
+      Było to pierwsze bezpośrednie odkrycie aktywnego
+      wulkanizmu poza Ziemią.
+    </p>
+
+    <figure class="voyager-image">
+      <img
+        src="https://d2pn8kiwq2w21t.cloudfront.net/images/jpegPIA01512.width-1280.jpg"
+        alt="Wielka Czerwona Plama na Jowiszu sfotografowana przez Voyager 1"
+        loading="lazy"
+      >
+      <figcaption>
+        Wielka Czerwona Plama na Jowiszu.
+        Zdjęcie wykonane przez Voyagera 1 w 1979 roku.
+        NASA/JPL.
+      </figcaption>
+    </figure>
+
+    <figure class="voyager-image">
+      <img
+        src="https://content.ngv.vic.gov.au/retrieve.php?size=1280&type=image&vernonID=9151"
+        alt="Zbliżenie na burzliwą atmosferę Jowisza"
+        loading="lazy"
+      >
+      <figcaption>
+        Szczegóły atmosfery Jowisza widziane przez sondę Voyager 1.
+      </figcaption>
+    </figure>
+
+    <h2>4. Saturn i tajemniczy księżyc Tytan</h2>
+
+    <p>
+      Kolejnym ważnym celem sondy był Saturn.
+      Voyager 1 przeleciał obok tej planety 12 listopada 1980 roku.
+      Dzięki temu naukowcy mogli dokładniej zbadać jej pierścienie
+      i księżyce.
+    </p>
+
+    <p>
+      Szczególną uwagę zwrócił Tytan – największy księżyc Saturna.
+      Sonda odkryła, że posiada on gęstą atmosferę, która
+      utrudniała bezpośrednie obserwowanie jego powierzchni.
+      Atmosfera Tytana jest bogata w azot i zawiera również metan.
+    </p>
+
+    <figure class="voyager-image">
+      <img
+        src="https://apod.nasa.gov/apod/image/9902/titan_vg2_big.jpg"
+        alt="Pomarańczowa atmosfera księżyca Tytan"
+        loading="lazy"
+      >
+      <figcaption>
+        Tytan – księżyc Saturna z gęstą, pomarańczową atmosferą.
+        Obraz z obserwacji sondy Voyager.
+      </figcaption>
+    </figure>
+
+    <h2>5. Złota płyta – wiadomość od Ziemi</h2>
+
+    <p>
+      Na pokładzie Voyagera 1 znajduje się niezwykły przedmiot:
+      Złota Płyta (Golden Record). To specjalnie przygotowany
+      pozłacany dysk, który zawiera informacje o naszej planecie
+      i jej mieszkańcach.
+    </p>
+
+    <p>
+      Na płycie zapisano między innymi dźwięki natury,
+      pozdrowienia w 55 językach, muzykę z różnych kultur
+      oraz 115 obrazów przedstawiających życie i naukę na Ziemi.
+    </p>
+
+    <p>
+      Płyta została przygotowana jako symboliczna wiadomość
+      dla ewentualnych inteligentnych istot, które mogłyby
+      kiedyś odnaleźć sondę.
+    </p>
+
+    <div class="golden-record">
+      <h3>Dlaczego Złota Płyta jest wyjątkowa?</h3>
+      <p>
+        To kapsuła czasu wysłana poza granice naszego
+        najbliższego kosmicznego otoczenia. Zawiera wybrane
+        informacje o tym, jak wygląda Ziemia i czym zajmują
+        się jej mieszkańcy.
+      </p>
+
+      <figure class="voyager-image">
+        <img
+          src="https://music.si.edu/sites/default/files/pictures/blog/voyager_record.jpg"
+          alt="Złota płyta Voyagera"
+          loading="lazy"
+        >
+        <figcaption>
+          Złota Płyta Voyagera – wiadomość z naszej planety.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2>6. Pale Blue Dot – Ziemia jako mała kropka</h2>
+
+    <p>
+      Jednym z najsłynniejszych zdjęć w historii astronomii
+      jest fotografia nazwana „Pale Blue Dot”, czyli
+      „Blada błękitna kropka”.
+    </p>
+
+    <p>
+      14 lutego 1990 roku Voyager 1 wykonał zdjęcie Ziemi
+      z odległości około 6 miliardów kilometrów.
+      Nasza planeta wygląda na nim jak maleńki punkt
+      zawieszony w ogromnej przestrzeni kosmicznej.
+    </p>
+
+    <p>
+      Zdjęcie przypomina, jak niewielka jest Ziemia
+      w porównaniu z ogromem Wszechświata.
+    </p>
+
+    <figure class="voyager-image">
+      <img
+        src="https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23645/PIA23645.jpg"
+        alt="Pale Blue Dot – Ziemia jako mała błękitna kropka"
+        loading="lazy"
+      >
+      <figcaption>
+        Pale Blue Dot – Ziemia sfotografowana przez Voyager 1.
+        NASA/JPL-Caltech.
+      </figcaption>
+    </figure>
+
+    <h2>7. Podróż poza heliosferę</h2>
+
+    <p>
+      Słońce nie tylko świeci i ogrzewa planety.
+      Wysyła również strumień naładowanych cząstek,
+      który tworzy ogromną przestrzeń nazywaną heliosferą.
+    </p>
+
+    <p>
+      Granica heliosfery nazywana jest heliopauzą.
+      25 sierpnia 2012 roku Voyager 1 przekroczył tę granicę
+      i rozpoczął bezpośrednie badanie przestrzeni międzygwiezdnej.
+    </p>
+
+    <p>
+      Nie oznacza to, że sonda opuściła cały Układ Słoneczny
+      w każdym możliwym znaczeniu tego określenia.
+      Wciąż znajduje się w obszarze, w którym grawitacja Słońca
+      może mieć znaczenie, ale wyszła już poza heliosferę.
+    </p>
+
+    <div class="info-box">
+      <strong>Heliosfera:</strong>
+      ogromny obszar przestrzeni otaczający Słońce,
+      wypełniony między innymi cząstkami wiatru słonecznego
+      i jego polem magnetycznym.
+    </div>
+
+    <h2>8. Voyager 1 w 2026 roku – jeden dzień świetlny od Ziemi</h2>
+
+    <p>
+      Voyager 1 nadal podróżuje przez przestrzeń międzygwiezdną.
+      W listopadzie 2026 roku osiągnął wyjątkowy kamień milowy:
+      znalazł się w odległości jednego dnia świetlnego od Ziemi.
+    </p>
+
+    <p>
+      Dzień świetlny to odległość, którą światło pokonuje
+      w ciągu 24 godzin. Wynosi ona około 25,9 miliarda kilometrów.
+    </p>
+
+    <p>
+      Oznacza to, że sygnał radiowy wysłany z Ziemi potrzebuje
+      około doby, aby dotrzeć do sondy. Odpowiedź wysłana
+      przez Voyagera potrzebuje kolejnej doby, aby wrócić.
+      Rozmowa z sondą trwałaby więc około dwóch dni!
+    </p>
+
+    <div class="fact-grid">
+      <div class="fact-card">
+        <strong>25,9 mld km</strong>
+        <span>Około jednego dnia świetlnego</span>
+      </div>
+
+      <div class="fact-card">
+        <strong>24 godziny</strong>
+        <span>Przybliżony czas podróży sygnału w jedną stronę</span>
+      </div>
+
+      <div class="fact-card">
+        <strong>1977–2026</strong>
+        <span>Prawie pół wieku podróży</span>
+      </div>
+    </div>
+
+    <h2>9. Najważniejsze daty misji</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <strong>5 września 1977</strong>
+        <p>Start sondy Voyager 1 z Ziemi.</p>
+      </div>
+
+      <div class="timeline-item">
+        <strong>5 marca 1979</strong>
+        <p>Przelot obok Jowisza i badanie jego księżyców.</p>
+      </div>
+
+      <div class="timeline-item">
+        <strong>12 listopada 1980</strong>
+        <p>Przelot obok Saturna i jego księżyców.</p>
+      </div>
+
+      <div class="timeline-item">
+        <strong>14 lutego 1990</strong>
+        <p>Wykonanie słynnego zdjęcia Pale Blue Dot.</p>
+      </div>
+
+      <div class="timeline-item">
+        <strong>25 sierpnia 2012</strong>
+        <p>Przekroczenie heliopauzy i wejście w przestrzeń międzygwiezdną.</p>
+      </div>
+
+      <div class="timeline-item">
+        <strong>18 listopada 2026</strong>
+        <p>Osiągnięcie odległości jednego dnia świetlnego od Ziemi.</p>
+      </div>
+
+    </div>
+
+    <h2>10. Dlaczego Voyager 1 jest tak ważny?</h2>
+
+    <p>
+      Misja Voyager 1 zmieniła sposób, w jaki poznajemy
+      Układ Słoneczny i przestrzeń kosmiczną.
+      Sonda dostarczyła ogromnej ilości danych o Jowiszu,
+      Saturnie i ich księżycach.
+    </p>
+
+    <p>
+      Pokazała również, że nawet urządzenie zaprojektowane
+      w latach 70. XX wieku może przez dziesięciolecia
+      dostarczać naukowcom cennych informacji.
+    </p>
+
+    <p>
+      Voyager 1 jest dowodem na to, jak daleko może sięgnąć
+      ludzka ciekawość i rozwój technologii.
+      Jego podróż trwa, a każdy kolejny odebrany sygnał
+      jest połączeniem z bardzo odległą częścią kosmosu.
+    </p>
+
+    <section class="quiz">
+      <h2>🧠 Sprawdź swoją wiedzę – quiz Voyager 1</h2>
+
+      <form id="voyager-quiz">
+
+        <div class="quiz-question">
+          <p><strong>1. W którym roku wystartował Voyager 1?</strong></p>
+          <label><input type="radio" name="q1" value="a"> 1969</label>
+          <label><input type="radio" name="q1" value="b"> 1977</label>
+          <label><input type="radio" name="q1" value="c"> 1990</label>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>2. Które planety badał Voyager 1 podczas głównej części misji?</strong></p>
+          <label><input type="radio" name="q2" value="a"> Jowisz i Saturn</label>
+          <label><input type="radio" name="q2" value="b"> Mars i Wenus</label>
+          <label><input type="radio" name="q2" value="c"> Uran i Neptun</label>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>3. Jak nazywa się słynna fotografia Ziemi wykonana przez Voyagera?</strong></p>
+          <label><input type="radio" name="q3" value="a"> Blue Planet</label>
+          <label><input type="radio" name="q3" value="b"> Pale Blue Dot</label>
+          <label><input type="radio" name="q3" value="c"> Earth from Mars</label>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>4. Co znajduje się na pokładzie sondy?</strong></p>
+          <label><input type="radio" name="q4" value="a"> Złota Płyta</label>
+          <label><input type="radio" name="q4" value="b"> Próbki ziemskiej gleby</label>
+          <label><input type="radio" name="q4" value="c"> Łazik marsjański</label>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>5. Co oznacza jeden dzień świetlny?</strong></p>
+          <label><input type="radio" name="q5" value="a"> Czas obiegu Ziemi wokół Słońca</label>
+          <label><input type="radio" name="q5" value="b"> Odległość, którą światło pokonuje w 24 godziny</label>
+          <label><input type="radio" name="q5" value="c"> Czas podróży na Księżyc</label>
+        </div>
+
+        <button type="submit">Sprawdź odpowiedzi</button>
+
+        <div id="quiz-result" aria-live="polite"></div>
+
+      </form>
+    </section>
+
+    <section class="sources">
+      <h2>Źródła i dodatkowe informacje</h2>
+      <p>
+        Informacje i materiały wykorzystane przy przygotowaniu
+        artykułu pochodzą między innymi z:
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://science.nasa.gov/mission/voyager/voyager-1/" target="_blank" rel="noopener">
+            NASA – Voyager 1
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.jpl.nasa.gov/missions/voyager-1/" target="_blank" rel="noopener">
+            NASA JPL – misja Voyager 1
+          </a>
+        </li>
+
+        <li>
+          <a href="https://science.nasa.gov/mission/voyager/images-voyager-took/" target="_blank" rel="noopener">
+            NASA – zdjęcia wykonane przez sondy Voyager
+          </a>
+        </li>
+
+        <li>
+          <a href="https://science.nasa.gov/mission/voyager/golden-record-contents/images/" target="_blank" rel="noopener">
+            NASA – zawartość Złotej Płyty
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" target="_blank" rel="noopener">
+            NASA – Voyager 1 osiąga jeden dzień świetlny od Ziemi
+          </a>
+        </li>
+      </ul>
+
+      <p>
+        Zdjęcia: NASA/JPL-Caltech oraz wskazane źródła archiwalne.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="voyager-footer">
+    <p>© Astroblog – Kosmos jest bliżej, niż myślisz 🪐</p>
+  </footer>
+
+  <script>
+    document.getElementById("voyager-quiz").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "b"
+      };
+
+      let score = 0;
+
+      for (const question in answers) {
+        const selected = document.querySelector(
+          'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+          score++;
+        }
+      }
+
+      const result = document.getElementById("quiz-result");
+
+      result.textContent =
+        "Twój wynik: " + score + " / 5 punktów! " +
+        (score === 5
+          ? "Świetnie! Znasz misję Voyager 1!"
+          : score >= 3
+            ? "Bardzo dobrze! Jeszcze kilka ciekawostek i będzie komplet punktów."
+            : "Warto przeczytać artykuł jeszcze raz i spróbować ponownie.");
+    });
+  </script>
+
+</body>
+</html>
