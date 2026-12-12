@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -489,6 +490,7 @@
       <a href="niebo-zima.html">Zimowe niebo</a>
       <a href="geminidy.html">Geminidy</a>
       <a href="roman.html">Teleskop Roman</a>
+      <a href="#voyager-1">Voyager 1</a>
       <a href="#astro-quiz">Quiz astronomiczny</a>
       <a href="#onas">O mnie</a>
     </nav>
@@ -638,7 +640,7 @@
       </a>
     </section>
 
-    <!-- NOWY ARTYKUŁ O TELESKOPIE ROMAN -->
+    <!-- ARTYKUŁ O TELESKOPIE ROMAN -->
     <section id="roman" class="article-card" data-date="2026-12-09">
       <h2>🚀 Nancy Grace Roman – nowe oko NASA skierowane na Wszechświat</h2>
       <p>
@@ -656,7 +658,7 @@
       </a>
     </section>
 
-    <!-- NOWY ARTYKUŁ O GEMINIDACH -->
+    <!-- ARTYKUŁ O GEMINIDACH -->
     <section id="geminidy" class="article-card" data-date="2026-12-10">
       <h2>🌠 Geminidy 2026 – najsilniejszy rój meteorów roku</h2>
       <p>
@@ -669,6 +671,24 @@
       </p>
       <a href="geminidy.html" class="article-button" data-quiz-source>
         Czytaj artykuł o Geminidach →
+      </a>
+    </section>
+
+    <!-- NOWY ARTYKUŁ O VOYAGERZE 1 -->
+    <section id="voyager-1" class="article-card" data-date="2026-12-12">
+      <h2>🚀 Voyager 1 – najdalsza sonda ludzkości</h2>
+      <p>
+        Poznaj niezwykłą sondę NASA, która wystartowała w 1977 roku
+        i przemierza przestrzeń międzygwiezdną. Voyager 1 badał
+        Jowisza i Saturna, a później opuścił heliosferę.
+      </p>
+      <p>
+        W artykule znajdziesz zdjęcia z misji, historię Złotej Płyty,
+        słynne zdjęcie Ziemi Pale Blue Dot oraz ciekawostki
+        o rekordowo dalekiej podróży sondy.
+      </p>
+      <a href="voyager-1.html" class="article-button">
+        Czytaj artykuł o Voyagerze 1 →
       </a>
     </section>
 
@@ -799,13 +819,17 @@
         dotButtons.forEach(function (d, i) { d.classList.toggle("active", i === page); });
         info.textContent = "Strona " + (page + 1) + " z " + pages + (page === 0 ? " – najnowsze artykuły" : " – starsze artykuły");
       }
-      /* Na telefonie karty są jedna pod drugą, więc samo przeskakiwanie
-         zmieniałoby tekst pod palcem. Tam strony zmienia się tylko strzałkami. */
-      function waski() { return window.matchMedia && window.matchMedia("(max-width: 800px)").matches; }
+
+      function waski() {
+        return window.matchMedia && window.matchMedia("(max-width: 800px)").matches;
+      }
+
       function restart() {
         clearInterval(timer);
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        timer = setInterval(function () { if (!paused && !waski()) show(page + 1); }, AUTO_MS);
+        timer = setInterval(function () {
+          if (!paused && !waski()) show(page + 1);
+        }, AUTO_MS);
       }
 
       prev.addEventListener("click", function () { show(page - 1); restart(); });
@@ -816,7 +840,6 @@
       wrap.addEventListener("focusout", function () { paused = false; });
       wrap.addEventListener("touchstart", function () { paused = true; }, { passive: true });
 
-      /* Linki z menu (np. #betelgeza) mają otwierać właściwą stronę karuzeli */
       function goToHash() {
         var id = location.hash.replace("#", "");
         var idx = cards.findIndex(function (c) { return c.id === id; });
@@ -826,6 +849,7 @@
           paused = true;
         }
       }
+
       window.addEventListener("hashchange", goToHash);
 
       show(0);
@@ -844,18 +868,24 @@
     <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
     <p>Zdjęcia: Unsplash</p>
   </footer>
+
   <script>
     /* Przycisk ☰ Menu na telefonie: rozwija i zwija listę linków */
     (function () {
       var header = document.querySelector("header");
       var btn = document.querySelector(".menu-btn");
       if (!header || !btn) return;
+
       function ustaw(otwarte) {
         header.classList.toggle("menu-open", otwarte);
         btn.setAttribute("aria-expanded", otwarte);
         btn.textContent = otwarte ? "✕ Zamknij menu" : "☰ Menu";
       }
-      btn.addEventListener("click", function () { ustaw(!header.classList.contains("menu-open")); });
+
+      btn.addEventListener("click", function () {
+        ustaw(!header.classList.contains("menu-open"));
+      });
+
       document.querySelectorAll("#menu a").forEach(function (a) {
         a.addEventListener("click", function () { ustaw(false); });
       });
