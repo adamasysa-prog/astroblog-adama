@@ -2,577 +2,714 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Europa Clipper – mapa 3D | Astroblog Adama</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europa Clipper – mapa 3D | Astroblog Adama</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+*{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      overflow: hidden;
-      background: #020611;
-      color: #eaf5ff;
-      font-family: Arial, sans-serif;
-    }
+body{
+  margin:0;
+  overflow:hidden;
+  background:#020611;
+  color:#eaf5ff;
+  font-family:Arial,sans-serif;
+}
 
-    #mapa {
-      position: fixed;
-      inset: 0;
-    }
+#mapa{
+  position:fixed;
+  inset:0;
+}
 
-    .panel {
-      position: fixed;
-      z-index: 5;
-      top: 18px;
-      left: 18px;
-      width: min(340px, calc(100% - 36px));
-      padding: 18px;
-      background: rgba(5, 17, 39, .91);
-      border: 1px solid #2876b9;
-      border-radius: 14px;
-      box-shadow: 0 0 25px rgba(0, 130, 255, .16);
-      backdrop-filter: blur(10px);
-    }
+.panel{
+  position:fixed;
+  z-index:5;
+  top:16px;
+  left:16px;
+  width:min(350px,calc(100% - 32px));
+  padding:17px;
+  background:rgba(5,17,39,.94);
+  border:1px solid #2876b9;
+  border-radius:14px;
+  box-shadow:0 0 25px rgba(0,130,255,.18);
+  backdrop-filter:blur(10px);
+  max-height:calc(100vh - 100px);
+  overflow:auto;
+}
 
-    h1 {
-      margin: 0 0 8px;
-      color: #65d8ff;
-      font-size: 21px;
-    }
+h1{
+  margin:0 0 9px;
+  color:#65d8ff;
+  font-size:21px;
+}
 
-    .opis {
-      color: #b7cde3;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+.opis{
+  color:#b7cde3;
+  font-size:13px;
+  line-height:1.5;
+}
 
-    .dane {
-      margin-top: 15px;
-      padding-top: 12px;
-      border-top: 1px solid #24415f;
-      font-size: 13px;
-      line-height: 1.9;
-    }
+.dane{
+  margin-top:13px;
+  padding-top:12px;
+  border-top:1px solid #24415f;
+  font-size:13px;
+  line-height:2;
+}
 
-    .wartosc {
-      color: #69e2ff;
-      font-weight: bold;
-    }
+.wartosc{
+  color:#69e2ff;
+  font-weight:bold;
+}
 
-    #status {
-      margin-top: 12px;
-      color: #ffd477;
-      font-size: 12px;
-      line-height: 1.5;
-    }
+#status{
+  margin-top:12px;
+  color:#ffd477;
+  font-size:12px;
+  line-height:1.5;
+}
 
-    .instrukcja {
-      position: fixed;
-      z-index: 5;
-      bottom: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: calc(100% - 30px);
-      padding: 10px 15px;
-      border: 1px solid #28547b;
-      border-radius: 10px;
-      background: rgba(5, 17, 39, .88);
-      color: #c9e6ff;
-      font-size: 12px;
-      text-align: center;
-    }
+.przyciski{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:14px;
+}
 
-    a {
-      color: #70dfff;
-    }
+button{
+  padding:10px 8px;
+  border:1px solid #2788c7;
+  border-radius:8px;
+  background:#0b3155;
+  color:#eaf7ff;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:12px;
+}
 
-    @media (max-width: 600px) {
-      .panel { top: 10px; left: 10px; padding: 13px; }
-      h1 { font-size: 18px; }
-      .dane { font-size: 12px; }
-    }
-  </style>
+button:hover{
+  background:#125083;
+}
+
+button:focus-visible{
+  outline:2px solid #75e5ff;
+  outline-offset:3px;
+}
+
+.instrukcja{
+  position:fixed;
+  z-index:5;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 24px);
+  padding:10px 14px;
+  border:1px solid #28547b;
+  border-radius:10px;
+  background:rgba(5,17,39,.9);
+  color:#c9e6ff;
+  font-size:12px;
+  text-align:center;
+}
+
+a{color:#70dfff}
+
+@media(max-width:600px){
+  .panel{
+    top:8px;
+    left:8px;
+    width:min(330px,calc(100% - 16px));
+    padding:12px;
+  }
+  h1{font-size:18px}
+  .dane{font-size:12px}
+  .instrukcja{font-size:10px}
+}
+</style>
 </head>
 
 <body>
-  <div id="mapa"></div>
 
-  <section class="panel">
-    <h1>🛰️ Europa Clipper – mapa 3D</h1>
+<div id="mapa"></div>
 
-    <div class="opis">
-      Podróż sondy NASA do układu Jowisza.
-      Pozycje obiektów pobierane z JPL Horizons.
-    </div>
+<section class="panel">
+  <h1>🛰️ Europa Clipper – mapa 3D</h1>
 
-    <div class="dane">
-      <div>Sonda: <span class="wartosc">Europa Clipper</span></div>
-      <div>Odległość od Ziemi:
-        <span class="wartosc" id="odleglosc">Ładowanie...</span>
-      </div>
-      <div>Prędkość sondy:
-        <span class="wartosc" id="predkosc">Ładowanie...</span>
-      </div>
-      <div>Ostatnie pobranie:
-        <span class="wartosc" id="aktualizacja">—</span>
-      </div>
-    </div>
-
-    <div id="status">Pobieranie danych astronomicznych...</div>
-
-    <p class="opis">
-      Źródło: <a href="https://ssd.jpl.nasa.gov/horizons/"
-      target="_blank" rel="noopener">NASA/JPL Horizons</a>
-    </p>
-  </section>
-
-  <div class="instrukcja">
-    🖱️ Przeciągnij – obracanie | Kółko – przybliżanie | Prawy przycisk – przesuwanie
+  <div class="opis">
+    Interaktywna wizualizacja podróży sondy NASA
+    do układu Jowisza.
   </div>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
+  <div class="dane">
+    <div>Sonda: <span class="wartosc">Europa Clipper</span></div>
+    <div>Odległość od Ziemi:
+      <span class="wartosc" id="odleglosc">—</span>
+    </div>
+    <div>Prędkość:
+      <span class="wartosc" id="predkosc">—</span>
+    </div>
+    <div>Pozycja X:
+      <span class="wartosc" id="pozycjaX">—</span>
+    </div>
+    <div>Pozycja Y:
+      <span class="wartosc" id="pozycjaY">—</span>
+    </div>
+    <div>Ostatnia aktualizacja:
+      <span class="wartosc" id="aktualizacja">—</span>
+    </div>
+  </div>
+
+  <div class="przyciski">
+    <button id="widokCalosci">🌌 Cały układ</button>
+    <button id="widokSondy">🛰️ Pokaż sondę</button>
+    <button id="przyciskTrasy">〰️ Ukryj trasę</button>
+    <button id="odswiez">🔄 Odśwież dane</button>
+  </div>
+
+  <div id="status">
+    Przygotowywanie mapy...
+  </div>
+
+  <p class="opis">
+    Dane: <a href="https://ssd.jpl.nasa.gov/horizons/"
+    target="_blank" rel="noopener">NASA/JPL Horizons</a>
+  </p>
+
+  <p class="opis">
+    Wizualizacja ma charakter poglądowy.
+    Rozmiary i odległości są przedstawione w skali umownej.
+  </p>
+</section>
+
+<div class="instrukcja">
+  🖱️ Przeciągnij – obracanie | Kółko – zoom | Prawy przycisk – przesuwanie
+</div>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   }
-  </script>
+}
+</script>
 
-  <script type="module">
-    import * as THREE from "three";
-    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
-    // ==========================================
-    // KONFIGURACJA
-    // ==========================================
+// ==========================================
+// KONFIGURACJA
+// ==========================================
 
-    const API = "https://ssd.jpl.nasa.gov/api/horizons.api";
+const API="https://ssd.jpl.nasa.gov/api/horizons.api";
+const AU_KM=149597870.7;
+const SKALA=18;
 
-    const AU_KM = 149597870.7;
-    const SKALA = 18;
+const mapa=document.getElementById("mapa");
+const status=document.getElementById("status");
 
-    const mapa = document.getElementById("mapa");
-    const status = document.getElementById("status");
+let liniaTrasy=null;
+let trasaWidoczna=true;
+let daneSondy=null;
+let ostatniaAktualizacja=null;
 
-    // ==========================================
-    // SCENA THREE.JS
-    // ==========================================
+const obiekty={};
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020611);
+// ==========================================
+// SCENA
+// ==========================================
 
-    const camera = new THREE.PerspectiveCamera(
-      55,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      20000
-    );
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x020611);
 
-    camera.position.set(0, 65, 145);
+const camera=new THREE.PerspectiveCamera(
+  55,
+  window.innerWidth/window.innerHeight,
+  0.1,
+  30000
+);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true
-    });
+camera.position.set(0,65,145);
 
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, 2)
-    );
+const renderer=new THREE.WebGLRenderer({
+  antialias:true
+});
 
-    renderer.setSize(
-      window.innerWidth,
-      window.innerHeight
-    );
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(window.innerWidth,window.innerHeight);
+mapa.appendChild(renderer.domElement);
 
-    mapa.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=0.06;
+controls.minDistance=5;
+controls.maxDistance=2000;
 
-    const controls = new OrbitControls(
-      camera,
-      renderer.domElement
-    );
+// ==========================================
+// ŚWIATŁO
+// ==========================================
 
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.minDistance = 8;
-    controls.maxDistance = 900;
+scene.add(new THREE.AmbientLight(0x6688bb,1.3));
 
-    // ==========================================
-    // OŚWIETLENIE
-    // ==========================================
+const sunlight=new THREE.PointLight(0xffffff,3,3000);
+scene.add(sunlight);
 
-    scene.add(new THREE.AmbientLight(0x6688bb, 1.2));
+// ==========================================
+// GWIAZDY
+// ==========================================
 
-    const sunlight = new THREE.PointLight(
-      0xffffff,
-      3,
-      1000
-    );
+const starGeometry=new THREE.BufferGeometry();
+const starPositions=[];
 
-    scene.add(sunlight);
+for(let i=0;i<3500;i++){
+  starPositions.push(
+    (Math.random()-.5)*2500,
+    (Math.random()-.5)*2500,
+    (Math.random()-.5)*2500
+  );
+}
 
-    // ==========================================
-    // GWIAZDY W TLE
-    // ==========================================
+starGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(starPositions,3)
+);
 
-    const starGeometry = new THREE.BufferGeometry();
-    const starPositions = [];
+const stars=new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color:0xffffff,
+    size:1
+  })
+);
 
-    for (let i = 0; i < 2500; i++) {
-      starPositions.push(
-        (Math.random() - 0.5) * 1800,
-        (Math.random() - 0.5) * 1800,
-        (Math.random() - 0.5) * 1800
-      );
-    }
+scene.add(stars);
 
-    starGeometry.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(starPositions, 3)
-    );
+// ==========================================
+// POZYCJE
+// ==========================================
 
-    const stars = new THREE.Points(
-      starGeometry,
-      new THREE.PointsMaterial({
-        color: 0xffffff,
-        size: 0.8
-      })
-    );
+function polozenie(v){
+  return new THREE.Vector3(
+    v.x*SKALA,
+    v.z*SKALA,
+    v.y*SKALA
+  );
+}
 
-    scene.add(stars);
+// ==========================================
+// ETYKIETY
+// ==========================================
 
-    // ==========================================
-    // OBIEKTY UKŁADU SŁONECZNEGO
-    // ==========================================
+function etykieta(nazwa){
+  const canvas=document.createElement("canvas");
+  canvas.width=512;
+  canvas.height=100;
 
-    const obiekty = {};
+  const ctx=canvas.getContext("2d");
+  ctx.font="bold 38px Arial";
+  ctx.fillStyle="#ffffff";
+  ctx.textAlign="center";
+  ctx.fillText(nazwa,256,65);
 
-    function polozenie(v) {
-      // Współrzędne ekliptyczne zamieniamy
-      // na osie sceny Three.js.
-      return new THREE.Vector3(
-        v.x * SKALA,
-        v.z * SKALA,
-        v.y * SKALA
-      );
-    }
+  const texture=new THREE.CanvasTexture(canvas);
 
-    function etykieta(nazwa) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 100;
+  const sprite=new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map:texture,
+      transparent:true,
+      depthWrite:false
+    })
+  );
 
-      const ctx = canvas.getContext("2d");
+  sprite.scale.set(12,2.4,1);
+  return sprite;
+}
 
-      ctx.font = "bold 38px Arial";
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.fillText(nazwa, 256, 65);
+// ==========================================
+// TWORZENIE PLANET
+// ==========================================
 
-      const texture = new THREE.CanvasTexture(canvas);
+function utworzObiekt(nazwa,kolor,rozmiar){
+  const geometry=new THREE.SphereGeometry(
+    rozmiar,32,32
+  );
 
-      const sprite = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: texture,
-          transparent: true,
-          depthWrite: false
-        })
-      );
+  const material=new THREE.MeshStandardMaterial({
+    color:kolor,
+    roughness:.75,
+    emissive:kolor,
+    emissiveIntensity:.12
+  });
 
-      sprite.scale.set(12, 2.4, 1);
+  const mesh=new THREE.Mesh(geometry,material);
 
-      return sprite;
-    }
+  const label=etykieta(nazwa);
+  label.position.y=rozmiar+2.5;
+  mesh.add(label);
 
-    function utworzObiekt(nazwa, kolor, rozmiar) {
-      const geometry = new THREE.SphereGeometry(
-        rozmiar,
-        32,
-        32
-      );
+  scene.add(mesh);
+  obiekty[nazwa]=mesh;
 
-      const material = new THREE.MeshStandardMaterial({
-        color: kolor,
-        roughness: 0.75,
-        emissive: kolor,
-        emissiveIntensity: 0.12
-      });
+  return mesh;
+}
 
-      const mesh = new THREE.Mesh(geometry, material);
+utworzObiekt("Słońce",0xffc247,3.8);
+utworzObiekt("Ziemia",0x318cff,1.7);
+utworzObiekt("Jowisz",0xd9a36b,3.3);
 
-      const label = etykieta(nazwa);
-      label.position.y = rozmiar + 2.5;
+const clipper=utworzObiekt(
+  "EUROPA CLIPPER",
+  0x65eaff,
+  1.3
+);
 
-      mesh.add(label);
-      scene.add(mesh);
+// ==========================================
+// DELIKATNA POŚWIATA SONDY
+// ==========================================
 
-      obiekty[nazwa] = mesh;
+const glow=new THREE.PointLight(0x36dfff,2,35);
+clipper.add(glow);
 
-      return mesh;
-    }
+// ==========================================
+// POBIERANIE DANYCH JPL
+// ==========================================
 
-    utworzObiekt("Słońce", 0xffc247, 3.8);
-    utworzObiekt("Ziemia", 0x318cff, 1.7);
-    utworzObiekt("Jowisz", 0xd9a36b, 3.3);
+function dataUTC(date){
+  return date.toISOString().replace("T"," ").slice(0,16);
+}
 
-    const clipper = utworzObiekt(
-      "EUROPA CLIPPER",
-      0x65eaff,
-      1.3
-    );
+async function pobierzHorizons(parametry){
+  const url=new URL(API);
 
-    // Ślad ostatnich pozycji sondy.
-    let liniaTrasy = null;
+  const ustawienia={
+    format:"json",
+    OBJ_DATA:"NO",
+    MAKE_EPHEM:"YES",
+    EPHEM_TYPE:"VECTORS",
+    CENTER:"500@0",
+    VEC_TABLE:"2",
+    OUT_UNITS:"AU-D",
+    REF_PLANE:"ECLIPTIC",
+    REF_SYSTEM:"J2000",
+    CSV_FORMAT:"YES",
+    ...parametry
+  };
 
-    // ==========================================
-    // POBIERANIE DANYCH Z NASA/JPL HORIZONS
-    // ==========================================
+  for(const [key,value] of Object.entries(ustawienia)){
+    url.searchParams.set(key,value);
+  }
 
-    function dataUTC(date) {
-      return date.toISOString().replace("T", " ").slice(0, 16);
-    }
+  const response=await fetch(url);
 
-    async function pobierzHorizons(parametry) {
-      const url = new URL(API);
+  if(!response.ok){
+    throw new Error("Błąd połączenia z JPL Horizons.");
+  }
 
-      const ustawienia = {
-        format: "json",
-        OBJ_DATA: "NO",
-        MAKE_EPHEM: "YES",
-        EPHEM_TYPE: "VECTORS",
-        CENTER: "500@0",
-        VEC_TABLE: "2",
-        OUT_UNITS: "AU-D",
-        REF_PLANE: "ECLIPTIC",
-        REF_SYSTEM: "J2000",
-        CSV_FORMAT: "YES",
-        ...parametry
+  const data=await response.json();
+
+  if(data.error){
+    throw new Error(data.error);
+  }
+
+  return data.result;
+}
+
+// ==========================================
+// ODCZYT WEKTORÓW CSV
+// ==========================================
+
+function odczytajWektory(result){
+  const poczatek=result.indexOf("$$SOE");
+  const koniec=result.indexOf("$$EOE");
+
+  if(poczatek===-1||koniec===-1){
+    throw new Error("Brak danych wektorowych.");
+  }
+
+  const fragment=result.slice(poczatek+5,koniec);
+
+  return fragment
+    .split(/\r?\n/)
+    .map(line=>line.trim())
+    .filter(line=>line.length>0)
+    .map(line=>{
+      const kolumny=line.split(",").map(x=>x.trim());
+
+      return {
+        x:Number(kolumny[2]),
+        y:Number(kolumny[3]),
+        z:Number(kolumny[4]),
+        vx:Number(kolumny[5]),
+        vy:Number(kolumny[6]),
+        vz:Number(kolumny[7])
       };
+    })
+    .filter(v=>
+      Number.isFinite(v.x)&&
+      Number.isFinite(v.y)&&
+      Number.isFinite(v.z)
+    );
+}
 
-      for (const [key, value] of Object.entries(ustawienia)) {
-        url.searchParams.set(key, value);
-      }
+async function pobierzPozycje(id,czas){
+  const result=await pobierzHorizons({
+    COMMAND:String(id),
+    TLIST:"'"+czas+"'"
+  });
 
-      const response = await fetch(url);
+  const wektory=odczytajWektory(result);
 
-      if (!response.ok) {
-        throw new Error("Błąd połączenia z JPL Horizons.");
-      }
+  if(!wektory.length){
+    throw new Error("Brak pozycji obiektu "+id);
+  }
 
-      const data = await response.json();
+  return wektory[0];
+}
 
-      if (data.error) {
-        throw new Error(data.error);
-      }
+// ==========================================
+// HISTORIA TRASY
+// ==========================================
 
-      return data.result;
+async function pobierzHistorieSondy(){
+  const teraz=new Date();
+
+  const poczatek=new Date(
+    teraz.getTime()-30*24*60*60*1000
+  );
+
+  const result=await pobierzHorizons({
+    COMMAND:"-159",
+    START_TIME:"'"+dataUTC(poczatek)+"'",
+    STOP_TIME:"'"+dataUTC(teraz)+"'",
+    STEP_SIZE:"'1 d'"
+  });
+
+  return odczytajWektory(result);
+}
+
+// ==========================================
+// RYSOWANIE TRASY
+// ==========================================
+
+function narysujTrase(historia,spacecraft){
+  if(liniaTrasy){
+    scene.remove(liniaTrasy);
+    liniaTrasy.geometry.dispose();
+    liniaTrasy.material.dispose();
+    liniaTrasy=null;
+  }
+
+  const punkty=historia.map(p=>polozenie(p));
+  punkty.push(polozenie(spacecraft));
+
+  if(punkty.length<2)return;
+
+  const geometria=new THREE.BufferGeometry()
+    .setFromPoints(punkty);
+
+  liniaTrasy=new THREE.Line(
+    geometria,
+    new THREE.LineBasicMaterial({
+      color:0x38dfff,
+      transparent:true,
+      opacity:.9
+    })
+  );
+
+  liniaTrasy.visible=trasaWidoczna;
+  scene.add(liniaTrasy);
+}
+
+// ==========================================
+// AKTUALIZACJA MAPY
+// ==========================================
+
+let aktualizacjaTrwa=false;
+
+async function aktualizujMape(){
+  if(aktualizacjaTrwa)return;
+
+  aktualizacjaTrwa=true;
+  status.textContent="Pobieranie danych NASA/JPL...";
+
+  try{
+    const teraz=dataUTC(new Date());
+
+    const [sun,earth,jupiter,spacecraft,historia]=
+      await Promise.all([
+        pobierzPozycje(10,teraz),
+        pobierzPozycje(399,teraz),
+        pobierzPozycje(599,teraz),
+        pobierzPozycje(-159,teraz),
+        pobierzHistorieSondy()
+      ]);
+
+    obiekty["Słońce"].position.copy(polozenie(sun));
+    obiekty["Ziemia"].position.copy(polozenie(earth));
+    obiekty["Jowisz"].position.copy(polozenie(jupiter));
+
+    clipper.position.copy(polozenie(spacecraft));
+    sunlight.position.copy(polozenie(sun));
+
+    daneSondy=spacecraft;
+
+    // Odległość od Ziemi
+
+    const dx=spacecraft.x-earth.x;
+    const dy=spacecraft.y-earth.y;
+    const dz=spacecraft.z-earth.z;
+
+    const dystansAU=Math.sqrt(dx*dx+dy*dy+dz*dz);
+    const dystansKM=dystansAU*AU_KM;
+
+    document.getElementById("odleglosc").textContent=
+      Math.round(dystansKM).toLocaleString("pl-PL")+" km";
+
+    // Prędkość
+
+    const predkoscAUd=Math.sqrt(
+      spacecraft.vx**2+
+      spacecraft.vy**2+
+      spacecraft.vz**2
+    );
+
+    const predkoscKms=predkoscAUd*AU_KM/86400;
+
+    document.getElementById("predkosc").textContent=
+      predkoscKms.toFixed(2)+" km/s";
+
+    document.getElementById("pozycjaX").textContent=
+      spacecraft.x.toFixed(5)+" AU";
+
+    document.getElementById("pozycjaY").textContent=
+      spacecraft.y.toFixed(5)+" AU";
+
+    narysujTrase(historia,spacecraft);
+
+    ostatniaAktualizacja=new Date();
+
+    document.getElementById("aktualizacja").textContent=
+      ostatniaAktualizacja.toLocaleTimeString("pl-PL");
+
+    status.textContent=
+      "Dane pobrane z JPL Horizons. Historia trasy: 30 dni.";
+
+  }catch(error){
+    console.error(error);
+
+    status.textContent=
+      "Nie udało się pobrać danych: "+error.message+
+      " Sprawdź dostępność obiektu w JPL Horizons.";
+
+  }finally{
+    aktualizacjaTrwa=false;
+  }
+}
+
+// ==========================================
+// KAMERA – CAŁY UKŁAD
+// ==========================================
+
+function pokazCalyUklad(){
+  controls.target.set(0,0,0);
+  camera.position.set(0,65,145);
+  controls.update();
+}
+
+// ==========================================
+// KAMERA – SONDA
+// ==========================================
+
+function pokazSonde(){
+  if(!daneSondy){
+    status.textContent="Najpierw pobierz dane sondy.";
+    return;
+  }
+
+  const pozycja=polozenie(daneSondy);
+
+  controls.target.copy(pozycja);
+
+  camera.position.set(
+    pozycja.x+25,
+    pozycja.y+18,
+    pozycja.z+35
+  );
+
+  controls.update();
+}
+
+// ==========================================
+// PRZYCISKI
+// ==========================================
+
+document.getElementById("widokCalosci")
+  .addEventListener("click",pokazCalyUklad);
+
+document.getElementById("widokSondy")
+  .addEventListener("click",pokazSonde);
+
+document.getElementById("przyciskTrasy")
+  .addEventListener("click",()=>{
+    trasaWidoczna=!trasaWidoczna;
+
+    if(liniaTrasy){
+      liniaTrasy.visible=trasaWidoczna;
     }
 
-    function odczytajWektory(result) {
-      const poczatek = result.indexOf("$$SOE");
-      const koniec = result.indexOf("$$EOE");
+    document.getElementById("przyciskTrasy").textContent=
+      trasaWidoczna?"〰️ Ukryj trasę":"〰️ Pokaż trasę";
+  });
 
-      if (poczatek === -1 || koniec === -1) {
-        throw new Error("Brak danych wektorowych w odpowiedzi JPL.");
-      }
+document.getElementById("odswiez")
+  .addEventListener("click",aktualizujMape);
 
-      const fragment = result.slice(
-        poczatek + 5,
-        koniec
-      );
+// ==========================================
+// ANIMACJA
+// ==========================================
 
-      return fragment
-        .split("\n")
-        .map(line => line.trim())
-        .filter(line => line.length > 0)
-        .map(line => {
-          const kolumny = line.split(",").map(x => x.trim());
+const zegar=new THREE.Clock();
 
-          return {
-            x: Number(kolumny[2]),
-            y: Number(kolumny[3]),
-            z: Number(kolumny[4]),
-            vx: Number(kolumny[5]),
-            vy: Number(kolumny[6]),
-            vz: Number(kolumny[7])
-          };
-        })
-        .filter(v =>
-          Number.isFinite(v.x) &&
-          Number.isFinite(v.y) &&
-          Number.isFinite(v.z)
-        );
-    }
+function animacja(){
+  requestAnimationFrame(animacja);
 
-    async function pobierzPozycje(id, czas) {
-      const result = await pobierzHorizons({
-        COMMAND: String(id),
-        TLIST: "'" + czas + "'"
-      });
+  const czas=zegar.getElapsedTime();
 
-      const wektory = odczytajWektory(result);
+  stars.rotation.y=czas*.0008;
+  clipper.rotation.y=czas*.45;
 
-      if (!wektory.length) {
-        throw new Error("Nie znaleziono pozycji obiektu " + id);
-      }
+  controls.update();
+  renderer.render(scene,camera);
+}
 
-      return wektory[0];
-    }
+animacja();
 
-    async function pobierzHistorieSondy() {
-      const teraz = new Date();
-      const poczatek = new Date(
-        teraz.getTime() - 30 * 24 * 60 * 60 * 1000
-      );
+// ==========================================
+// ZMIANA ROZMIARU
+// ==========================================
 
-      const result = await pobierzHorizons({
-        COMMAND: "-159",
-        START_TIME: "'" + dataUTC(poczatek) + "'",
-        STOP_TIME: "'" + dataUTC(teraz) + "'",
-        STEP_SIZE: "'1 d'"
-      });
+window.addEventListener("resize",()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
 
-      return odczytajWektory(result);
-    }
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+});
 
-    // ==========================================
-    // AKTUALIZACJA MAPY
-    // ==========================================
+// ==========================================
+// START
+// ==========================================
 
-    async function aktualizujMape() {
-      status.textContent = "Pobieranie pozycji z NASA/JPL...";
+pokazCalyUklad();
+aktualizujMape();
 
-      try {
-        const teraz = dataUTC(new Date());
+setInterval(aktualizujMape,10*60*1000);
 
-        const [sun, earth, jupiter, spacecraft, historia] =
-          await Promise.all([
-            pobierzPozycje(10, teraz),
-            pobierzPozycje(399, teraz),
-            pobierzPozycje(599, teraz),
-            pobierzPozycje(-159, teraz),
-            pobierzHistorieSondy()
-          ]);
-
-        // Ustawianie obiektów na mapie.
-        obiekty["Słońce"].position.copy(polozenie(sun));
-        obiekty["Ziemia"].position.copy(polozenie(earth));
-        obiekty["Jowisz"].position.copy(polozenie(jupiter));
-        clipper.position.copy(polozenie(spacecraft));
-
-        sunlight.position.copy(polozenie(sun));
-
-        // Obliczanie odległości sondy od Ziemi.
-        const dx = spacecraft.x - earth.x;
-        const dy = spacecraft.y - earth.y;
-        const dz = spacecraft.z - earth.z;
-
-        const dystansAU = Math.sqrt(
-          dx * dx + dy * dy + dz * dz
-        );
-
-        const dystansKM = dystansAU * AU_KM;
-
-        document.getElementById("odleglosc").textContent =
-          Math.round(dystansKM).toLocaleString("pl-PL") + " km";
-
-        // Prędkość na podstawie wektora prędkości.
-        const predkoscAUd = Math.sqrt(
-          spacecraft.vx ** 2 +
-          spacecraft.vy ** 2 +
-          spacecraft.vz ** 2
-        );
-
-        const predkoscKms =
-          predkoscAUd * AU_KM / 86400;
-
-        document.getElementById("predkosc").textContent =
-          predkoscKms.toFixed(2) + " km/s";
-
-        // Rysowanie ostatnich 30 dni trasy.
-        if (liniaTrasy) {
-          scene.remove(liniaTrasy);
-          liniaTrasy.geometry.dispose();
-          liniaTrasy.material.dispose();
-        }
-
-        const punkty = historia.map(p => polozenie(p));
-
-        punkty.push(polozenie(spacecraft));
-
-        if (punkty.length > 1) {
-          const geometria = new THREE.BufferGeometry()
-            .setFromPoints(punkty);
-
-          liniaTrasy = new THREE.Line(
-            geometria,
-            new THREE.LineBasicMaterial({
-              color: 0x38dfff,
-              transparent: true,
-              opacity: 0.9
-            })
-          );
-
-          scene.add(liniaTrasy);
-        }
-
-        const aktualizacja = new Date();
-
-        document.getElementById("aktualizacja").textContent =
-          aktualizacja.toLocaleTimeString("pl-PL");
-
-        status.textContent =
-          "Pozycja pobrana z JPL Horizons. Ślad pokazuje ostatnie 30 dni.";
-
-      } catch (error) {
-        console.error(error);
-
-        status.textContent =
-          "Nie udało się pobrać danych: " + error.message +
-          " Sprawdź połączenie internetowe i spróbuj ponownie.";
-      }
-    }
-
-    // ==========================================
-    // ANIMACJA SCENY
-    // ==========================================
-
-    function animacja() {
-      requestAnimationFrame(animacja);
-
-      controls.update();
-      renderer.render(scene, camera);
-    }
-
-    animacja();
-
-    // ==========================================
-    // OBSŁUGA ROZMIARU OKNA
-    // ==========================================
-
-    window.addEventListener("resize", () => {
-      camera.aspect =
-        window.innerWidth / window.innerHeight;
-
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-      );
-    });
-
-    // ==========================================
-    // START
-    // ==========================================
-
-    aktualizujMape();
-
-    // Odświeżanie danych co 10 minut.
-    setInterval(aktualizujMape, 10 * 60 * 1000);
-
-  </script>
+</script>
 </body>
 </html>
