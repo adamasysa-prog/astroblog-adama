@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020611">
 <title>Europa Clipper – mapa 3D | Astroblog Adama</title>
 
 <style>
@@ -44,6 +45,12 @@ h1{
   font-size:21px;
 }
 
+h2{
+  margin:15px 0 7px;
+  font-size:14px;
+  color:#65d8ff;
+}
+
 .opis{
   color:#b7cde3;
   font-size:13px;
@@ -65,6 +72,9 @@ h1{
 
 #status{
   margin-top:12px;
+  padding:9px;
+  border-radius:7px;
+  background:rgba(255,255,255,.04);
   color:#ffd477;
   font-size:12px;
   line-height:1.5;
@@ -97,6 +107,31 @@ button:focus-visible{
   outline-offset:3px;
 }
 
+.lista-planet{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:9px;
+}
+
+.planeta-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:6px;
+  border-radius:6px;
+  background:rgba(255,255,255,.04);
+  color:#c9e6ff;
+  font-size:12px;
+}
+
+.kropka{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
 .instrukcja{
   position:fixed;
   z-index:5;
@@ -122,10 +157,13 @@ a{color:#70dfff}
     left:8px;
     width:min(330px,calc(100% - 16px));
     padding:12px;
+    max-height:calc(100vh - 75px);
   }
+
   h1{font-size:18px}
   .dane{font-size:12px}
   .instrukcja{font-size:10px}
+  button{font-size:11px;padding:9px 5px}
 }
 </style>
 </head>
@@ -135,30 +173,44 @@ a{color:#70dfff}
 <div id="mapa"></div>
 
 <section class="panel">
+
   <h1>🛰️ Europa Clipper – mapa 3D</h1>
 
   <div class="opis">
-    Interaktywna wizualizacja podróży sondy NASA
-    do układu Jowisza.
+    Interaktywna wizualizacja Układu Słonecznego
+    i podróży sondy NASA Europa Clipper.
   </div>
 
   <div class="dane">
-    <div>Sonda: <span class="wartosc">Europa Clipper</span></div>
+
+    <div>Sonda:
+      <span class="wartosc">Europa Clipper</span>
+    </div>
+
     <div>Odległość od Ziemi:
-      <span class="wartosc" id="odleglosc">—</span>
+      <span class="wartosc" id="odleglosc">Oczekiwanie...</span>
     </div>
+
     <div>Prędkość:
-      <span class="wartosc" id="predkosc">—</span>
+      <span class="wartosc" id="predkosc">Oczekiwanie...</span>
     </div>
+
     <div>Pozycja X:
       <span class="wartosc" id="pozycjaX">—</span>
     </div>
+
     <div>Pozycja Y:
       <span class="wartosc" id="pozycjaY">—</span>
     </div>
+
+    <div>Pozycja Z:
+      <span class="wartosc" id="pozycjaZ">—</span>
+    </div>
+
     <div>Ostatnia aktualizacja:
       <span class="wartosc" id="aktualizacja">—</span>
     </div>
+
   </div>
 
   <div class="przyciski">
@@ -168,19 +220,37 @@ a{color:#70dfff}
     <button id="odswiez">🔄 Odśwież dane</button>
   </div>
 
+  <h2>🪐 Planety</h2>
+
+  <div class="lista-planet">
+    <div class="planeta-item"><span class="kropka" style="background:#aaa49c"></span>Merkury</div>
+    <div class="planeta-item"><span class="kropka" style="background:#e6bd78"></span>Wenus</div>
+    <div class="planeta-item"><span class="kropka" style="background:#318cff"></span>Ziemia</div>
+    <div class="planeta-item"><span class="kropka" style="background:#e46b42"></span>Mars</div>
+    <div class="planeta-item"><span class="kropka" style="background:#d9a36b"></span>Jowisz</div>
+    <div class="planeta-item"><span class="kropka" style="background:#e6cf91"></span>Saturn</div>
+    <div class="planeta-item"><span class="kropka" style="background:#78d9dc"></span>Uran</div>
+    <div class="planeta-item"><span class="kropka" style="background:#416bff"></span>Neptun</div>
+  </div>
+
   <div id="status">
     Przygotowywanie mapy...
   </div>
 
   <p class="opis">
-    Dane: <a href="https://ssd.jpl.nasa.gov/horizons/"
-    target="_blank" rel="noopener">NASA/JPL Horizons</a>
+    Źródło danych:
+    <a href="https://ssd.jpl.nasa.gov/horizons/"
+       target="_blank" rel="noopener">
+       NASA/JPL Horizons
+    </a>
   </p>
 
   <p class="opis">
     Wizualizacja ma charakter poglądowy.
-    Rozmiary i odległości są przedstawione w skali umownej.
+    Rozmiary planet i odległości są przedstawione
+    w skali umownej.
   </p>
+
 </section>
 
 <div class="instrukcja">
@@ -197,6 +267,7 @@ a{color:#70dfff}
 </script>
 
 <script type="module">
+
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
@@ -204,84 +275,108 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 // KONFIGURACJA
 // ==========================================
 
-const API="https://ssd.jpl.nasa.gov/api/horizons.api";
-const AU_KM=149597870.7;
-const SKALA=18;
+const API = "https://ssd.jpl.nasa.gov/api/horizons.api";
+const AU_KM = 149597870.7;
+const SKALA = 12;
 
-const mapa=document.getElementById("mapa");
-const status=document.getElementById("status");
+const mapa = document.getElementById("mapa");
+const status = document.getElementById("status");
 
-let liniaTrasy=null;
-let trasaWidoczna=true;
-let daneSondy=null;
-let ostatniaAktualizacja=null;
+const obiekty = {};
 
-const obiekty={};
+let liniaTrasy = null;
+let trasaWidoczna = true;
+let daneSondy = null;
+let aktualizacjaTrwa = false;
 
 // ==========================================
 // SCENA
 // ==========================================
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x020611);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020611);
 
-const camera=new THREE.PerspectiveCamera(
+const camera = new THREE.PerspectiveCamera(
   55,
-  window.innerWidth/window.innerHeight,
+  window.innerWidth / window.innerHeight,
   0.1,
   30000
 );
 
-camera.position.set(0,65,145);
+camera.position.set(0, 230, 650);
 
-const renderer=new THREE.WebGLRenderer({
-  antialias:true
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
 mapa.appendChild(renderer.domElement);
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=0.06;
-controls.minDistance=5;
-controls.maxDistance=2000;
+const controls = new OrbitControls(
+  camera,
+  renderer.domElement
+);
+
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 5;
+controls.maxDistance = 1600;
 
 // ==========================================
-// ŚWIATŁO
+// OŚWIETLENIE
 // ==========================================
 
-scene.add(new THREE.AmbientLight(0x6688bb,1.3));
+scene.add(
+  new THREE.AmbientLight(0x8ba9d0, 1.8)
+);
 
-const sunlight=new THREE.PointLight(0xffffff,3,3000);
+const sunlight = new THREE.PointLight(
+  0xffffff,
+  4,
+  4000
+);
+
+sunlight.position.set(0, 0, 0);
 scene.add(sunlight);
 
 // ==========================================
 // GWIAZDY
 // ==========================================
 
-const starGeometry=new THREE.BufferGeometry();
-const starPositions=[];
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
 
-for(let i=0;i<3500;i++){
+for (let i = 0; i < 5000; i++) {
+
   starPositions.push(
-    (Math.random()-.5)*2500,
-    (Math.random()-.5)*2500,
-    (Math.random()-.5)*2500
+    (Math.random() - 0.5) * 3500,
+    (Math.random() - 0.5) * 3500,
+    (Math.random() - 0.5) * 3500
   );
+
 }
 
 starGeometry.setAttribute(
   "position",
-  new THREE.Float32BufferAttribute(starPositions,3)
+  new THREE.Float32BufferAttribute(
+    starPositions,
+    3
+  )
 );
 
-const stars=new THREE.Points(
+const stars = new THREE.Points(
   starGeometry,
   new THREE.PointsMaterial({
-    color:0xffffff,
-    size:1
+    color: 0xffffff,
+    size: 1.2
   })
 );
 
@@ -291,355 +386,749 @@ scene.add(stars);
 // POZYCJE
 // ==========================================
 
-function polozenie(v){
+function polozenie(v) {
+
   return new THREE.Vector3(
-    v.x*SKALA,
-    v.z*SKALA,
-    v.y*SKALA
+    v.x * SKALA,
+    v.z * SKALA,
+    v.y * SKALA
   );
+
 }
 
 // ==========================================
 // ETYKIETY
 // ==========================================
 
-function etykieta(nazwa){
-  const canvas=document.createElement("canvas");
-  canvas.width=512;
-  canvas.height=100;
+function etykieta(nazwa) {
 
-  const ctx=canvas.getContext("2d");
-  ctx.font="bold 38px Arial";
-  ctx.fillStyle="#ffffff";
-  ctx.textAlign="center";
-  ctx.fillText(nazwa,256,65);
+  const canvas = document.createElement("canvas");
 
-  const texture=new THREE.CanvasTexture(canvas);
+  canvas.width = 512;
+  canvas.height = 100;
 
-  const sprite=new THREE.Sprite(
+  const ctx = canvas.getContext("2d");
+
+  ctx.font = "bold 38px Arial";
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.shadowColor = "#000000";
+  ctx.shadowBlur = 8;
+
+  ctx.fillText(nazwa, 256, 65);
+
+  const texture = new THREE.CanvasTexture(canvas);
+
+  const sprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map:texture,
-      transparent:true,
-      depthWrite:false
+      map: texture,
+      transparent: true,
+      depthWrite: false
     })
   );
 
-  sprite.scale.set(12,2.4,1);
+  sprite.scale.set(12, 2.4, 1);
+
   return sprite;
+
 }
 
 // ==========================================
-// TWORZENIE PLANET
+// TWORZENIE OBIEKTÓW
 // ==========================================
 
-function utworzObiekt(nazwa,kolor,rozmiar){
-  const geometry=new THREE.SphereGeometry(
-    rozmiar,32,32
+function utworzObiekt(
+  nazwa,
+  kolor,
+  rozmiar,
+  emisja = 0.08
+) {
+
+  const geometry = new THREE.SphereGeometry(
+    rozmiar,
+    32,
+    32
   );
 
-  const material=new THREE.MeshStandardMaterial({
-    color:kolor,
-    roughness:.75,
-    emissive:kolor,
-    emissiveIntensity:.12
+  const material = new THREE.MeshStandardMaterial({
+    color: kolor,
+    roughness: 0.75,
+    emissive: kolor,
+    emissiveIntensity: emisja
   });
 
-  const mesh=new THREE.Mesh(geometry,material);
+  const mesh = new THREE.Mesh(
+    geometry,
+    material
+  );
 
-  const label=etykieta(nazwa);
-  label.position.y=rozmiar+2.5;
+  const label = etykieta(nazwa);
+
+  label.position.y = rozmiar + 2.5;
+
   mesh.add(label);
-
   scene.add(mesh);
-  obiekty[nazwa]=mesh;
+
+  obiekty[nazwa] = mesh;
 
   return mesh;
+
 }
 
-utworzObiekt("Słońce",0xffc247,3.8);
-utworzObiekt("Ziemia",0x318cff,1.7);
-utworzObiekt("Jowisz",0xd9a36b,3.3);
+// ==========================================
+// SŁOŃCE
+// ==========================================
 
-const clipper=utworzObiekt(
-  "EUROPA CLIPPER",
-  0x65eaff,
-  1.3
+const slonce = utworzObiekt(
+  "Słońce",
+  0xffc247,
+  5,
+  0.8
 );
 
 // ==========================================
-// DELIKATNA POŚWIATA SONDY
+// PLANETY
 // ==========================================
 
-const glow=new THREE.PointLight(0x36dfff,2,35);
+const planety = [
+
+  {
+    nazwa: "Merkury",
+    id: 199,
+    kolor: 0xaaa49c,
+    rozmiar: 0.8,
+    start: {x: 0.25, y: 0.1, z: 0}
+  },
+
+  {
+    nazwa: "Wenus",
+    id: 299,
+    kolor: 0xe6bd78,
+    rozmiar: 1.2,
+    start: {x: 0.72, y: 0.05, z: 0}
+  },
+
+  {
+    nazwa: "Ziemia",
+    id: 399,
+    kolor: 0x318cff,
+    rozmiar: 1.5,
+    start: {x: 1, y: 0, z: 0}
+  },
+
+  {
+    nazwa: "Mars",
+    id: 499,
+    kolor: 0xe46b42,
+    rozmiar: 1.1,
+    start: {x: 1.52, y: 0.1, z: 0}
+  },
+
+  {
+    nazwa: "Jowisz",
+    id: 599,
+    kolor: 0xd9a36b,
+    rozmiar: 3.8,
+    start: {x: 5.2, y: 0.1, z: 0}
+  },
+
+  {
+    nazwa: "Saturn",
+    id: 699,
+    kolor: 0xe6cf91,
+    rozmiar: 3.2,
+    start: {x: 9.5, y: 0.1, z: 0}
+  },
+
+  {
+    nazwa: "Uran",
+    id: 799,
+    kolor: 0x78d9dc,
+    rozmiar: 2.3,
+    start: {x: 19.2, y: 0.1, z: 0}
+  },
+
+  {
+    nazwa: "Neptun",
+    id: 899,
+    kolor: 0x416bff,
+    rozmiar: 2.2,
+    start: {x: 30, y: 0.1, z: 0}
+  }
+
+];
+
+// Wszystkie planety powstają od razu.
+
+for (const planeta of planety) {
+
+  const mesh = utworzObiekt(
+    planeta.nazwa,
+    planeta.kolor,
+    planeta.rozmiar
+  );
+
+  mesh.position.copy(
+    polozenie(planeta.start)
+  );
+
+  planeta.mesh = mesh;
+
+}
+
+// ==========================================
+// PIERŚCIENIE SATURNA
+// ==========================================
+
+const saturnRings = new THREE.Mesh(
+  new THREE.RingGeometry(4.2, 6.2, 80),
+  new THREE.MeshBasicMaterial({
+    color: 0xcbbd91,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.75
+  })
+);
+
+saturnRings.rotation.x = -Math.PI / 2;
+
+obiekty["Saturn"].add(saturnRings);
+
+// ==========================================
+// EUROPA CLIPPER
+// ==========================================
+
+const clipper = utworzObiekt(
+  "EUROPA CLIPPER",
+  0x65eaff,
+  1.3,
+  0.5
+);
+
+// Początkowa pozycja poglądowa.
+
+clipper.position.copy(
+  polozenie({
+    x: 5.4,
+    y: 0,
+    z: 0.5
+  })
+);
+
+const glow = new THREE.PointLight(
+  0x36dfff,
+  2,
+  35
+);
+
 clipper.add(glow);
 
 // ==========================================
-// POBIERANIE DANYCH JPL
+// ORBITY PLANET
 // ==========================================
 
-function dataUTC(date){
-  return date.toISOString().replace("T"," ").slice(0,16);
+function utworzOrbite(promien) {
+
+  const points = [];
+  const segments = 180;
+
+  for (let i = 0; i <= segments; i++) {
+
+    const angle =
+      (i / segments) * Math.PI * 2;
+
+    points.push(
+      new THREE.Vector3(
+        Math.cos(angle) * promien * SKALA,
+        0,
+        Math.sin(angle) * promien * SKALA
+      )
+    );
+
+  }
+
+  const geometry =
+    new THREE.BufferGeometry().setFromPoints(points);
+
+  const line = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color: 0x29466b,
+      transparent: true,
+      opacity: 0.45
+    })
+  );
+
+  scene.add(line);
+
 }
 
-async function pobierzHorizons(parametry){
-  const url=new URL(API);
+for (const planeta of planety) {
 
-  const ustawienia={
-    format:"json",
-    OBJ_DATA:"NO",
-    MAKE_EPHEM:"YES",
-    EPHEM_TYPE:"VECTORS",
-    CENTER:"500@0",
-    VEC_TABLE:"2",
-    OUT_UNITS:"AU-D",
-    REF_PLANE:"ECLIPTIC",
-    REF_SYSTEM:"J2000",
-    CSV_FORMAT:"YES",
+  const promien = Math.sqrt(
+    planeta.start.x ** 2 +
+    planeta.start.y ** 2 +
+    planeta.start.z ** 2
+  );
+
+  utworzOrbite(promien);
+
+}
+
+// ==========================================
+// NASA / JPL HORIZONS
+// ==========================================
+
+function dataUTC(date) {
+
+  return date.toISOString()
+    .replace("T", " ")
+    .slice(0, 16);
+
+}
+
+async function pobierzHorizons(parametry) {
+
+  const url = new URL(API);
+
+  const ustawienia = {
+
+    format: "json",
+    OBJ_DATA: "NO",
+    MAKE_EPHEM: "YES",
+    EPHEM_TYPE: "VECTORS",
+    CENTER: "500@10",
+    VEC_TABLE: "2",
+    OUT_UNITS: "AU-D",
+    REF_PLANE: "ECLIPTIC",
+    REF_SYSTEM: "J2000",
+    CSV_FORMAT: "YES",
+
     ...parametry
+
   };
 
-  for(const [key,value] of Object.entries(ustawienia)){
-    url.searchParams.set(key,value);
+  for (const [key, value] of Object.entries(ustawienia)) {
+
+    url.searchParams.set(key, value);
+
   }
 
-  const response=await fetch(url);
+  const response = await fetch(url.toString());
 
-  if(!response.ok){
-    throw new Error("Błąd połączenia z JPL Horizons.");
+  if (!response.ok) {
+
+    throw new Error(
+      "Błąd połączenia z NASA/JPL."
+    );
+
   }
 
-  const data=await response.json();
+  const data = await response.json();
 
-  if(data.error){
+  if (data.error) {
+
     throw new Error(data.error);
+
+  }
+
+  if (!data.result) {
+
+    throw new Error(
+      "NASA nie zwróciła danych."
+    );
+
   }
 
   return data.result;
+
 }
 
 // ==========================================
-// ODCZYT WEKTORÓW CSV
+// ODCZYT WEKTORÓW
 // ==========================================
 
-function odczytajWektory(result){
-  const poczatek=result.indexOf("$$SOE");
-  const koniec=result.indexOf("$$EOE");
+function odczytajWektory(result) {
 
-  if(poczatek===-1||koniec===-1){
-    throw new Error("Brak danych wektorowych.");
+  const poczatek = result.indexOf("$$SOE");
+  const koniec = result.indexOf("$$EOE");
+
+  if (poczatek === -1 || koniec === -1) {
+
+    throw new Error(
+      "Brak danych wektorowych."
+    );
+
   }
 
-  const fragment=result.slice(poczatek+5,koniec);
+  const fragment = result.slice(
+    poczatek + 5,
+    koniec
+  );
 
   return fragment
+
     .split(/\r?\n/)
-    .map(line=>line.trim())
-    .filter(line=>line.length>0)
-    .map(line=>{
-      const kolumny=line.split(",").map(x=>x.trim());
+
+    .map(line => line.trim())
+
+    .filter(line => line.length > 0)
+
+    .map(line => {
+
+      const kolumny = line
+        .split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+        .map(x => x.trim().replace(/^"|"$/g, ""));
 
       return {
-        x:Number(kolumny[2]),
-        y:Number(kolumny[3]),
-        z:Number(kolumny[4]),
-        vx:Number(kolumny[5]),
-        vy:Number(kolumny[6]),
-        vz:Number(kolumny[7])
+
+        x: Number(kolumny[2]),
+        y: Number(kolumny[3]),
+        z: Number(kolumny[4]),
+
+        vx: Number(kolumny[5]),
+        vy: Number(kolumny[6]),
+        vz: Number(kolumny[7])
+
       };
+
     })
-    .filter(v=>
-      Number.isFinite(v.x)&&
-      Number.isFinite(v.y)&&
+
+    .filter(v =>
+
+      Number.isFinite(v.x) &&
+      Number.isFinite(v.y) &&
       Number.isFinite(v.z)
+
     );
+
 }
 
-async function pobierzPozycje(id,czas){
-  const result=await pobierzHorizons({
-    COMMAND:String(id),
-    TLIST:"'"+czas+"'"
+// ==========================================
+// POZYCJA POJEDYNCZEGO OBIEKTU
+// ==========================================
+
+async function pobierzPozycje(id, czas) {
+
+  const result = await pobierzHorizons({
+
+    COMMAND: String(id),
+
+    TLIST: "'" + czas + "'"
+
   });
 
-  const wektory=odczytajWektory(result);
+  const wektory = odczytajWektory(result);
 
-  if(!wektory.length){
-    throw new Error("Brak pozycji obiektu "+id);
+  if (!wektory.length) {
+
+    throw new Error(
+      "Brak pozycji obiektu " + id
+    );
+
   }
 
   return wektory[0];
+
 }
 
 // ==========================================
 // HISTORIA TRASY
 // ==========================================
 
-async function pobierzHistorieSondy(){
-  const teraz=new Date();
+async function pobierzHistorieSondy() {
 
-  const poczatek=new Date(
-    teraz.getTime()-30*24*60*60*1000
+  const teraz = new Date();
+
+  const poczatek = new Date(
+    teraz.getTime() -
+    30 * 24 * 60 * 60 * 1000
   );
 
-  const result=await pobierzHorizons({
-    COMMAND:"-159",
-    START_TIME:"'"+dataUTC(poczatek)+"'",
-    STOP_TIME:"'"+dataUTC(teraz)+"'",
-    STEP_SIZE:"'1 d'"
+  const result = await pobierzHorizons({
+
+    COMMAND: "-159",
+
+    START_TIME:
+      "'" + dataUTC(poczatek) + "'",
+
+    STOP_TIME:
+      "'" + dataUTC(teraz) + "'",
+
+    STEP_SIZE: "'1 d'"
+
   });
 
   return odczytajWektory(result);
+
 }
 
 // ==========================================
 // RYSOWANIE TRASY
 // ==========================================
 
-function narysujTrase(historia,spacecraft){
-  if(liniaTrasy){
+function narysujTrase(historia, spacecraft) {
+
+  if (liniaTrasy) {
+
     scene.remove(liniaTrasy);
+
     liniaTrasy.geometry.dispose();
     liniaTrasy.material.dispose();
-    liniaTrasy=null;
+
+    liniaTrasy = null;
+
   }
 
-  const punkty=historia.map(p=>polozenie(p));
-  punkty.push(polozenie(spacecraft));
+  const punkty = historia.map(
+    p => polozenie(p)
+  );
 
-  if(punkty.length<2)return;
+  punkty.push(
+    polozenie(spacecraft)
+  );
 
-  const geometria=new THREE.BufferGeometry()
-    .setFromPoints(punkty);
+  if (punkty.length < 2) return;
 
-  liniaTrasy=new THREE.Line(
+  const geometria =
+    new THREE.BufferGeometry().setFromPoints(punkty);
+
+  liniaTrasy = new THREE.Line(
     geometria,
     new THREE.LineBasicMaterial({
-      color:0x38dfff,
-      transparent:true,
-      opacity:.9
+      color: 0x38dfff,
+      transparent: true,
+      opacity: 0.9
     })
   );
 
-  liniaTrasy.visible=trasaWidoczna;
+  liniaTrasy.visible = trasaWidoczna;
+
   scene.add(liniaTrasy);
+
 }
 
 // ==========================================
-// AKTUALIZACJA MAPY
+// AKTUALIZACJA DANYCH
 // ==========================================
 
-let aktualizacjaTrwa=false;
+async function aktualizujMape() {
 
-async function aktualizujMape(){
-  if(aktualizacjaTrwa)return;
+  if (aktualizacjaTrwa) return;
 
-  aktualizacjaTrwa=true;
-  status.textContent="Pobieranie danych NASA/JPL...";
+  aktualizacjaTrwa = true;
 
-  try{
-    const teraz=dataUTC(new Date());
+  status.textContent =
+    "Pobieranie danych NASA/JPL...";
 
-    const [sun,earth,jupiter,spacecraft,historia]=
-      await Promise.all([
-        pobierzPozycje(10,teraz),
-        pobierzPozycje(399,teraz),
-        pobierzPozycje(599,teraz),
-        pobierzPozycje(-159,teraz),
-        pobierzHistorieSondy()
-      ]);
+  const teraz = dataUTC(new Date());
 
-    obiekty["Słońce"].position.copy(polozenie(sun));
-    obiekty["Ziemia"].position.copy(polozenie(earth));
-    obiekty["Jowisz"].position.copy(polozenie(jupiter));
+  let liczbaPlanet = 0;
+  let bladSondy = false;
 
-    clipper.position.copy(polozenie(spacecraft));
-    sunlight.position.copy(polozenie(sun));
+  try {
 
-    daneSondy=spacecraft;
+    // Każda planeta pobierana niezależnie.
 
-    // Odległość od Ziemi
+    const wynikiPlanet = await Promise.allSettled(
 
-    const dx=spacecraft.x-earth.x;
-    const dy=spacecraft.y-earth.y;
-    const dz=spacecraft.z-earth.z;
+      planety.map(planeta =>
 
-    const dystansAU=Math.sqrt(dx*dx+dy*dy+dz*dz);
-    const dystansKM=dystansAU*AU_KM;
+        pobierzPozycje(
+          planeta.id,
+          teraz
+        )
 
-    document.getElementById("odleglosc").textContent=
-      Math.round(dystansKM).toLocaleString("pl-PL")+" km";
+      )
 
-    // Prędkość
-
-    const predkoscAUd=Math.sqrt(
-      spacecraft.vx**2+
-      spacecraft.vy**2+
-      spacecraft.vz**2
     );
 
-    const predkoscKms=predkoscAUd*AU_KM/86400;
+    wynikiPlanet.forEach((wynik, index) => {
 
-    document.getElementById("predkosc").textContent=
-      predkoscKms.toFixed(2)+" km/s";
+      if (wynik.status === "fulfilled") {
 
-    document.getElementById("pozycjaX").textContent=
-      spacecraft.x.toFixed(5)+" AU";
+        planety[index].mesh.position.copy(
+          polozenie(wynik.value)
+        );
 
-    document.getElementById("pozycjaY").textContent=
-      spacecraft.y.toFixed(5)+" AU";
+        liczbaPlanet++;
 
-    narysujTrase(historia,spacecraft);
+      } else {
 
-    ostatniaAktualizacja=new Date();
+        console.warn(
+          "Problem z planetą:",
+          planety[index].nazwa,
+          wynik.reason
+        );
 
-    document.getElementById("aktualizacja").textContent=
-      ostatniaAktualizacja.toLocaleTimeString("pl-PL");
+      }
 
-    status.textContent=
-      "Dane pobrane z JPL Horizons. Historia trasy: 30 dni.";
+    });
 
-  }catch(error){
+    // Dane sondy
+
+    try {
+
+      const spacecraft = await pobierzPozycje(
+        -159,
+        teraz
+      );
+
+      daneSondy = spacecraft;
+
+      clipper.position.copy(
+        polozenie(spacecraft)
+      );
+
+      // Ziemia do obliczenia odległości.
+
+      const earth = await pobierzPozycje(
+        399,
+        teraz
+      );
+
+      const dx = spacecraft.x - earth.x;
+      const dy = spacecraft.y - earth.y;
+      const dz = spacecraft.z - earth.z;
+
+      const dystansAU = Math.sqrt(
+        dx * dx +
+        dy * dy +
+        dz * dz
+      );
+
+      const dystansKM = dystansAU * AU_KM;
+
+      document.getElementById("odleglosc").textContent =
+        Math.round(dystansKM)
+          .toLocaleString("pl-PL") + " km";
+
+      // Prędkość sondy.
+
+      const predkoscAUd = Math.sqrt(
+        spacecraft.vx ** 2 +
+        spacecraft.vy ** 2 +
+        spacecraft.vz ** 2
+      );
+
+      const predkoscKms =
+        predkoscAUd * AU_KM / 86400;
+
+      document.getElementById("predkosc").textContent =
+        predkoscKms.toFixed(2) + " km/s";
+
+      document.getElementById("pozycjaX").textContent =
+        spacecraft.x.toFixed(5) + " AU";
+
+      document.getElementById("pozycjaY").textContent =
+        spacecraft.y.toFixed(5) + " AU";
+
+      document.getElementById("pozycjaZ").textContent =
+        spacecraft.z.toFixed(5) + " AU";
+
+      // Historia trasy.
+
+      try {
+
+        const historia =
+          await pobierzHistorieSondy();
+
+        narysujTrase(
+          historia,
+          spacecraft
+        );
+
+      } catch (error) {
+
+        console.warn(
+          "Nie udało się pobrać historii trasy:",
+          error
+        );
+
+      }
+
+      document.getElementById("aktualizacja").textContent =
+        new Date().toLocaleTimeString("pl-PL");
+
+    } catch (error) {
+
+      bladSondy = true;
+
+      console.error(
+        "Błąd danych sondy:",
+        error
+      );
+
+    }
+
+    if (bladSondy) {
+
+      status.textContent =
+        "Planety: " + liczbaPlanet +
+        "/8. Brak aktualnych danych sondy. " +
+        "Jej pozycja jest poglądowa.";
+
+    } else {
+
+      status.textContent =
+        "Dane pobrane. Planety: " +
+        liczbaPlanet +
+        "/8. Źródło: NASA/JPL Horizons.";
+
+    }
+
+  } catch (error) {
+
     console.error(error);
 
-    status.textContent=
-      "Nie udało się pobrać danych: "+error.message+
-      " Sprawdź dostępność obiektu w JPL Horizons.";
+    status.textContent =
+      "Nie udało się połączyć z NASA/JPL. " +
+      "Planety pozostają widoczne w pozycjach poglądowych.";
 
-  }finally{
-    aktualizacjaTrwa=false;
+  } finally {
+
+    aktualizacjaTrwa = false;
+
   }
+
 }
 
 // ==========================================
 // KAMERA – CAŁY UKŁAD
 // ==========================================
 
-function pokazCalyUklad(){
-  controls.target.set(0,0,0);
-  camera.position.set(0,65,145);
+function pokazCalyUklad() {
+
+  controls.target.set(0, 0, 0);
+
+  camera.position.set(
+    0,
+    230,
+    650
+  );
+
   controls.update();
+
 }
 
 // ==========================================
 // KAMERA – SONDA
 // ==========================================
 
-function pokazSonde(){
-  if(!daneSondy){
-    status.textContent="Najpierw pobierz dane sondy.";
-    return;
-  }
+function pokazSonde() {
 
-  const pozycja=polozenie(daneSondy);
+  const pozycja = clipper.position.clone();
 
   controls.target.copy(pozycja);
 
   camera.position.set(
-    pozycja.x+25,
-    pozycja.y+18,
-    pozycja.z+35
+    pozycja.x + 25,
+    pozycja.y + 18,
+    pozycja.z + 35
   );
 
   controls.update();
+
 }
 
 // ==========================================
@@ -647,42 +1136,70 @@ function pokazSonde(){
 // ==========================================
 
 document.getElementById("widokCalosci")
-  .addEventListener("click",pokazCalyUklad);
+  .addEventListener(
+    "click",
+    pokazCalyUklad
+  );
 
 document.getElementById("widokSondy")
-  .addEventListener("click",pokazSonde);
+  .addEventListener(
+    "click",
+    pokazSonde
+  );
 
 document.getElementById("przyciskTrasy")
-  .addEventListener("click",()=>{
-    trasaWidoczna=!trasaWidoczna;
+  .addEventListener("click", () => {
 
-    if(liniaTrasy){
-      liniaTrasy.visible=trasaWidoczna;
+    trasaWidoczna = !trasaWidoczna;
+
+    if (liniaTrasy) {
+
+      liniaTrasy.visible = trasaWidoczna;
+
     }
 
-    document.getElementById("przyciskTrasy").textContent=
-      trasaWidoczna?"〰️ Ukryj trasę":"〰️ Pokaż trasę";
+    document.getElementById("przyciskTrasy").textContent =
+      trasaWidoczna
+        ? "〰️ Ukryj trasę"
+        : "〰️ Pokaż trasę";
+
   });
 
 document.getElementById("odswiez")
-  .addEventListener("click",aktualizujMape);
+  .addEventListener(
+    "click",
+    aktualizujMape
+  );
 
 // ==========================================
 // ANIMACJA
 // ==========================================
 
-const zegar=new THREE.Clock();
+const zegar = new THREE.Clock();
 
-function animacja(){
+function animacja() {
+
   requestAnimationFrame(animacja);
 
-  const czas=zegar.getElapsedTime();
+  const czas = zegar.getElapsedTime();
 
-  stars.rotation.y=czas*.0008;
-  clipper.rotation.y=czas*.45;
+  stars.rotation.y = czas * 0.0008;
+
+  clipper.rotation.y += 0.008;
+
+  for (const planeta of planety) {
+
+    planeta.mesh.rotation.y += 0.001;
+
+  }
 
   controls.update();
-  renderer.render(scene,camera);
+
+  renderer.render(
+    scene,
+    camera
+  );
+
 }
 
 animacja();
@@ -691,14 +1208,18 @@ animacja();
 // ZMIANA ROZMIARU
 // ==========================================
 
-window.addEventListener("resize",()=>{
-  camera.aspect=window.innerWidth/window.innerHeight;
+window.addEventListener("resize", () => {
+
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
+
   camera.updateProjectionMatrix();
 
   renderer.setSize(
     window.innerWidth,
     window.innerHeight
   );
+
 });
 
 // ==========================================
@@ -706,10 +1227,15 @@ window.addEventListener("resize",()=>{
 // ==========================================
 
 pokazCalyUklad();
+
 aktualizujMape();
 
-setInterval(aktualizujMape,10*60*1000);
+setInterval(
+  aktualizujMape,
+  10 * 60 * 1000
+);
 
 </script>
+
 </body>
 </html>
