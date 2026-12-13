@@ -8,131 +8,253 @@
   const STYLE_ID = "astro-quiz-styles";
   const ROOT_ID = "astro-quiz";
 
-  // PYTANIA NA PODSTAWIE NIEDAWNYCH TEMATÓW ASTRONOMICZNYCH
-  // Misje kosmiczne, komety, teleskopy i nowe odkrycia.
+  // PYTANIA NA PODSTAWIE ARTYKUŁÓW ASTROBLOGU ADAMA
 
   const EXTRA_QUESTIONS = [
+    // BETELGEZA
+
     {
-      question: "Jak nazywa się misja ESA badająca skutki uderzenia sondy DART w asteroidę?",
-      answers: ["Rosetta", "Hera", "JUICE", "BepiColombo"],
-      correct: 1,
-      explanation: "Hera to misja Europejskiej Agencji Kosmicznej, która bada układ asteroid Didymos i Dimorphos oraz skutki uderzenia sondy DART."
-    },
-    {
-      question: "Jaki był główny cel misji DART?",
+      question: "Do jakiego rodzaju gwiazd należy Betelgeza?",
       answers: [
-        "Zbadanie powierzchni Marsa",
-        "Zmiana orbity małej asteroidy",
-        "Wylądowanie na komecie",
-        "Zbadanie pierścieni Saturna"
-      ],
-      correct: 1,
-      explanation: "Misja DART sprawdziła, czy uderzenie sondy może zmienić ruch asteroidy."
-    },
-    {
-      question: "Jak nazywa się kometa odkryta przez europejski teleskop kosmiczny Euclid w 2026 roku?",
-      answers: [
-        "C/2026 S1 (Euclid)",
-        "1P/Halley",
-        "C/2020 F3 (NEOWISE)",
-        "67P/Czuriumow-Gierasimienko"
+        "Do czerwonych nadolbrzymów",
+        "Do białych karłów",
+        "Do gwiazd neutronowych",
+        "Do niebieskich karłów"
       ],
       correct: 0,
-      explanation: "Nowy obiekt otrzymał oznaczenie C/2026 S1 (Euclid). Został zauważony na zdjęciach wykonanych przez teleskop Euclid."
+      explanation: "Betelgeza jest czerwonym nadolbrzymem znajdującym się w gwiazdozbiorze Oriona."
     },
     {
-      question: "Do czego służy teleskop kosmiczny Nancy Grace Roman?",
+      question: "W jakim gwiazdozbiorze znajduje się Betelgeza?",
       answers: [
-        "Do badania oceanów Ziemi",
-        "Do obserwacji Wszechświata i badania ciemnej energii",
-        "Do transportu astronautów",
-        "Do lądowania na Księżycu"
+        "W Wielkim Psie",
+        "W Orionie",
+        "W Byku",
+        "W Bliźniętach"
       ],
       correct: 1,
-      explanation: "Teleskop Roman ma pomagać w badaniu wielkoskalowej struktury Wszechświata, ciemnej energii i egzoplanet."
+      explanation: "Betelgeza jest jedną z najbardziej charakterystycznych gwiazd gwiazdozbioru Oriona."
     },
     {
-      question: "Czym jest kometa międzygwiezdna 3I/ATLAS?",
+      question: "Co było jednym z ważnych powodów pociemnienia Betelgezy w latach 2019–2020?",
       answers: [
-        "Kometa pochodząca spoza Układu Słonecznego",
-        "Księżyc Jowisza",
-        "Sztuczny satelita",
-        "Planeta karłowata"
+        "Zasłonięcie jej światła przez obłok pyłu",
+        "Zniknięcie gwiazdy za Księżycem",
+        "Zmiana jej orbity",
+        "Wybuch supernowej"
       ],
       correct: 0,
-      explanation: "3I/ATLAS jest obiektem międzygwiezdnym, który przybył do naszego Układu Słonecznego z przestrzeni międzygwiezdnej."
+      explanation: "Jednym z powodów pociemnienia Betelgezy było powstanie obłoku pyłu, który częściowo przesłonił jej światło."
     },
     {
-      question: "Co powstaje wokół jądra komety, gdy zbliża się ona do Słońca?",
+      question: "Jak według astronomów zakończy życie Betelgeza?",
       answers: [
-        "Pierścień skalny",
-        "Koma z gazu i pyłu",
-        "Nowa planeta",
-        "Pole lodowe Ziemi"
+        "Jako planeta",
+        "Jako czerwony karzeł",
+        "Jako supernowa",
+        "Jako kometa"
+      ],
+      correct: 2,
+      explanation: "Betelgeza jest masywną gwiazdą, która w przyszłości zakończy życie jako supernowa."
+    },
+
+    // TELESKOPY DLA POCZĄTKUJĄCYCH
+
+    {
+      question: "Co oznacza apertura teleskopu?",
+      answers: [
+        "Długość statywu",
+        "Średnicę soczewki lub zwierciadła",
+        "Maksymalną odległość obserwacji",
+        "Ciężar teleskopu"
       ],
       correct: 1,
-      explanation: "Ciepło słoneczne uwalnia gaz i pył z jądra komety. Materiał ten tworzy otoczkę nazywaną komą."
+      explanation: "Apertura to średnica głównego elementu optycznego teleskopu. Ma duże znaczenie dla ilości zbieranego światła."
     },
     {
-      question: "Co badał teleskop Jamesa Webba w odległych galaktykach?",
+      question: "Jak działa teleskop typu refraktor?",
       answers: [
-        "Wyłącznie powierzchnię planet Układu Słonecznego",
-        "Między innymi ich budowę, skład i historię",
-        "Pogodę na Ziemi",
-        "Ruch oceanów"
+        "Wykorzystuje soczewki",
+        "Wykorzystuje wyłącznie lustra",
+        "Wykorzystuje fale radiowe",
+        "Wykorzystuje kamery zamiast optyki"
+      ],
+      correct: 0,
+      explanation: "Refraktor to teleskop, który wykorzystuje soczewki do zbierania i ogniskowania światła."
+    },
+    {
+      question: "Czym wyróżnia się teleskop Newtona?",
+      answers: [
+        "Wykorzystuje lustra zamiast głównej soczewki",
+        "Nie posiada żadnej optyki",
+        "Działa tylko w dzień",
+        "Nie wymaga montażu"
+      ],
+      correct: 0,
+      explanation: "Teleskop Newtona jest reflektorem, który wykorzystuje układ zwierciadeł do zbierania i kierowania światła."
+    },
+    {
+      question: "Co można zobaczyć przez teleskop na Jowiszu?",
+      answers: [
+        "Kontynenty i oceany",
+        "Cztery najjaśniejsze księżyce galileuszowe",
+        "Pierścienie podobne do pierścieni Saturna",
+        "Powierzchnię planety z kraterami"
       ],
       correct: 1,
-      explanation: "James Webb obserwuje odległe galaktyki, gwiazdy i inne obiekty, pomagając poznawać historię Wszechświata."
+      explanation: "Przez teleskop można obserwować cztery największe księżyce Jowisza: Io, Europę, Ganimedesa i Kallisto."
     },
+
+    // KOMETA HALLEYA
+
     {
-      question: "Czym jest Dimorphos?",
+      question: "Co zauważył Edmond Halley, analizując komety obserwowane w latach 1531, 1607 i 1682?",
       answers: [
-        "Małym księżycem asteroidy Didymos",
-        "Kometą międzygwiezdną",
-        "Satelitą Ziemi",
-        "Jednym z księżyców Saturna"
+        "Że prawdopodobnie był to ten sam obiekt",
+        "Że wszystkie pochodziły z Marsa",
+        "Że były księżycami Jowisza",
+        "Że poruszały się po liniach prostych"
       ],
       correct: 0,
-      explanation: "Dimorphos jest małym naturalnym satelitą asteroidy Didymos. Właśnie w niego uderzyła sonda DART."
+      explanation: "Edmond Halley zauważył podobieństwa orbit tych komet i przewidział ich ponowny powrót."
     },
     {
-      question: "Jak nazywa się sonda NASA, która bada Jowisza i jego otoczenie?",
-      answers: ["Juno", "Voyager 1", "Cassini", "Parker Solar Probe"],
-      correct: 0,
-      explanation: "Sonda Juno bada Jowisza, jego atmosferę, pole magnetyczne i wnętrze."
-    },
-    {
-      question: "Co oznacza określenie egzoplaneta?",
+      question: "Ile wynosi przeciętny okres obiegu komety Halleya?",
       answers: [
-        "Planeta krążąca wokół innej gwiazdy niż Słońce",
-        "Planeta karłowata",
-        "Księżyc planety",
-        "Asteroida z pierścieniami"
+        "Około 12 lat",
+        "Około 50 lat",
+        "Około 76 lat",
+        "Około 150 lat"
+      ],
+      correct: 2,
+      explanation: "Kometa Halleya powraca w okolice Słońca średnio co około 76 lat."
+    },
+    {
+      question: "Która sonda przeleciała w pobliżu komety Halleya w 1986 roku?",
+      answers: [
+        "Voyager 1",
+        "Giotto",
+        "Juno",
+        "Cassini"
+      ],
+      correct: 1,
+      explanation: "Europejska sonda Giotto przeprowadziła bliskie obserwacje komety Halleya w 1986 roku."
+    },
+    {
+      question: "Za jakie dwa roje meteorów odpowiada pył pozostawiony przez kometę Halleya?",
+      answers: [
+        "Geminidy i Perseidy",
+        "Leonidy i Geminidy",
+        "Eta Akwarydy i Orionidy",
+        "Perseidy i Leonidy"
+      ],
+      correct: 2,
+      explanation: "Z kometą Halleya związane są roje meteorów Eta Akwarydy i Orionidy."
+    },
+
+    // GEMINIDY 2026
+
+    {
+      question: "Z jakim obiektem związane jest pochodzenie Geminidów?",
+      answers: [
+        "Z kometą Halleya",
+        "Z planetoidą 3200 Phaethon",
+        "Z planetą Mars",
+        "Z Księżycem"
+      ],
+      correct: 1,
+      explanation: "Geminidy są związane z obiektem 3200 Phaethon, który jest planetoidą o nietypowych właściwościach."
+    },
+    {
+      question: "W jakim gwiazdozbiorze znajduje się radiant Geminidów?",
+      answers: [
+        "W Orionie",
+        "W Byku",
+        "W Bliźniętach",
+        "W Wielkim Psie"
+      ],
+      correct: 2,
+      explanation: "Radiant Geminidów, czyli punkt, z którego pozornie nadlatują meteory, znajduje się w gwiazdozbiorze Bliźniąt."
+    },
+    {
+      question: "Kiedy przypada maksimum Geminidów w 2026 roku?",
+      answers: [
+        "W nocy z 13 na 14 grudnia",
+        "W nocy z 20 na 21 stycznia",
+        "W nocy z 5 na 6 listopada",
+        "W nocy z 1 na 2 sierpnia"
       ],
       correct: 0,
-      explanation: "Egzoplanety to planety znajdujące się poza naszym Układem Słonecznym."
+      explanation: "Maksimum aktywności Geminidów przypada w grudniu, w nocy z 13 na 14 grudnia 2026 roku."
     },
     {
-      question: "Co astronomowie mogą badać dzięki analizie widma światła komety?",
+      question: "Czy do obserwacji Geminidów potrzebny jest teleskop?",
       answers: [
-        "Jej skład chemiczny",
-        "Dokładną masę Ziemi",
-        "Temperaturę oceanów",
-        "Prędkość obrotu Słońca"
+        "Tak, zawsze",
+        "Tak, ale tylko duży",
+        "Nie, wystarczą oczy",
+        "Potrzebny jest wyłącznie radioteleskop"
+      ],
+      correct: 2,
+      explanation: "Geminidy najlepiej obserwować gołym okiem, ponieważ meteory mogą pojawiać się w różnych częściach nieba."
+    },
+
+    // TELESKOP NANCY GRACE ROMAN
+
+    {
+      question: "Kim była Nancy Grace Roman?",
+      answers: [
+        "Amerykańską astronomką",
+        "Pierwszą osobą na Marsie",
+        "Projektantką sondy Giotto",
+        "Odkrywczynią komety Halleya"
       ],
       correct: 0,
-      explanation: "Analiza widma światła pozwala badać skład gazów i pyłu znajdujących się w komecie."
+      explanation: "Nancy Grace Roman była amerykańską astronomką i jedną z osób, które odegrały ważną rolę w rozwoju programu kosmicznych teleskopów NASA."
     },
     {
-      question: "Czym zajmuje się misja BepiColombo?",
+      question: "Jaka jest średnica głównego zwierciadła teleskopu Roman?",
       answers: [
-        "Badaniem Merkurego",
-        "Badaniem Saturna",
-        "Obserwacją biegunów Ziemi",
-        "Badaniem komety Halleya"
+        "1 metr",
+        "2,4 metra",
+        "5 metrów",
+        "10 metrów"
+      ],
+      correct: 1,
+      explanation: "Główne zwierciadło teleskopu Nancy Grace Roman ma średnicę 2,4 metra."
+    },
+    {
+      question: "Co wyróżnia kamerę teleskopu Roman?",
+      answers: [
+        "Bardzo szerokie pole widzenia",
+        "Możliwość obserwowania tylko jednej gwiazdy",
+        "Działanie wyłącznie w świetle widzialnym",
+        "Możliwość lądowania na planetach"
       ],
       correct: 0,
-      explanation: "BepiColombo to europejsko-japońska misja kosmiczna przeznaczona do badania Merkurego."
+      explanation: "Teleskop Roman będzie mógł obserwować bardzo duże obszary nieba dzięki szerokiemu polu widzenia."
+    },
+    {
+      question: "Jaką metodę Roman będzie wykorzystywał do poszukiwania części egzoplanet?",
+      answers: [
+        "Mikrosoczewkowanie grawitacyjne",
+        "Wykrywanie fal dźwiękowych",
+        "Pomiar temperatury oceanów",
+        "Obserwowanie trzęsień ziemi"
+      ],
+      correct: 0,
+      explanation: "Jedną z metod wykorzystywanych przez teleskop Roman będzie mikrosoczewkowanie grawitacyjne."
+    },
+    {
+      question: "Co oznacza ciemna energia według artykułu?",
+      answers: [
+        "Zjawisko związane z przyspieszającym rozszerzaniem się Wszechświata",
+        "Materię znajdującą się wyłącznie w czarnych dziurach",
+        "Światło niewidoczne dla ludzkiego oka",
+        "Pył znajdujący się między planetami"
+      ],
+      correct: 0,
+      explanation: "Ciemna energia to nazwa zjawiska lub składnika Wszechświata, z którym wiąże się obserwowane przyspieszanie jego ekspansji."
     }
   ];
 
@@ -549,8 +671,8 @@
         <h2 id="astro-quiz-title">🌌 Wielki quiz astronomiczny</h2>
 
         <p class="quiz-intro">
-          Sprawdź swoją wiedzę o najnowszych odkryciach,
-          misjach kosmicznych i astronomii!
+          Sprawdź swoją wiedzę o artykułach Astrobloga,
+          odkryciach i astronomii!
         </p>
 
         ${
