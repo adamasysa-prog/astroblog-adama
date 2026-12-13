@@ -8,380 +8,910 @@
   <title>Czarne dziury – tajemnicze obiekty Wszechświata | Astroblog Adama</title>
 
   <meta name="description" content="Czym są czarne dziury? Dowiedz się, jak powstają, czym jest horyzont zdarzeń i jak astronomowie badają te niezwykłe obiekty kosmiczne.">
-
   <meta name="keywords" content="czarne dziury, astronomia, kosmos, horyzont zdarzeń, Sagittarius A*, Droga Mleczna, astrofizyka">
 
   <meta property="og:title" content="Czarne dziury – tajemnicze obiekty Wszechświata">
   <meta property="og:description" content="Poznaj tajemnice czarnych dziur, ich powstawanie, horyzont zdarzeń i metody obserwacji.">
   <meta property="og:type" content="article">
+  <meta property="og:url" content="https://astroblog.com.pl/czarne-dziury.html">
 
   <link rel="canonical" href="https://astroblog.com.pl/czarne-dziury.html">
+  <link rel="stylesheet" href="style.css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      margin: 0;
+      background-color: #030817;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+        radial-gradient(2px 2px at 100px 150px, #9bdcff 99%, transparent),
+        radial-gradient(1px 1px at 200px 80px, white 99%, transparent),
+        radial-gradient(2px 2px at 300px 220px, white 99%, transparent),
+        radial-gradient(1px 1px at 400px 100px, #8bcfff 99%, transparent);
+      background-size: 550px 350px;
+      background-attachment: fixed;
+      color: #eaf2ff;
+      font-family: Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(1px 1px at 70px 60px, white 99%, transparent),
+        radial-gradient(2px 2px at 250px 180px, #a8dfff 99%, transparent),
+        radial-gradient(1px 1px at 450px 40px, white 99%, transparent);
+      background-size: 500px 300px;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+
+    .site-header {
+      background: rgba(5, 17, 39, .96);
+      border-bottom: 1px solid #24466f;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .site-header h2 {
+      color: #75c7ff;
+      margin: 0;
+      font-size: 1.6rem;
+      text-shadow: 0 0 12px #2476c7;
+    }
+
+    .site-header a {
+      color: #d7eaff;
+      text-decoration: none;
+    }
+
+    .site-header a:hover {
+      color: #75c7ff;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 15px;
+      border: 1px solid #347fc2;
+      border-radius: 8px;
+      background: #102b4c;
+      color: white !important;
+      transition: .2s;
+    }
+
+    .back-link:hover {
+      background: #2476c7;
+    }
+
     .black-hole-article {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px;
-      color: inherit;
-      font-size: 17px;
-      line-height: 1.8;
+      width: min(100% - 32px, 1000px);
+      margin: 35px auto;
     }
 
-    .black-hole-article h1 {
-      font-size: clamp(30px, 5vw, 42px);
+    .article-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 35px;
+      border: 1px solid #398fe0;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(13, 35, 67, .98), rgba(4, 12, 29, .98));
+      box-shadow: 0 0 35px rgba(36, 118, 199, .25);
+    }
+
+    .article-label {
+      display: inline-block;
+      padding: 6px 13px;
+      border: 1px solid #398fe0;
+      border-radius: 30px;
+      background: rgba(36, 118, 199, .18);
+      color: #9bdcff;
+      font-size: .85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .article-hero h1 {
+      margin: 18px 0;
+      color: #8ccaff;
+      font-size: clamp(2rem, 5vw, 3.2rem);
       line-height: 1.2;
-      margin-bottom: 25px;
+      text-shadow: 0 0 15px rgba(36, 118, 199, .35);
     }
 
-    .black-hole-article h2 {
-      font-size: 25px;
-      margin-top: 40px;
-      margin-bottom: 15px;
+    .hero-description {
+      max-width: 760px;
+      color: #d7eaff;
+      font-size: 1.15rem;
     }
 
-    .black-hole-article p {
-      margin-bottom: 18px;
-    }
-
-    .black-hole-article img {
-      display: block;
+    .hero-image {
       width: 100%;
       height: auto;
-      border-radius: 12px;
-      margin: 22px auto;
+      max-height: 480px;
+      display: block;
+      margin-top: 25px;
+      border: 1px solid #398fe0;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .35);
     }
 
-    .black-hole-article ul {
+    .image-caption {
+      margin-top: 9px;
+      color: #a9c5df;
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .article-toc {
+      margin: 28px 0;
+      padding: 25px;
+      border: 1px solid #347fc2;
+      border-radius: 15px;
+      background: rgba(13, 31, 57, .96);
+      box-shadow: 0 0 20px rgba(36, 118, 199, .12);
+    }
+
+    .article-toc h2 {
+      margin-top: 0;
+      color: #75c7ff;
+    }
+
+    .article-toc ol {
+      margin-bottom: 0;
       padding-left: 25px;
-      margin-bottom: 25px;
     }
 
-    .black-hole-article li {
-      margin-bottom: 10px;
+    .article-toc li {
+      margin: 7px 0;
+      color: #d7eaff;
     }
 
-    .black-hole-article figure {
+    .article-toc a {
+      color: #b9dcff;
+      text-decoration: none;
+    }
+
+    .article-toc a:hover {
+      color: #75c7ff;
+      text-decoration: underline;
+    }
+
+    .article-section {
+      margin: 25px 0;
+      padding: 28px;
+      border: 1px solid #24466f;
+      border-radius: 16px;
+      background: rgba(10, 27, 50, .96);
+      box-shadow: 0 0 20px rgba(0, 0, 0, .15);
+      scroll-margin-top: 20px;
+    }
+
+    .article-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #31577e;
+      color: #75c7ff;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.35;
+    }
+
+    .article-section p {
+      margin: 0 0 17px;
+      color: #dceaff;
+      font-size: 1.04rem;
+    }
+
+    .article-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-section ul {
+      padding-left: 25px;
+      color: #dceaff;
+    }
+
+    .article-section li {
+      margin-bottom: 12px;
+    }
+
+    .article-section strong {
+      color: #9bdcff;
+    }
+
+    .article-section figure {
       margin: 25px 0;
     }
 
-    .black-hole-article figcaption {
-      font-size: 14px;
-      text-align: center;
-      opacity: 0.8;
-      margin-top: 8px;
+    .article-section figure img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      border: 1px solid #398fe0;
+      border-radius: 13px;
+      box-shadow: 0 0 20px rgba(36, 118, 199, .16);
     }
 
-    .black-hole-article .article-intro {
-      font-size: 19px;
+    .article-section figcaption {
+      margin-top: 9px;
+      color: #a9c5df;
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .article-intro {
+      color: #ffffff !important;
+      font-size: 1.16rem !important;
       font-weight: 500;
+    }
+
+    .science-note {
+      margin: 22px 0;
+      padding: 17px 20px;
+      border-left: 4px solid #75c7ff;
+      border-radius: 0 10px 10px 0;
+      background: rgba(36, 118, 199, .13);
+      color: #d7eaff;
+    }
+
+    .science-note strong {
+      color: #75c7ff;
+    }
+
+    .article-ending {
+      padding: 30px;
+      border: 1px solid #398fe0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 45, 80, .97), rgba(5, 17, 39, .97));
+      text-align: center;
+      box-shadow: 0 0 25px rgba(36, 118, 199, .18);
+    }
+
+    .article-ending h2 {
+      margin-top: 0;
+      color: #75c7ff;
+    }
+
+    .article-ending p {
+      color: #d7eaff;
+    }
+
+    .article-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #2476c7;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: .25s;
+    }
+
+    .article-button:hover {
+      background: #398fe0;
+      box-shadow: 0 0 15px #398fe0;
+      transform: translateY(-2px);
+    }
+
+    /* KOMENTARZE */
+
+    .comments-area {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 28px;
+      background: rgba(13, 31, 57, .97);
+      border: 1px solid #398fe0;
+      border-radius: 16px;
+      color: #eaf2ff;
+      box-shadow: 0 0 25px rgba(36, 118, 199, .18);
+    }
+
+    .comments-area h2,
+    .comments-area h3 {
+      color: #75c7ff;
+      margin-top: 0;
+    }
+
+    .comments-area h2 {
+      font-size: 1.7rem;
+    }
+
+    .comments-area label {
+      display: block;
+      margin: 14px 0 6px;
+      color: #cfe5ff;
+      font-weight: bold;
+    }
+
+    .comments-area input,
+    .comments-area textarea {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #52769b;
+      border-radius: 9px;
+      background: #07182c;
+      color: white;
+      font: inherit;
+    }
+
+    .comments-area input:focus,
+    .comments-area textarea:focus {
+      outline: none;
+      border-color: #75c7ff;
+      box-shadow: 0 0 0 3px rgba(117, 199, 255, .15);
+    }
+
+    .comments-area textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .comments-area button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: #2476c7;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .comments-area button:hover {
+      background: #398fe0;
+    }
+
+    .comments-area button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .comment-card {
+      padding: 15px;
+      margin: 13px 0;
+      background: rgba(35, 65, 101, .65);
+      border: 1px solid #345477;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-card p {
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+
+    .comment-meta {
+      color: #b6cce6;
+      font-size: .88rem;
+    }
+
+    .comment-status {
+      min-height: 1.5em;
+      color: #b9d8ff;
+    }
+
+    .comment-trap {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    .site-footer {
+      margin-top: 45px;
+      padding: 22px;
+      border-top: 1px solid #24466f;
+      background: rgba(5, 17, 39, .96);
+      color: #a9c5df;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .black-hole-article {
+        width: calc(100% - 22px);
+        margin: 18px auto;
+      }
+
+      .article-hero {
+        padding: 21px;
+      }
+
+      .article-section {
+        padding: 19px;
+      }
+
+      .article-toc {
+        padding: 19px;
+      }
+
+      .article-section p {
+        font-size: 1rem;
+      }
+
+      .comments-area {
+        margin: 22px 11px;
+        padding: 19px;
+      }
+
+      .comments-area button {
+        width: 100%;
+      }
+
+      .hero-image {
+        max-height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<article class="black-hole-article">
+<header class="site-header">
+  <h2>🌌 ASTROBLOG ADAMA</h2>
+  <a class="back-link" href="index.html">← Powrót na stronę główną</a>
+</header>
 
-  <header>
-    <h1>Czarne dziury – tajemnicze obiekty, które potrafią zakrzywiać czas i przestrzeń</h1>
+<main class="black-hole-article">
 
-    <figure>
-      <img
-        src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
-        alt="Artystyczna wizja czarnej dziury z dyskiem akrecyjnym"
-        loading="eager"
-      >
-      <figcaption>Artystyczna wizja czarnej dziury i otaczającej ją materii.</figcaption>
-    </figure>
-  </header>
+  <article>
 
-  <section>
-    <h2>1. Czym jest czarna dziura?</h2>
+    <header class="article-hero">
+      <span class="article-label">🔭 Astronomia • Tajemnice kosmosu</span>
 
-    <p class="article-intro">
-      Czarne dziury należą do najbardziej niezwykłych obiektów we Wszechświecie.
-      Są obszarami przestrzeni, w których grawitacja jest tak silna, że nic,
-      co przekroczy ich granicę zwaną horyzontem zdarzeń, nie może się z nich
-      wydostać. Dotyczy to nawet światła.
-    </p>
+      <h1>🕳️ Czarne dziury – tajemnicze obiekty, które potrafią zakrzywiać czas i przestrzeń</h1>
 
-    <p>
-      Czarna dziura nie jest zwykłą dziurą w kosmosie ani kosmicznym
-      odkurzaczem. To obiekt powstały w wyniku ogromnego skupienia masy
-      na bardzo małym obszarze.
-    </p>
+      <p class="hero-description">
+        Poznaj jedne z najbardziej niezwykłych obiektów we Wszechświecie.
+        Dowiedz się, jak powstają czarne dziury, czym jest horyzont zdarzeń
+        i w jaki sposób astronomowie odkrywają ich tajemnice.
+      </p>
 
-    <p>
-      Co ciekawe, gdyby Słońce zostało zastąpione czarną dziurą o dokładnie
-      takiej samej masie, Ziemia nadal poruszałaby się po niemal tej samej
-      orbicie. Nie zostałaby automatycznie wciągnięta. Problemem byłby
-      oczywiście brak światła i ciepła słonecznego.
-    </p>
-  </section>
+      <figure>
+        <img
+          class="hero-image"
+          src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
+          alt="Artystyczna wizja czarnej dziury z dyskiem akrecyjnym"
+          loading="eager"
+        >
+        <figcaption class="image-caption">
+          Artystyczna wizja czarnej dziury i otaczającej ją materii.
+        </figcaption>
+      </figure>
+    </header>
 
-  <section>
-    <h2>2. Jak powstają czarne dziury?</h2>
+    <nav class="article-toc" aria-label="Spis treści">
+      <h2>📚 Spis treści</h2>
+      <ol>
+        <li><a href="#czym-sa">Czym jest czarna dziura?</a></li>
+        <li><a href="#powstawanie">Jak powstają czarne dziury?</a></li>
+        <li><a href="#horyzont">Horyzont zdarzeń</a></li>
+        <li><a href="#materia">Co dzieje się z materią?</a></li>
+        <li><a href="#pochlanianie">Czy czarne dziury pochłaniają wszystko?</a></li>
+        <li><a href="#supermasywne">Supermasywne czarne dziury</a></li>
+        <li><a href="#wykrywanie">Jak naukowcy je wykrywają?</a></li>
+        <li><a href="#odkrycia">Najciekawsze odkrycia</a></li>
+        <li><a href="#ziemia">Czy mogą zagrozić Ziemi?</a></li>
+        <li><a href="#podsumowanie">Podsumowanie</a></li>
+      </ol>
+    </nav>
 
-    <p>
-      Jednym ze sposobów powstawania czarnych dziur jest śmierć bardzo
-      masywnej gwiazdy.
-    </p>
+    <section class="article-section" id="czym-sa">
+      <h2>1. Czym jest czarna dziura?</h2>
 
-    <p>
-      Gwiazdy przez miliony lat produkują energię dzięki reakcjom zachodzącym
-      w ich wnętrzu. Energia ta pomaga przeciwstawiać się sile grawitacji,
-      która próbuje ścisnąć gwiazdę.
-    </p>
+      <p class="article-intro">
+        Czarne dziury należą do najbardziej niezwykłych obiektów we Wszechświecie.
+        Są obszarami przestrzeni, w których grawitacja jest tak silna, że nic,
+        co przekroczy ich granicę zwaną horyzontem zdarzeń, nie może się z nich
+        wydostać. Dotyczy to nawet światła.
+      </p>
 
-    <p>
-      Kiedy masywnej gwieździe kończy się paliwo, jej jądro może zapaść się
-      pod wpływem własnej grawitacji. W odpowiednich warunkach powstaje
-      czarna dziura.
-    </p>
+      <p>
+        Czarna dziura nie jest zwykłą dziurą w kosmosie ani kosmicznym
+        odkurzaczem. To obiekt powstały w wyniku ogromnego skupienia masy
+        na bardzo małym obszarze.
+      </p>
 
-    <p>
-      Nie każda umierająca gwiazda staje się jednak czarną dziurą.
-      Wiele z nich kończy swoje życie jako białe karły lub gwiazdy neutronowe.
-    </p>
-  </section>
+      <p>
+        Co ciekawe, gdyby Słońce zostało zastąpione czarną dziurą o dokładnie
+        takiej samej masie, Ziemia nadal poruszałaby się po niemal tej samej
+        orbicie. Nie zostałaby automatycznie wciągnięta. Problemem byłby
+        oczywiście brak światła i ciepła słonecznego.
+      </p>
 
-  <section>
-    <h2>3. Horyzont zdarzeń – granica bez powrotu</h2>
+      <div class="science-note">
+        <strong>Ciekawostka:</strong> Czarne dziury nie świecą własnym światłem,
+        ale ich otoczenie może być bardzo jasne dzięki gorącej materii
+        krążącej wokół nich.
+      </div>
+    </section>
 
-    <figure>
-      <img
-        src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
-        alt="Wizualizacja czarnej dziury i jej otoczenia"
-        loading="lazy"
-      >
-      <figcaption>Horyzont zdarzeń wyznacza granicę, zza której nie można wysłać sygnału na zewnątrz.</figcaption>
-    </figure>
+    <section class="article-section" id="powstawanie">
+      <h2>2. Jak powstają czarne dziury?</h2>
 
-    <p>
-      Horyzont zdarzeń to granica otaczająca czarną dziurę. Po jej
-      przekroczeniu nie istnieje już droga powrotna na zewnątrz –
-      nawet światło nie może pokonać tak silnej grawitacji.
-    </p>
+      <p>
+        Jednym ze sposobów powstawania czarnych dziur jest śmierć bardzo
+        masywnej gwiazdy.
+      </p>
 
-    <p>
-      Nie jest to jednak fizyczna powierzchnia, taka jak powierzchnia
-      planety. To granica określająca obszar, z którego nie można wysłać
-      sygnału do odległego obserwatora.
-    </p>
+      <p>
+        Gwiazdy przez miliony lat produkują energię dzięki reakcjom zachodzącym
+        w ich wnętrzu. Energia ta pomaga przeciwstawiać się sile grawitacji,
+        która próbuje ścisnąć gwiazdę.
+      </p>
 
-    <p>
-      Im większa masa czarnej dziury, tym większy może być jej
-      horyzont zdarzeń.
-    </p>
-  </section>
+      <p>
+        Kiedy masywnej gwieździe kończy się paliwo, jej jądro może zapaść się
+        pod wpływem własnej grawitacji. W odpowiednich warunkach powstaje
+        czarna dziura.
+      </p>
 
-  <section>
-    <h2>4. Co dzieje się z materią wpadającą do czarnej dziury?</h2>
+      <p>
+        Nie każda umierająca gwiazda staje się jednak czarną dziurą.
+        Wiele z nich kończy swoje życie jako białe karły lub gwiazdy neutronowe.
+      </p>
+    </section>
 
-    <p>
-      Materiał znajdujący się w pobliżu czarnej dziury może zacząć
-      krążyć wokół niej, tworząc tak zwany dysk akrecyjny.
-    </p>
+    <section class="article-section" id="horyzont">
+      <h2>3. Horyzont zdarzeń – granica bez powrotu</h2>
 
-    <figure>
-      <img
-        src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
-        alt="Gorąca materia tworząca dysk akrecyjny wokół czarnej dziury"
-        loading="lazy"
-      >
-      <figcaption>Materia krążąca wokół czarnej dziury może tworzyć gorący dysk akrecyjny.</figcaption>
-    </figure>
+      <figure>
+        <img
+          src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
+          alt="Wizualizacja czarnej dziury i jej otoczenia"
+          loading="lazy"
+        >
+        <figcaption>
+          Horyzont zdarzeń wyznacza granicę, zza której nie można wysłać sygnału na zewnątrz.
+        </figcaption>
+      </figure>
 
-    <p>
-      Gaz i pył w takim dysku mogą osiągać bardzo wysokie temperatury.
-      W rezultacie emitują ogromne ilości promieniowania, między innymi
-      promieniowania rentgenowskiego.
-    </p>
+      <p>
+        Horyzont zdarzeń to granica otaczająca czarną dziurę. Po jej
+        przekroczeniu nie istnieje już droga powrotna na zewnątrz –
+        nawet światło nie może pokonać tak silnej grawitacji.
+      </p>
 
-    <p>
-      To właśnie dzięki obserwacji takiego promieniowania astronomowie
-      mogą badać czarne dziury, których samego wnętrza nie da się
-      bezpośrednio zobaczyć.
-    </p>
-  </section>
+      <p>
+        Nie jest to jednak fizyczna powierzchnia, taka jak powierzchnia
+        planety. To granica określająca obszar, z którego nie można wysłać
+        sygnału do odległego obserwatora.
+      </p>
 
-  <section>
-    <h2>5. Czy czarne dziury pochłaniają wszystko wokół siebie?</h2>
+      <p>
+        Im większa masa czarnej dziury, tym większy może być jej
+        horyzont zdarzeń.
+      </p>
+    </section>
 
-    <p>
-      To jeden z najpopularniejszych mitów dotyczących czarnych dziur.
-    </p>
+    <section class="article-section" id="materia">
+      <h2>4. Co dzieje się z materią wpadającą do czarnej dziury?</h2>
 
-    <p>
-      Nie działają one jak kosmiczne odkurzacze, które wciągają wszystko
-      z ogromnej odległości. Ich grawitacja zależy przede wszystkim od
-      masy i odległości, tak samo jak w przypadku innych obiektów.
-    </p>
+      <p>
+        Materiał znajdujący się w pobliżu czarnej dziury może zacząć
+        krążyć wokół niej, tworząc tak zwany dysk akrecyjny.
+      </p>
 
-    <p>
-      Gdyby hipotetycznie Słońce zastąpić czarną dziurą o tej samej masie,
-      planety nadal krążyłyby wokół niej po podobnych orbitach.
-    </p>
+      <figure>
+        <img
+          src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg"
+          alt="Gorąca materia tworząca dysk akrecyjny wokół czarnej dziury"
+          loading="lazy"
+        >
+        <figcaption>
+          Materia krążąca wokół czarnej dziury może tworzyć gorący dysk akrecyjny.
+        </figcaption>
+      </figure>
 
-    <p>
-      Niebezpieczeństwo pojawia się przede wszystkim wtedy, gdy jakiś
-      obiekt znajdzie się bardzo blisko czarnej dziury.
-    </p>
-  </section>
+      <p>
+        Gaz i pył w takim dysku mogą osiągać bardzo wysokie temperatury.
+        W rezultacie emitują ogromne ilości promieniowania, między innymi
+        promieniowania rentgenowskiego.
+      </p>
 
-  <section>
-    <h2>6. Supermasywne czarne dziury w centrach galaktyk</h2>
+      <p>
+        To właśnie dzięki obserwacji takiego promieniowania astronomowie
+        mogą badać czarne dziury, których samego wnętrza nie da się
+        bezpośrednio zobaczyć.
+      </p>
+    </section>
 
-    <figure>
-      <img
-        src="https://images-assets.nasa.gov/image/PIA19343/PIA19343~orig.jpg"
-        alt="Centrum Drogi Mlecznej i obszar wokół supermasywnej czarnej dziury"
-        loading="lazy"
-      >
-      <figcaption>W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura Sagittarius A*.</figcaption>
-    </figure>
+    <section class="article-section" id="pochlanianie">
+      <h2>5. Czy czarne dziury pochłaniają wszystko wokół siebie?</h2>
 
-    <p>
-      W centrach wielu galaktyk znajdują się supermasywne czarne dziury.
-      Mogą mieć masy milionów, a nawet miliardów razy większe od masy Słońca.
-    </p>
+      <p>
+        To jeden z najpopularniejszych mitów dotyczących czarnych dziur.
+      </p>
 
-    <p>
-      W centrum naszej galaktyki, Drogi Mlecznej, znajduje się obiekt
-      o nazwie Sagittarius A*. Jego masa wynosi około 4 milionów mas Słońca.
-    </p>
+      <p>
+        Nie działają one jak kosmiczne odkurzacze, które wciągają wszystko
+        z ogromnej odległości. Ich grawitacja zależy przede wszystkim od
+        masy i odległości, tak samo jak w przypadku innych obiektów.
+      </p>
 
-    <p>
-      W 2022 roku naukowcy zaprezentowali pierwsze zdjęcie tego obiektu
-      wykonane przez sieć radioteleskopów Event Horizon Telescope.
-    </p>
+      <p>
+        Gdyby hipotetycznie Słońce zastąpić czarną dziurą o tej samej masie,
+        planety nadal krążyłyby wokół niej po podobnych orbitach.
+      </p>
 
-    <p>
-      To niezwykłe osiągnięcie pozwoliło lepiej poznać obiekt znajdujący
-      się w samym sercu naszej galaktyki.
-    </p>
-  </section>
+      <p>
+        Niebezpieczeństwo pojawia się przede wszystkim wtedy, gdy jakiś
+        obiekt znajdzie się bardzo blisko czarnej dziury.
+      </p>
+    </section>
 
-  <section>
-    <h2>7. Jak naukowcy wykrywają czarne dziury?</h2>
+    <section class="article-section" id="supermasywne">
+      <h2>6. Supermasywne czarne dziury w centrach galaktyk</h2>
 
-    <p>
-      Czarnych dziur nie można obserwować tak jak zwykłych gwiazd,
-      ponieważ nie emitują światła, które moglibyśmy bezpośrednio zobaczyć.
-    </p>
+      <figure>
+        <img
+          src="https://images-assets.nasa.gov/image/PIA19343/PIA19343~orig.jpg"
+          alt="Centrum Drogi Mlecznej i obszar wokół supermasywnej czarnej dziury"
+          loading="lazy"
+        >
+        <figcaption>
+          W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura Sagittarius A*.
+        </figcaption>
+      </figure>
 
-    <p>Astronomowie wykorzystują jednak kilka metod:</p>
+      <p>
+        W centrach wielu galaktyk znajdują się supermasywne czarne dziury.
+        Mogą mieć masy milionów, a nawet miliardów razy większe od masy Słońca.
+      </p>
 
-    <ul>
-      <li>
-        <strong>Obserwacja gwiazd</strong> – badają ruch gwiazd krążących
-        wokół niewidocznego, bardzo masywnego obiektu.
-      </li>
+      <p>
+        W centrum naszej galaktyki, Drogi Mlecznej, znajduje się obiekt
+        o nazwie Sagittarius A*. Jego masa wynosi około 4 milionów mas Słońca.
+      </p>
 
-      <li>
-        <strong>Promieniowanie rentgenowskie</strong> – obserwują gorący
-        gaz znajdujący się w pobliżu czarnej dziury.
-      </li>
+      <p>
+        W 2022 roku naukowcy zaprezentowali pierwsze zdjęcie tego obiektu
+        wykonane przez sieć radioteleskopów Event Horizon Telescope.
+      </p>
 
-      <li>
-        <strong>Obrazowanie radiowe</strong> – wykorzystują sieci
-        radioteleskopów, takie jak Event Horizon Telescope.
-      </li>
+      <p>
+        To niezwykłe osiągnięcie pozwoliło lepiej poznać obiekt znajdujący
+        się w samym sercu naszej galaktyki.
+      </p>
+    </section>
 
-      <li>
-        <strong>Fale grawitacyjne</strong> – rejestrują zaburzenia
-        czasoprzestrzeni powstające między innymi podczas zderzeń
-        czarnych dziur.
-      </li>
-    </ul>
-  </section>
+    <section class="article-section" id="wykrywanie">
+      <h2>7. Jak naukowcy wykrywają czarne dziury?</h2>
 
-  <section>
-    <h2>8. Najciekawsze odkrycia dotyczące czarnych dziur</h2>
+      <p>
+        Czarnych dziur nie można obserwować tak jak zwykłych gwiazd,
+        ponieważ nie emitują światła, które moglibyśmy bezpośrednio zobaczyć.
+      </p>
 
-    <figure>
-      <img
-        src="https://images-assets.nasa.gov/image/PIA23405/PIA23405~orig.jpg"
-        alt="Wizualizacja naukowa czarnej dziury"
-        loading="lazy"
-      >
-      <figcaption>Badania czarnych dziur pozwalają lepiej zrozumieć Wszechświat.</figcaption>
-    </figure>
+      <p>Astronomowie wykorzystują jednak kilka metod:</p>
 
-    <p>
-      W ostatnich latach astronomowie dokonali wielu przełomowych odkryć.
-    </p>
+      <ul>
+        <li>
+          <strong>Obserwacja gwiazd</strong> – badają ruch gwiazd krążących
+          wokół niewidocznego, bardzo masywnego obiektu.
+        </li>
 
-    <ul>
-      <li>
-        W 2019 roku zaprezentowano pierwsze w historii zdjęcie cienia
-        czarnej dziury w galaktyce M87.
-      </li>
+        <li>
+          <strong>Promieniowanie rentgenowskie</strong> – obserwują gorący
+          gaz znajdujący się w pobliżu czarnej dziury.
+        </li>
 
-      <li>
-        W 2022 roku opublikowano obraz Sagittarius A*, czyli czarnej
-        dziury w centrum Drogi Mlecznej.
-      </li>
+        <li>
+          <strong>Obrazowanie radiowe</strong> – wykorzystują sieci
+          radioteleskopów, takie jak Event Horizon Telescope.
+        </li>
 
-      <li>
-        Detektory LIGO i Virgo zarejestrowały fale grawitacyjne
-        powstałe podczas zderzeń czarnych dziur.
-      </li>
+        <li>
+          <strong>Fale grawitacyjne</strong> – rejestrują zaburzenia
+          czasoprzestrzeni powstające między innymi podczas zderzeń
+          czarnych dziur.
+        </li>
+      </ul>
+    </section>
 
-      <li>
-        Obserwacje Kosmicznego Teleskopu Jamesa Webba pomagają badać
-        odległe galaktyki i ich aktywne centra.
-      </li>
-    </ul>
+    <section class="article-section" id="odkrycia">
+      <h2>8. Najciekawsze odkrycia dotyczące czarnych dziur</h2>
 
-    <p>
-      Każde z tych odkryć dostarcza nowych informacji o grawitacji
-      i ewolucji Wszechświata.
-    </p>
-  </section>
+      <figure>
+        <img
+          src="https://images-assets.nasa.gov/image/PIA23405/PIA23405~orig.jpg"
+          alt="Wizualizacja naukowa czarnej dziury"
+          loading="lazy"
+        >
+        <figcaption>
+          Badania czarnych dziur pozwalają lepiej zrozumieć Wszechświat.
+        </figcaption>
+      </figure>
 
-  <section>
-    <h2>9. Czy czarna dziura może zagrozić Ziemi?</h2>
+      <p>
+        W ostatnich latach astronomowie dokonali wielu przełomowych odkryć.
+      </p>
 
-    <p>
-      Nie ma powodów do obaw, że znana nam czarna dziura w najbliższym
-      otoczeniu kosmicznym nagle zagrozi Ziemi.
-    </p>
+      <ul>
+        <li>
+          W 2019 roku zaprezentowano pierwsze w historii zdjęcie cienia
+          czarnej dziury w galaktyce M87.
+        </li>
 
-    <p>
-      Najbliższe znane czarne dziury znajdują się w dużych odległościach
-      od naszego Układu Słonecznego.
-    </p>
+        <li>
+          W 2022 roku opublikowano obraz Sagittarius A*, czyli czarnej
+          dziury w centrum Drogi Mlecznej.
+        </li>
 
-    <p>
-      Nasza planeta nie znajduje się w pobliżu żadnej znanej czarnej dziury,
-      która stanowiłaby bezpośrednie zagrożenie.
-    </p>
-  </section>
+        <li>
+          Detektory LIGO i Virgo zarejestrowały fale grawitacyjne
+          powstałe podczas zderzeń czarnych dziur.
+        </li>
 
-  <section>
-    <h2>10. Podsumowanie</h2>
+        <li>
+          Obserwacje Kosmicznego Teleskopu Jamesa Webba pomagają badać
+          odległe galaktyki i ich aktywne centra.
+        </li>
+      </ul>
 
-    <p>
-      Czarne dziury to jedne z najbardziej fascynujących obiektów
-      we Wszechświecie. Pokazują, jak niezwykłe mogą być prawa fizyki
-      i jak silna potrafi być grawitacja.
-    </p>
+      <p>
+        Każde z tych odkryć dostarcza nowych informacji o grawitacji
+        i ewolucji Wszechświata.
+      </p>
+    </section>
 
-    <p>
-      Dzięki nowoczesnym teleskopom i detektorom fal grawitacyjnych
-      naukowcy coraz lepiej poznają ich właściwości. Mimo ogromnego
-      postępu wciąż pozostaje wiele pytań dotyczących ich wnętrza
-      i zachowania materii w ekstremalnych warunkach.
-    </p>
+    <section class="article-section" id="ziemia">
+      <h2>9. Czy czarna dziura może zagrozić Ziemi?</h2>
 
-    <p>
-      Być może kolejne lata przyniosą odkrycia, które całkowicie
-      zmienią nasze rozumienie czarnych dziur.
-    </p>
-  </section>
+      <p>
+        Nie ma powodów do obaw, że znana nam czarna dziura w najbliższym
+        otoczeniu kosmicznym nagle zagrozi Ziemi.
+      </p>
 
-</article>
+      <p>
+        Najbliższe znane czarne dziury znajdują się w dużych odległościach
+        od naszego Układu Słonecznego.
+      </p>
+
+      <p>
+        Nasza planeta nie znajduje się w pobliżu żadnej znanej czarnej dziury,
+        która stanowiłaby bezpośrednie zagrożenie.
+      </p>
+    </section>
+
+    <section class="article-section" id="podsumowanie">
+      <h2>10. Podsumowanie</h2>
+
+      <p>
+        Czarne dziury to jedne z najbardziej fascynujących obiektów
+        we Wszechświecie. Pokazują, jak niezwykłe mogą być prawa fizyki
+        i jak silna potrafi być grawitacja.
+      </p>
+
+      <p>
+        Dzięki nowoczesnym teleskopom i detektorom fal grawitacyjnych
+        naukowcy coraz lepiej poznają ich właściwości. Mimo ogromnego
+        postępu wciąż pozostaje wiele pytań dotyczących ich wnętrza
+        i zachowania materii w ekstremalnych warunkach.
+      </p>
+
+      <p>
+        Być może kolejne lata przyniosą odkrycia, które całkowicie
+        zmienią nasze rozumienie czarnych dziur.
+      </p>
+    </section>
+
+    <section class="article-ending">
+      <h2>🌌 Chcesz odkrywać więcej tajemnic kosmosu?</h2>
+      <p>
+        Odwiedź pozostałe artykuły Astroblogu Adama i poznawaj
+        niezwykły Wszechświat!
+      </p>
+      <a href="index.html" class="article-button">
+        ← Wróć do Astroblogu Adama
+      </a>
+    </section>
+
+  </article>
+</main>
+
+<!-- KOMENTARZE -->
+<section class="comments-area" aria-labelledby="comments-heading">
+
+  <h2 id="comments-heading">💬 Komentarze do artykułu</h2>
+
+  <p>
+    Masz pytanie dotyczące czarnych dziur albo chcesz podzielić się
+    ciekawostką? Napisz komentarz!
+    Komentarz pojawi się po zatwierdzeniu przez administratora.
+  </p>
+
+  <form class="comment-form" data-article="czarne-dziury">
+
+    <label for="comment-nickname-blackhole">
+      Pseudonim (do 24 znaków)
+    </label>
+
+    <input
+      id="comment-nickname-blackhole"
+      name="nickname"
+      maxlength="24"
+      required
+      autocomplete="nickname"
+    >
+
+    <label for="comment-body-blackhole">
+      Treść komentarza (do 1000 znaków)
+    </label>
+
+    <textarea
+      id="comment-body-blackhole"
+      name="body"
+      maxlength="1000"
+      required
+    ></textarea>
+
+    <div class="comment-trap" aria-hidden="true">
+      <label>
+        Nie wypełniaj tego pola
+        <input name="website" tabindex="-1" autocomplete="off">
+      </label>
+    </div>
+
+    <button type="submit">Wyślij komentarz 🚀</button>
+
+    <p class="comment-status" role="status" aria-live="polite"></p>
+
+  </form>
+
+  <h3>Opublikowane komentarze</h3>
+
+  <div class="comments-list" aria-live="polite">
+    <p>Ładowanie komentarzy…</p>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
+  <p>Zdjęcia: NASA i autorzy fotografii.</p>
+  <a href="index.html" class="back-link">← Strona główna</a>
+</footer>
+
+<!-- SUPABASE I KOMENTARZE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+<script src="supabase-config.js"></script>
+<script src="comments.js"></script>
 
 </body>
 </html>
