@@ -29,8 +29,10 @@ header {
   box-shadow: 0 8px 30px rgba(0, 0, 0, .3);
 }
 
-header h1 {
+header h1,
+header .naglowek-bloga {
   margin: 0;
+  font-weight: bold;
   color: #9bd4ff;
   font-size: clamp(30px, 5vw, 48px);
   letter-spacing: 2px;
@@ -304,7 +306,8 @@ article {
     padding: 40px 15px 22px;
   }
 
-  header h1 {
+  header h1,
+  header .naglowek-bloga {
     font-size: 25px;
     letter-spacing: 1px;
   }
