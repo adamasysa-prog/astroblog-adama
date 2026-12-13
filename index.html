@@ -92,6 +92,65 @@
 
     .solar-sim-card p { color: #d7eaff; }
 
+    /* DWIE KARTY OBOK SIEBIE */
+    .space-simulations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+      margin: 30px 0;
+    }
+
+    .space-simulations .solar-sim-card {
+      margin: 0;
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .europa-sim-card {
+      background: rgba(16, 35, 61, 0.96);
+      border: 1px solid #48b9e8;
+      border-radius: 14px;
+      padding: 22px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(36, 118, 199, 0.3);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .europa-sim-card h2 {
+      color: #75c7ff;
+      margin-top: 0;
+    }
+
+    .europa-sim-card p {
+      color: #d7eaff;
+      line-height: 1.7;
+    }
+
+    .europa-sim-card .article-button {
+      align-self: center;
+    }
+
+    .europa-icon {
+      font-size: 3.5rem;
+      margin: 8px 0;
+      filter: drop-shadow(0 0 12px rgba(117, 199, 255, .6));
+    }
+
+    @media (max-width: 700px) {
+      .space-simulations {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
     header {
       background: rgba(5, 17, 39, 0.95);
       text-align: center;
@@ -500,6 +559,7 @@
       background: #07182c;
       color: #fff;
       font: inherit;
+      box-sizing: border-box;
     }
 
     .comments-area textarea {
@@ -760,16 +820,35 @@
       </p>
     </article>
 
-    <section id="uklad-sloneczny" class="solar-sim-card">
-      <h2>🪐 Animacja Układu Słonecznego</h2>
-      <p>
-        Zobacz planety, księżyce i komety w ruchu,
-        a po kliknięciu poznaj ciekawe fakty.
-      </p>
-      <a href="uklad-sloneczny/index.html" class="article-button">
-        Otwórz animację Układu Słonecznego →
-      </a>
-    </section>
+    <!-- DWIE ANIMACJE OBOK SIEBIE -->
+    <div class="space-simulations">
+
+      <section id="uklad-sloneczny" class="solar-sim-card">
+        <h2>🪐 Animacja Układu Słonecznego</h2>
+        <p>
+          Zobacz planety, księżyce i komety w ruchu,
+          a po kliknięciu poznaj ciekawe fakty.
+        </p>
+        <a href="uklad-sloneczny/index.html" class="article-button">
+          Otwórz animację Układu Słonecznego →
+        </a>
+      </section>
+
+      <section id="europa-clipper" class="europa-sim-card">
+        <div class="europa-icon" aria-hidden="true">🛰️</div>
+        <h2>🌌 Europa Clipper – mapa 3D na żywo</h2>
+        <p>
+          Wyrusz w kosmiczną podróż z sondą NASA Europa Clipper!
+          Otwórz interaktywną mapę 3D i poznaj trasę misji,
+          której celem jest zbadanie lodowego księżyca Jowisza – Europy.
+        </p>
+        <a href="europa-clipper.html" class="article-button">
+          Otwórz mapę 3D Europa Clipper →
+        </a>
+      </section>
+
+    </div>
+    <!-- KONIEC DWÓCH ANIMACJI -->
 
     <section id="betelgeza" class="article-card" data-date="2026-11-23">
       <div class="article-card-image">
@@ -1018,6 +1097,7 @@
     </div>
   </section>
 
+  <!-- KARUZELA NAJNOWSZYCH ARTYKUŁÓW -->
   <script>
     (function () {
       var PER_PAGE = 4;
@@ -1136,6 +1216,7 @@
     })();
   </script>
 
+  <!-- WYSZUKIWARKA ARTYKUŁÓW -->
   <script>
     (function () {
       var input = document.getElementById("article-search-input");
@@ -1249,6 +1330,7 @@
     <p>Zdjęcia: NASA, ESA, APOD, AstroBin, Science Learning Hub i autorzy fotografii.</p>
   </footer>
 
+  <!-- MENU MOBILNE -->
   <script>
     (function () {
       var header = document.querySelector("header");
