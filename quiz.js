@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -8,6 +7,82 @@
 
   const STYLE_ID = "astro-quiz-styles";
   const ROOT_ID = "astro-quiz";
+
+  // DODATKOWE PYTANIA ASTRONOMICZNE
+  // Są dodawane do puli razem z pytaniami z artykułów.
+
+  const EXTRA_QUESTIONS = [
+    {
+      question: "Która planeta jest największa w Układzie Słonecznym?",
+      answers: ["Saturn", "Jowisz", "Neptun", "Uran"],
+      correct: 1,
+      explanation: "Jowisz jest największą planetą Układu Słonecznego."
+    },
+    {
+      question: "Jak nazywa się najbliższa Ziemi gwiazda?",
+      answers: ["Syriusz", "Proxima Centauri", "Słońce", "Wega"],
+      correct: 2,
+      explanation: "Słońce jest gwiazdą znajdującą się najbliżej Ziemi."
+    },
+    {
+      question: "Która planeta jest nazywana Czerwoną Planetą?",
+      answers: ["Wenus", "Mars", "Merkury", "Saturn"],
+      correct: 1,
+      explanation: "Mars zawdzięcza swoją nazwę charakterystycznemu czerwonawemu wyglądowi."
+    },
+    {
+      question: "Jak nazywa się galaktyka, w której znajduje się Układ Słoneczny?",
+      answers: ["Andromeda", "Droga Mleczna", "Trójkąt", "Sombrero"],
+      correct: 1,
+      explanation: "Układ Słoneczny znajduje się w galaktyce Droga Mleczna."
+    },
+    {
+      question: "Co jest naturalnym satelitą Ziemi?",
+      answers: ["Europa", "Tytan", "Księżyc", "Fobos"],
+      correct: 2,
+      explanation: "Księżyc jest jedynym naturalnym satelitą Ziemi."
+    },
+    {
+      question: "Która planeta znajduje się najbliżej Słońca?",
+      answers: ["Wenus", "Ziemia", "Mars", "Merkury"],
+      correct: 3,
+      explanation: "Merkury jest pierwszą planetą od Słońca."
+    },
+    {
+      question: "Jak nazywa się teleskop kosmiczny wystrzelony w 2021 roku?",
+      answers: [
+        "Hubble",
+        "James Webb",
+        "Kepler",
+        "Spitzer"
+      ],
+      correct: 1,
+      explanation: "Kosmiczny Teleskop Jamesa Webba został wystrzelony w grudniu 2021 roku."
+    },
+    {
+      question: "Co znajduje się w centrum Układu Słonecznego?",
+      answers: ["Ziemia", "Jowisz", "Słońce", "Księżyc"],
+      correct: 2,
+      explanation: "Słońce znajduje się w centrum Układu Słonecznego, a planety krążą wokół niego."
+    },
+    {
+      question: "Jak nazywa się zjawisko, podczas którego Księżyc zasłania Słońce?",
+      answers: [
+        "Zaćmienie Księżyca",
+        "Zaćmienie Słońca",
+        "Przesilenie",
+        "Równonoc"
+      ],
+      correct: 1,
+      explanation: "Zaćmienie Słońca występuje, gdy Księżyc znajdzie się między Ziemią a Słońcem."
+    },
+    {
+      question: "Która planeta słynie z wyraźnego systemu pierścieni?",
+      answers: ["Mars", "Wenus", "Saturn", "Merkury"],
+      correct: 2,
+      explanation: "Saturn jest szczególnie znany ze swojego rozbudowanego systemu pierścieni."
+    }
+  ];
 
   function installStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -210,6 +285,7 @@
     if (!question || typeof question !== "object") return null;
 
     if (typeof question.question !== "string") return null;
+
     if (!Array.isArray(question.answers) || question.answers.length < 2) {
       return null;
     }
@@ -254,7 +330,9 @@
 
     const urls = [
       ...new Set(
-        links.map(link => new URL(link.getAttribute("href"), document.baseURI).href)
+        links.map(link =>
+          new URL(link.getAttribute("href"), document.baseURI).href
+        )
       )
     ];
 
@@ -284,7 +362,10 @@
       })
     );
 
-    const banks = [];
+    // Najpierw dodajemy nowe pytania zapisane w tym pliku.
+    // Następnie dokładamy pytania pobrane z artykułów.
+
+    const banks = EXTRA_QUESTIONS.slice();
     const errors = [];
 
     results.forEach((result, index) => {
