@@ -8,232 +8,131 @@
   const STYLE_ID = "astro-quiz-styles";
   const ROOT_ID = "astro-quiz";
 
-  // DODATKOWE PYTANIA ASTRONOMICZNE
-  // Pytania są dostępne nawet wtedy, gdy nie ma linków do artykułów.
+  // PYTANIA NA PODSTAWIE NIEDAWNYCH TEMATÓW ASTRONOMICZNYCH
+  // Misje kosmiczne, komety, teleskopy i nowe odkrycia.
 
   const EXTRA_QUESTIONS = [
     {
-      question: "Która planeta jest największa w Układzie Słonecznym?",
-      answers: ["Saturn", "Jowisz", "Neptun", "Uran"],
+      question: "Jak nazywa się misja ESA badająca skutki uderzenia sondy DART w asteroidę?",
+      answers: ["Rosetta", "Hera", "JUICE", "BepiColombo"],
       correct: 1,
-      explanation: "Jowisz jest największą planetą Układu Słonecznego."
+      explanation: "Hera to misja Europejskiej Agencji Kosmicznej, która bada układ asteroid Didymos i Dimorphos oraz skutki uderzenia sondy DART."
     },
     {
-      question: "Jak nazywa się najbliższa Ziemi gwiazda?",
-      answers: ["Syriusz", "Proxima Centauri", "Słońce", "Wega"],
-      correct: 2,
-      explanation: "Słońce jest gwiazdą znajdującą się najbliżej Ziemi."
-    },
-    {
-      question: "Która planeta jest nazywana Czerwoną Planetą?",
-      answers: ["Wenus", "Mars", "Merkury", "Saturn"],
-      correct: 1,
-      explanation: "Mars zawdzięcza swoją nazwę charakterystycznemu czerwonawemu wyglądowi."
-    },
-    {
-      question: "Jak nazywa się galaktyka, w której znajduje się Układ Słoneczny?",
-      answers: ["Andromeda", "Droga Mleczna", "Trójkąt", "Sombrero"],
-      correct: 1,
-      explanation: "Układ Słoneczny znajduje się w galaktyce Droga Mleczna."
-    },
-    {
-      question: "Co jest naturalnym satelitą Ziemi?",
-      answers: ["Europa", "Tytan", "Księżyc", "Fobos"],
-      correct: 2,
-      explanation: "Księżyc jest naturalnym satelitą Ziemi."
-    },
-    {
-      question: "Która planeta znajduje się najbliżej Słońca?",
-      answers: ["Wenus", "Ziemia", "Mars", "Merkury"],
-      correct: 3,
-      explanation: "Merkury jest pierwszą planetą od Słońca."
-    },
-    {
-      question: "Jak nazywa się teleskop kosmiczny wystrzelony w 2021 roku?",
-      answers: ["Hubble", "James Webb", "Kepler", "Spitzer"],
-      correct: 1,
-      explanation: "Kosmiczny Teleskop Jamesa Webba został wystrzelony w grudniu 2021 roku."
-    },
-    {
-      question: "Co znajduje się w centrum Układu Słonecznego?",
-      answers: ["Ziemia", "Jowisz", "Słońce", "Księżyc"],
-      correct: 2,
-      explanation: "Słońce znajduje się w centrum Układu Słonecznego."
-    },
-    {
-      question: "Jak nazywa się zjawisko, podczas którego Księżyc zasłania Słońce?",
+      question: "Jaki był główny cel misji DART?",
       answers: [
-        "Zaćmienie Księżyca",
-        "Zaćmienie Słońca",
-        "Przesilenie",
-        "Równonoc"
+        "Zbadanie powierzchni Marsa",
+        "Zmiana orbity małej asteroidy",
+        "Wylądowanie na komecie",
+        "Zbadanie pierścieni Saturna"
       ],
       correct: 1,
-      explanation: "Zaćmienie Słońca występuje, gdy Księżyc znajdzie się między Ziemią a Słońcem."
+      explanation: "Misja DART sprawdziła, czy uderzenie sondy może zmienić ruch asteroidy."
     },
     {
-      question: "Która planeta słynie z wyraźnego systemu pierścieni?",
-      answers: ["Mars", "Wenus", "Saturn", "Merkury"],
-      correct: 2,
-      explanation: "Saturn jest szczególnie znany ze swojego rozbudowanego systemu pierścieni."
-    },
-
-    // 20 NOWYCH PYTAŃ
-
-    {
-      question: "Ile planet znajduje się w Układzie Słonecznym?",
-      answers: ["Siedem", "Osiem", "Dziewięć", "Dziesięć"],
-      correct: 1,
-      explanation: "W Układzie Słonecznym znajduje się osiem planet."
-    },
-    {
-      question: "Która planeta jest najgorętsza w Układzie Słonecznym?",
-      answers: ["Merkury", "Mars", "Wenus", "Jowisz"],
-      correct: 2,
-      explanation: "Wenus jest najgorętszą planetą z powodu bardzo silnego efektu cieplarnianego."
-    },
-    {
-      question: "Jak nazywa się największy księżyc Saturna?",
-      answers: ["Europa", "Tytan", "Ganimedes", "Io"],
-      correct: 1,
-      explanation: "Tytan jest największym naturalnym satelitą Saturna."
-    },
-    {
-      question: "Która planeta obraca się najszybciej wokół własnej osi?",
-      answers: ["Ziemia", "Mars", "Jowisz", "Neptun"],
-      correct: 2,
-      explanation: "Jowisz wykonuje obrót wokół własnej osi w niecałe 10 godzin."
-    },
-    {
-      question: "Jak nazywa się pierwszy człowiek, który stanął na Księżycu?",
+      question: "Jak nazywa się kometa odkryta przez europejski teleskop kosmiczny Euclid w 2026 roku?",
       answers: [
-        "Jurij Gagarin",
-        "Neil Armstrong",
-        "Buzz Aldrin",
-        "Michael Collins"
+        "C/2026 S1 (Euclid)",
+        "1P/Halley",
+        "C/2020 F3 (NEOWISE)",
+        "67P/Czuriumow-Gierasimienko"
+      ],
+      correct: 0,
+      explanation: "Nowy obiekt otrzymał oznaczenie C/2026 S1 (Euclid). Został zauważony na zdjęciach wykonanych przez teleskop Euclid."
+    },
+    {
+      question: "Do czego służy teleskop kosmiczny Nancy Grace Roman?",
+      answers: [
+        "Do badania oceanów Ziemi",
+        "Do obserwacji Wszechświata i badania ciemnej energii",
+        "Do transportu astronautów",
+        "Do lądowania na Księżycu"
       ],
       correct: 1,
-      explanation: "Neil Armstrong jako pierwszy człowiek stanął na powierzchni Księżyca w 1969 roku."
+      explanation: "Teleskop Roman ma pomagać w badaniu wielkoskalowej struktury Wszechświata, ciemnej energii i egzoplanet."
     },
     {
-      question: "Jak nazywa się naturalny satelita Marsa?",
-      answers: ["Tytan", "Europa", "Fobos", "Tryton"],
-      correct: 2,
-      explanation: "Mars posiada dwa naturalne satelity: Fobosa i Deimosa."
-    },
-    {
-      question: "Która planeta jest znana z wielkiej ciemnej plamy?",
-      answers: ["Neptun", "Wenus", "Merkury", "Ziemia"],
-      correct: 0,
-      explanation: "Neptun jest znany z występowania wielkich ciemnych struktur atmosferycznych."
-    },
-    {
-      question: "Jak nazywa się nasza galaktyczna sąsiadka?",
-      answers: ["Andromeda", "Sombrero", "Wielki Obłok Magellana", "Wir"],
-      correct: 0,
-      explanation: "Galaktyka Andromedy jest dużą galaktyką położoną najbliżej Drogi Mlecznej."
-    },
-    {
-      question: "Co to jest kometa?",
+      question: "Czym jest kometa międzygwiezdna 3I/ATLAS?",
       answers: [
-        "Rodzaj gwiazdy",
-        "Bryła lodu, pyłu i skał krążąca wokół Słońca",
+        "Kometa pochodząca spoza Układu Słonecznego",
+        "Księżyc Jowisza",
+        "Sztuczny satelita",
+        "Planeta karłowata"
+      ],
+      correct: 0,
+      explanation: "3I/ATLAS jest obiektem międzygwiezdnym, który przybył do naszego Układu Słonecznego z przestrzeni międzygwiezdnej."
+    },
+    {
+      question: "Co powstaje wokół jądra komety, gdy zbliża się ona do Słońca?",
+      answers: [
+        "Pierścień skalny",
+        "Koma z gazu i pyłu",
+        "Nowa planeta",
+        "Pole lodowe Ziemi"
+      ],
+      correct: 1,
+      explanation: "Ciepło słoneczne uwalnia gaz i pył z jądra komety. Materiał ten tworzy otoczkę nazywaną komą."
+    },
+    {
+      question: "Co badał teleskop Jamesa Webba w odległych galaktykach?",
+      answers: [
+        "Wyłącznie powierzchnię planet Układu Słonecznego",
+        "Między innymi ich budowę, skład i historię",
+        "Pogodę na Ziemi",
+        "Ruch oceanów"
+      ],
+      correct: 1,
+      explanation: "James Webb obserwuje odległe galaktyki, gwiazdy i inne obiekty, pomagając poznawać historię Wszechświata."
+    },
+    {
+      question: "Czym jest Dimorphos?",
+      answers: [
+        "Małym księżycem asteroidy Didymos",
+        "Kometą międzygwiezdną",
+        "Satelitą Ziemi",
+        "Jednym z księżyców Saturna"
+      ],
+      correct: 0,
+      explanation: "Dimorphos jest małym naturalnym satelitą asteroidy Didymos. Właśnie w niego uderzyła sonda DART."
+    },
+    {
+      question: "Jak nazywa się sonda NASA, która bada Jowisza i jego otoczenie?",
+      answers: ["Juno", "Voyager 1", "Cassini", "Parker Solar Probe"],
+      correct: 0,
+      explanation: "Sonda Juno bada Jowisza, jego atmosferę, pole magnetyczne i wnętrze."
+    },
+    {
+      question: "Co oznacza określenie egzoplaneta?",
+      answers: [
+        "Planeta krążąca wokół innej gwiazdy niż Słońce",
         "Planeta karłowata",
-        "Naturalny satelita Ziemi"
-      ],
-      correct: 1,
-      explanation: "Komety składają się głównie z lodu, pyłu i materiału skalnego."
-    },
-    {
-      question: "Jak nazywa się najbliższa Słońcu gwiazda poza nim samym?",
-      answers: [
-        "Syriusz",
-        "Proxima Centauri",
-        "Betelgeza",
-        "Gwiazda Polarna"
-      ],
-      correct: 1,
-      explanation: "Proxima Centauri jest najbliższą Słońcu gwiazdą poza naszym Układem Słonecznym."
-    },
-    {
-      question: "Która planeta ma najbardziej charakterystyczny niebieski kolor?",
-      answers: ["Neptun", "Mars", "Wenus", "Merkury"],
-      correct: 0,
-      explanation: "Neptun ma intensywnie niebieski wygląd związany między innymi z atmosferą."
-    },
-    {
-      question: "Jak nazywa się punkt na niebie znajdujący się prawie nad biegunem północnym Ziemi?",
-      answers: ["Syriusz", "Gwiazda Polarna", "Wega", "Betelgeza"],
-      correct: 1,
-      explanation: "Gwiazda Polarna znajduje się blisko północnego bieguna niebieskiego."
-    },
-    {
-      question: "Co oznacza skrót NASA?",
-      answers: [
-        "Narodowa Agencja Aeronautyki i Przestrzeni Kosmicznej",
-        "Nowa Agencja Satelitów Astronomicznych",
-        "Narodowe Archiwum Słońca i Atmosfery",
-        "Naukowa Akademia Systemów Astronomicznych"
+        "Księżyc planety",
+        "Asteroida z pierścieniami"
       ],
       correct: 0,
-      explanation: "NASA to amerykańska agencja zajmująca się badaniami kosmosu i lotnictwa."
+      explanation: "Egzoplanety to planety znajdujące się poza naszym Układem Słonecznym."
     },
     {
-      question: "Jak nazywa się największy księżyc w Układzie Słonecznym?",
-      answers: ["Tytan", "Księżyc", "Ganimedes", "Europa"],
-      correct: 2,
-      explanation: "Ganimedes, księżyc Jowisza, jest największym naturalnym satelitą w Układzie Słonecznym."
-    },
-    {
-      question: "Co jest przyczyną pór roku na Ziemi?",
+      question: "Co astronomowie mogą badać dzięki analizie widma światła komety?",
       answers: [
-        "Zmiana odległości Ziemi od Słońca",
-        "Nachylenie osi Ziemi",
-        "Zmiana rozmiaru Słońca",
-        "Fazy Księżyca"
+        "Jej skład chemiczny",
+        "Dokładną masę Ziemi",
+        "Temperaturę oceanów",
+        "Prędkość obrotu Słońca"
       ],
-      correct: 1,
-      explanation: "Pory roku wynikają z nachylenia osi obrotu Ziemi względem płaszczyzny jej orbity."
-    },
-    {
-      question: "Jak nazywa się zjawisko, gdy Ziemia znajduje się między Słońcem a Księżycem?",
-      answers: [
-        "Zaćmienie Słońca",
-        "Zaćmienie Księżyca",
-        "Równonoc",
-        "Przesilenie"
-      ],
-      correct: 1,
-      explanation: "Podczas zaćmienia Księżyca Ziemia znajduje się między Słońcem a Księżycem."
-    },
-    {
-      question: "Która planeta jest znana z Wielkiej Czerwonej Plamy?",
-      answers: ["Saturn", "Mars", "Jowisz", "Uran"],
-      correct: 2,
-      explanation: "Wielka Czerwona Plama to ogromny i długotrwały układ burzowy w atmosferze Jowisza."
-    },
-    {
-      question: "Jak nazywa się droga, po której planeta porusza się wokół gwiazdy?",
-      answers: ["Orbita", "Galaktyka", "Mgławica", "Konstelacja"],
       correct: 0,
-      explanation: "Orbita to tor ruchu jednego ciała niebieskiego wokół drugiego."
+      explanation: "Analiza widma światła pozwala badać skład gazów i pyłu znajdujących się w komecie."
     },
     {
-      question: "Czym jest Droga Mleczna?",
+      question: "Czym zajmuje się misja BepiColombo?",
       answers: [
-        "Układem planet",
-        "Galaktyką",
-        "Gromadą gwiazd w Układzie Słonecznym",
-        "Rodzajem komety"
+        "Badaniem Merkurego",
+        "Badaniem Saturna",
+        "Obserwacją biegunów Ziemi",
+        "Badaniem komety Halleya"
       ],
-      correct: 1,
-      explanation: "Droga Mleczna jest galaktyką zawierającą miliardy gwiazd, w tym Słońce."
-    },
-    {
-      question: "Jak nazywa się gwiazda, która znajduje się w centrum naszego Układu Słonecznego?",
-      answers: ["Syriusz", "Słońce", "Wega", "Betelgeza"],
-      correct: 1,
-      explanation: "Słońce jest gwiazdą, wokół której krążą planety Układu Słonecznego."
+      correct: 0,
+      explanation: "BepiColombo to europejsko-japońska misja kosmiczna przeznaczona do badania Merkurego."
     }
   ];
 
@@ -242,6 +141,7 @@
 
     const style = document.createElement("style");
     style.id = STYLE_ID;
+
     style.textContent = `
       #${ROOT_ID} {
         background: linear-gradient(145deg, #10243d, #0b192c);
@@ -470,10 +370,34 @@
     };
   }
 
-  // POPRAWIONE ŁADOWANIE PYTAŃ
-  // Brak linków do artykułów nie zatrzymuje już quizu.
+  // WCZYTYWANIE PYTAŃ
+  // Pytania pobierane są z artykułów oznaczonych data-quiz-source.
+  // W razie problemu z pobraniem artykułu quiz korzysta z pytań zapasowych.
 
   async function loadQuestions() {
+    const banks = EXTRA_QUESTIONS.slice();
+
+    const errors = [];
+
+    // Bank pytań umieszczony bezpośrednio na stronie quizu.
+    const localBanks = Array.from(
+      document.querySelectorAll(BANK_SELECTOR)
+    );
+
+    localBanks.forEach(bank => {
+      try {
+        const data = JSON.parse(bank.textContent);
+
+        if (Array.isArray(data)) {
+          banks.push(...data);
+        }
+      } catch (error) {
+        console.error("Błąd lokalnego banku pytań:", error);
+        errors.push(error);
+      }
+    });
+
+    // Linki do artykułów.
     const links = Array.from(
       document.querySelectorAll(SOURCE_LINK_SELECTOR)
     );
@@ -487,7 +411,7 @@
             try {
               return new URL(href, document.baseURI).href;
             } catch (error) {
-              console.warn("Nieprawidłowy adres źródła quizu:", href);
+              console.warn("Nieprawidłowy adres artykułu:", href);
               return null;
             }
           })
@@ -495,11 +419,7 @@
       )
     ];
 
-    // Zawsze zaczynamy od pytań zapisanych w tym pliku.
-    const banks = EXTRA_QUESTIONS.slice();
-    const errors = [];
-
-    // Artykuły pobieramy tylko wtedy, gdy znaleziono odpowiednie linki.
+    // Pobieranie banków z artykułów.
     if (urls.length > 0) {
       const results = await Promise.allSettled(
         urls.map(async url => {
@@ -510,20 +430,31 @@
           }
 
           const html = await response.text();
-          const parsed = new DOMParser().parseFromString(html, "text/html");
-          const bank = parsed.querySelector(BANK_SELECTOR);
 
-          if (!bank) {
+          const parsed = new DOMParser().parseFromString(
+            html,
+            "text/html"
+          );
+
+          const articleBanks = Array.from(
+            parsed.querySelectorAll(BANK_SELECTOR)
+          );
+
+          if (articleBanks.length === 0) {
             throw new Error("Brak banku pytań w artykule: " + url);
           }
 
-          const data = JSON.parse(bank.textContent);
+          const articleQuestions = [];
 
-          if (!Array.isArray(data)) {
-            throw new Error("Nieprawidłowy bank pytań w artykule: " + url);
-          }
+          articleBanks.forEach(bank => {
+            const data = JSON.parse(bank.textContent);
 
-          return data;
+            if (Array.isArray(data)) {
+              articleQuestions.push(...data);
+            }
+          });
+
+          return articleQuestions;
         })
       );
 
@@ -532,12 +463,17 @@
           banks.push(...result.value);
         } else {
           errors.push(result.reason);
-          console.error("Błąd źródła quizu:", urls[index], result.reason);
+
+          console.error(
+            "Nie udało się wczytać artykułu:",
+            urls[index],
+            result.reason
+          );
         }
       });
     }
 
-    // Usuwamy ewentualne powtórzenia pytań o identycznej treści.
+    // Sprawdzanie pytań i usuwanie duplikatów.
     const seen = new Set();
 
     const questions = banks
@@ -553,21 +489,13 @@
       });
 
     if (questions.length === 0) {
-      throw new Error(
-        "Nie udało się załadować żadnych prawidłowych pytań."
-      );
+      throw new Error("Nie znaleziono żadnych prawidłowych pytań.");
     }
 
     console.log(
-      "Quiz załadował dostępne pytania:",
+      "Liczba dostępnych pytań w quizie:",
       questions.length
     );
-
-    if (errors.length > 0) {
-      console.warn(
-        "Niektóre artykuły nie zostały wczytane. Quiz działa z dostępnymi pytaniami."
-      );
-    }
 
     return {
       questions,
@@ -575,27 +503,36 @@
     };
   }
 
-  function startQuiz(root, questions, warning, previousQuestions = new Set()) {
-    // Najpierw próbujemy wybrać pytania, których nie było w poprzedniej rundzie.
-    const unusedQuestions = questions.filter(
+  function startQuiz(
+    root,
+    questions,
+    warning,
+    previousQuestions = new Set()
+  ) {
+    const questionCount = Math.min(
+      QUESTION_COUNT,
+      questions.length
+    );
+
+    // Najpierw wybieramy pytania, których nie było w poprzedniej rundzie.
+    let availableQuestions = questions.filter(
       question => !previousQuestions.has(question.question)
     );
 
-    // Jeśli zabraknie nowych pytań, ponownie wykorzystujemy całą pulę.
-    const availableQuestions =
-      unusedQuestions.length >= Math.min(QUESTION_COUNT, questions.length)
-        ? unusedQuestions
-        : questions;
+    // Jeżeli zabraknie pytań, zaczynamy ponownie korzystać z całej puli.
+    if (availableQuestions.length < questionCount) {
+      availableQuestions = questions;
+    }
 
     const selected = shuffle(availableQuestions).slice(
       0,
-      Math.min(QUESTION_COUNT, questions.length)
+      questionCount
     );
 
-    // Zapamiętujemy pytania wykorzystane w tej rundzie.
-    const usedQuestions = new Set(
-      selected.map(question => question.question)
-    );
+    const usedQuestions = new Set([
+      ...previousQuestions,
+      ...selected.map(question => question.question)
+    ]);
 
     let currentIndex = 0;
     let score = 0;
@@ -603,29 +540,39 @@
 
     function renderQuestion() {
       const question = selected[currentIndex];
+
       answered = false;
 
       const progress = (currentIndex / selected.length) * 100;
 
       root.innerHTML = `
         <h2 id="astro-quiz-title">🌌 Wielki quiz astronomiczny</h2>
+
         <p class="quiz-intro">
-          Sprawdź swoją wiedzę o kosmosie, teleskopach, Betelgezie i komecie Halleya!
+          Sprawdź swoją wiedzę o najnowszych odkryciach,
+          misjach kosmicznych i astronomii!
         </p>
+
         ${
           warning
-            ? '<p class="quiz-counter">Uwaga: nie udało się pobrać pytań ze wszystkich artykułów.</p>'
+            ? '<p class="quiz-counter">Niektóre artykuły nie zostały pobrane. Quiz działa z pozostałymi pytaniami.</p>'
             : ""
         }
+
         <div class="quiz-progress" aria-label="Postęp quizu">
           <div class="quiz-progress-bar" style="width:${progress}%"></div>
         </div>
+
         <p class="quiz-counter">
           Pytanie ${currentIndex + 1} z ${selected.length}
         </p>
+
         <div class="quiz-question"></div>
+
         <div class="quiz-answers"></div>
+
         <div class="quiz-feedback" hidden aria-live="polite"></div>
+
         <button class="quiz-primary quiz-next" type="button" hidden>
           ${
             currentIndex === selected.length - 1
@@ -635,18 +582,21 @@
         </button>
       `;
 
-      root.querySelector(".quiz-question").textContent = question.question;
+      root.querySelector(".quiz-question").textContent =
+        question.question;
 
       const answersContainer = root.querySelector(".quiz-answers");
 
       question.answers.forEach((answer, index) => {
         const button = document.createElement("button");
+
         button.type = "button";
         button.className = "quiz-answer";
         button.textContent = answer.text;
 
         button.addEventListener("click", () => {
           if (answered) return;
+
           answered = true;
 
           const buttons = Array.from(
@@ -665,17 +615,22 @@
 
           const correct = answer.correct;
 
-          if (correct) score++;
+          if (correct) {
+            score++;
+          }
 
           const feedback = root.querySelector(".quiz-feedback");
+
           feedback.hidden = false;
 
           const heading = document.createElement("strong");
+
           heading.textContent = correct
             ? "✓ Dobra odpowiedź!"
             : "✗ Tym razem niepoprawnie.";
 
           const explanation = document.createElement("p");
+
           explanation.textContent = question.explanation;
 
           feedback.append(heading, explanation);
@@ -698,7 +653,9 @@
     }
 
     function renderResult() {
-      const percentage = Math.round((score / selected.length) * 100);
+      const percentage = Math.round(
+        (score / selected.length) * 100
+      );
 
       let message;
 
@@ -715,12 +672,19 @@
       root.innerHTML = `
         <div class="quiz-result">
           <h2 id="astro-quiz-title">🏆 Koniec quizu!</h2>
-          <div class="quiz-score">${score} / ${selected.length}</div>
+
+          <div class="quiz-score">
+            ${score} / ${selected.length}
+          </div>
+
           <p>${percentage}% poprawnych odpowiedzi</p>
+
           <h3 class="quiz-message"></h3>
+
           <p class="quiz-intro">
             Dziękujemy za udział w Wielkim Quizie Astronomicznym!
           </p>
+
           <button class="quiz-primary quiz-restart" type="button">
             Zagraj ponownie
           </button>
@@ -730,7 +694,12 @@
       root.querySelector(".quiz-message").textContent = message;
 
       root.querySelector(".quiz-restart").addEventListener("click", () => {
-        startQuiz(root, questions, warning, usedQuestions);
+        startQuiz(
+          root,
+          questions,
+          warning,
+          usedQuestions
+        );
       });
     }
 
@@ -744,30 +713,48 @@
 
     root.innerHTML = `
       <h2 id="astro-quiz-title">🌌 Wielki quiz astronomiczny</h2>
+
       <p class="quiz-intro">
-        Przygotowujemy pytania do Wielkiego Quizu Astronomicznego...
+        Przygotowujemy pytania z artykułów Astrobloga...
       </p>
     `;
 
     try {
       const result = await loadQuestions();
-      startQuiz(root, result.questions, result.warning);
+
+      startQuiz(
+        root,
+        result.questions,
+        result.warning
+      );
     } catch (error) {
-      console.error("Nie udało się uruchomić quizu:", error);
+      console.error(
+        "Nie udało się uruchomić quizu:",
+        error
+      );
 
       root.innerHTML = `
         <h2 id="astro-quiz-title">🌌 Wielki quiz astronomiczny</h2>
+
         <p class="quiz-error"></p>
-        <p>Sprawdź, czy kod quizu został poprawnie umieszczony na stronie.</p>
+
+        <p>
+          Sprawdź, czy kod quizu został poprawnie umieszczony na stronie.
+        </p>
       `;
 
       root.querySelector(".quiz-error").textContent =
-        error.message || "Wystąpił nieznany błąd podczas uruchamiania quizu.";
+        error.message ||
+        "Wystąpił nieznany błąd podczas uruchamiania quizu.";
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
+    document.addEventListener(
+      "DOMContentLoaded",
+      init,
+      { once: true }
+    );
   } else {
     init();
   }
