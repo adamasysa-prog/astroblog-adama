@@ -2,190 +2,154 @@
 import csv
 import io
 import json
-import time
+import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
-OUTPUT_FILE = Path(__file__).resolve().parents[1] / "dane-planety.json"
 
+API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
+
+# Identyfikatory planet w NASA/JPL Horizons
 PLANETS = {
-    "Mercury": "199",
-    "Venus": "299",
-    "Earth": "399",
-    "Mars": "499",
-    "Jupiter": "599",
-    "Saturn": "699",
-    "Uranus": "799",
-    "Neptune": "899",
+    "mercury": "199",
+    "venus": "299",
+    "earth": "399",
+    "mars": "499",
+    "jupiter": "599",
+    "saturn": "699",
+    "uranus": "799",
+    "neptune": "899",
 }
 
+# Identyfikator sondy Europa Clipper
 SPACECRAFT_ID = "-159"
 
 
-def request_horizons(command, epoch):
-    """Pobiera jeden heliocentryczny wektor z JPL Horizons."""
-
+def get_horizons_data(object_id, start_time, stop_time):
     params = {
         "format": "json",
-        "COMMAND": f"'{command}'",
+        "COMMAND": f"'{object_id}'",
         "OBJ_DATA": "NO",
         "MAKE_EPHEM": "YES",
         "EPHEM_TYPE": "VECTORS",
         "CENTER": "'500@10'",
-        "REF_PLANE": "ECLIPTIC",
-        "REF_SYSTEM": "ICRF",
-        "OUT_UNITS": "AU-D",
+        "REF_PLANE": "'ECLIPTIC'",
         "VEC_TABLE": "2",
-        "VEC_CORR": "NONE",
+        "VEC_LABELS": "NO",
         "CSV_FORMAT": "YES",
-        "VEC_LABELS": "YES",
-        "TIME_TYPE": "UT",
-        "TLIST_TYPE": "CAL",
-        "TLIST": f"'{epoch}'",
+        "OUT_UNITS": "'AU-D'",
+        "START_TIME": f"'{start_time}'",
+        "STOP_TIME": f"'{stop_time}'",
+        "STEP_SIZE": "'1 d'",
     }
 
     url = API_URL + "?" + urllib.parse.urlencode(params)
+
     request = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": "EuropaClipperMissionTracker/1.0",
-            "Accept": "application/json",
-        },
+        headers={"User-Agent": "AstroblogAdama/1.0"}
     )
 
-    last_error = None
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = json.loads(response.read().decode("utf-8"))
 
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+    if "error" in payload:
+        raise RuntimeError(payload["error"])
 
-            if payload.get("error"):
-                raise RuntimeError(payload["error"])
+    if "result" not in payload:
+        raise RuntimeError("NASA nie zwróciła danych.")
 
-            result = payload.get("result", "")
-            vector = parse_vector(result)
-
-            if vector is None:
-                raise RuntimeError(
-                    "Horizons nie zwrócił poprawnego wiersza wektorów."
-                )
-
-            return vector
-
-        except Exception as exc:
-            last_error = exc
-            print(
-                f"Próba {attempt + 1}/3 dla obiektu {command} nie powiodła się: {exc}"
-            )
-            if attempt < 2:
-                time.sleep(3 * (attempt + 1))
-
-    raise RuntimeError(str(last_error))
-
-
-def parse_vector(result):
-    """Odczytuje pierwszy wiersz pomiędzy znacznikami $$SOE i $$EOE."""
+    result = payload["result"]
 
     if "$$SOE" not in result or "$$EOE" not in result:
-        return None
+        raise RuntimeError(
+            f"Brak danych wektorowych dla obiektu {object_id}."
+        )
 
-    table = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
+    data_section = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
 
-    for row in csv.reader(io.StringIO(table)):
-        row = [cell.strip() for cell in row]
+    for row in csv.reader(io.StringIO(data_section)):
+        values = [value.strip() for value in row]
 
-        if len(row) < 8:
+        if len(values) < 8:
             continue
 
         try:
-            # Kolumny: JD, data kalendarzowa, X, Y, Z, VX, VY, VZ
-            values = [float(value) for value in row[-6:]]
-
-            x, y, z, vx, vy, vz = values
-
-            return {
-                "x": x,
-                "y": y,
-                "z": z,
-                "vx": vx,
-                "vy": vy,
-                "vz": vz,
-            }
-
-        except (ValueError, TypeError):
+            numbers = [float(value) for value in values[-6:]]
+        except ValueError:
             continue
 
-    return None
+        return {
+            "x": numbers[0],
+            "y": numbers[1],
+            "z": numbers[2],
+            "vx": numbers[3],
+            "vy": numbers[4],
+            "vz": numbers[5],
+        }
+
+    raise RuntimeError(
+        f"Nie udało się odczytać wektorów obiektu {object_id}."
+    )
 
 
 def main():
-    now = datetime.now(timezone.utc)
-    epoch = now.strftime("%Y-%m-%d %H:%M")
+    now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    tomorrow = now + timedelta(days=1)
+
+    start_time = now.strftime("%Y-%m-%d %H:%M")
+    stop_time = tomorrow.strftime("%Y-%m-%d %H:%M")
+
+    print("Pobieranie danych NASA/JPL Horizons...")
+    print("Czas UTC:", start_time)
+
+    planets_data = {}
+
+    # Pobieranie planet po kolei
+    for name, object_id in PLANETS.items():
+        print(f"Pobieram: {name}")
+
+        planets_data[name] = get_horizons_data(
+            object_id,
+            start_time,
+            stop_time
+        )
+
+    # Pobieranie sondy
+    print("Pobieram: Europa Clipper")
+
+    spacecraft_data = get_horizons_data(
+        SPACECRAFT_ID,
+        start_time,
+        stop_time
+    )
 
     output = {
         "updated_utc": now.isoformat(),
-        "epoch_utc": epoch,
         "source": "NASA/JPL Horizons",
-        "coordinate_center": "Sun (500@10)",
-        "coordinate_plane": "ECLIPTIC",
-        "position_units": "AU",
-        "velocity_units": "AU/day",
-        "planets": {},
-        "spacecraft": None,
-        "errors": [],
+        "reference_plane": "ECLIPTIC",
+        "center": "Sun",
+        "position_unit": "AU",
+        "velocity_unit": "AU/day",
+        "planets": planets_data,
+        "spacecraft": spacecraft_data,
     }
 
-    print(f"Pobieranie danych dla epoki UTC: {epoch}")
+    # Zapis w głównym folderze repozytorium
+    output_path = Path(__file__).resolve().parent.parent / "dane-planety.json"
 
-    # Pobieranie planet
-    for name, object_id in PLANETS.items():
-        try:
-            output["planets"][name] = request_horizons(
-                object_id, epoch
-            )
-            print(f"OK: {name}")
-        except Exception as exc:
-            message = f"{name}: {exc}"
-            output["errors"].append(message)
-            print(f"BŁĄD: {message}")
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(output, file, indent=2, ensure_ascii=False)
 
-        # Krótka przerwa pomiędzy zapytaniami
-        time.sleep(0.5)
-
-    # Pobieranie pozycji Europa Clipper
-    try:
-        output["spacecraft"] = request_horizons(
-            SPACECRAFT_ID, epoch
-        )
-        print("OK: Europa Clipper")
-    except Exception as exc:
-        output["spacecraft_error"] = (
-            "Nie udało się pobrać pozycji Europa Clipper "
-            f"z Horizons dla identyfikatora {SPACECRAFT_ID}: {exc}"
-        )
-        output["errors"].append(output["spacecraft_error"])
-        print(output["spacecraft_error"])
-
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    temporary_file = OUTPUT_FILE.with_suffix(".tmp")
-    temporary_file.write_text(
-        json.dumps(output, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
-    temporary_file.replace(OUTPUT_FILE)
-
-    print(f"Zapisano dane do: {OUTPUT_FILE}")
-    print(f"Pobrano planet: {len(output['planets'])}/8")
-    print(
-        "Pozycja sondy:",
-        "dostępna" if output["spacecraft"] else "niedostępna",
-    )
+    print("Gotowe!")
+    print("Zapisano:", output_path)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        print("BLAD:", error)
+        sys.exit(1)
