@@ -8,22 +8,16 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-
 API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 
-# Identyfikatory planet w NASA/JPL Horizons
+# Tylko te trzy planety
 PLANETS = {
-    "mercury": "199",
-    "venus": "299",
     "earth": "399",
     "mars": "499",
     "jupiter": "599",
-    "saturn": "699",
-    "uranus": "799",
-    "neptune": "899",
 }
 
-# Identyfikator sondy Europa Clipper
+# Europa Clipper
 SPACECRAFT_ID = "-159"
 
 
@@ -58,14 +52,12 @@ def get_horizons_data(object_id, start_time, stop_time):
     if "error" in payload:
         raise RuntimeError(payload["error"])
 
-    if "result" not in payload:
-        raise RuntimeError("NASA nie zwróciła danych.")
-
-    result = payload["result"]
+    result = payload.get("result", "")
 
     if "$$SOE" not in result or "$$EOE" not in result:
         raise RuntimeError(
-            f"Brak danych wektorowych dla obiektu {object_id}."
+            f"Brak danych wektorowych dla obiektu {object_id}. "
+            f"Odpowiedź NASA: {result[:500]}"
         )
 
     data_section = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
@@ -73,7 +65,10 @@ def get_horizons_data(object_id, start_time, stop_time):
     for row in csv.reader(io.StringIO(data_section)):
         values = [value.strip() for value in row]
 
-        if len(values) < 8:
+        # Wiersz zawiera datę oraz 6 wartości: XYZ i VX,VY,VZ.
+        # Poprzedni kod wymagał 8 kolumn, przez co odrzucał
+        # poprawne wiersze mające 7 kolumn.
+        if len(values) < 7:
             continue
 
         try:
@@ -91,7 +86,8 @@ def get_horizons_data(object_id, start_time, stop_time):
         }
 
     raise RuntimeError(
-        f"Nie udało się odczytać wektorów obiektu {object_id}."
+        f"Nie udało się odczytać wektorów obiektu {object_id}. "
+        fFragment odpowiedzi: {data_section[:500]}"
     )
 
 
@@ -107,7 +103,6 @@ def main():
 
     planets_data = {}
 
-    # Pobieranie planet po kolei
     for name, object_id in PLANETS.items():
         print(f"Pobieram: {name}")
 
@@ -117,7 +112,8 @@ def main():
             stop_time
         )
 
-    # Pobieranie sondy
+        print(f"OK: {name}")
+
     print("Pobieram: Europa Clipper")
 
     spacecraft_data = get_horizons_data(
@@ -125,6 +121,8 @@ def main():
         start_time,
         stop_time
     )
+
+    print("OK: Europa Clipper")
 
     output = {
         "updated_utc": now.isoformat(),
@@ -137,8 +135,9 @@ def main():
         "spacecraft": spacecraft_data,
     }
 
-    # Zapis w głównym folderze repozytorium
-    output_path = Path(__file__).resolve().parent.parent / "dane-planety.json"
+    output_path = (
+        Path(__file__).resolve().parent.parent / "dane-planety.json"
+    )
 
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(output, file, indent=2, ensure_ascii=False)
