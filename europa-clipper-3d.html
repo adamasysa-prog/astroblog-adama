@@ -251,11 +251,21 @@ header > * { pointer-events: auto; }
   background: #647d9f;
 }
 
-.milestone.done::before { background: var(--green); }
+.milestone.done::before {
+  background: var(--green);
+}
 
 .milestone.current::before {
   background: var(--cyan);
   box-shadow: 0 0 13px var(--cyan);
+}
+
+.milestone.done strong {
+  color: var(--green);
+}
+
+.milestone.current strong {
+  color: var(--cyan);
 }
 
 .milestone time {
@@ -531,24 +541,15 @@ const planetInfo = {
   }
 };
 
-// Okresy obrotu wokół własnej osi w godzinach.
 const rotationPeriodsHours = {
   Earth: 23.934,
   Mars: 24.623,
   Jupiter: 9.925
 };
 
-// Wizualne przyspieszenie obrotów i obiegu Europy.
-// 300 sekund symulacji na 1 sekundę zegara.
 const VISUAL_TIME_SCALE = 300;
-
-// Okres obiegu Europy w dniach.
 const EUROPA_PERIOD_DAYS = 3.551181;
-
-// Odległość Europy od Jowisza w kilometrach.
 const EUROPA_DISTANCE_KM = 671100;
-
-// Promień orbity w scenie jest celowo powiększony.
 const EUROPA_ORBIT_VISUAL = 13.5;
 
 // ======================================================
@@ -635,7 +636,6 @@ function makePlanetTexture(kind) {
       y += h;
     }
 
-    // Wielka Czerwona Plama — stylizowany detal.
     ctx.fillStyle = "#a95138";
     ctx.beginPath();
     ctx.ellipse(690, 300, 75, 30, -.12, 0, Math.PI * 2);
@@ -691,7 +691,6 @@ function makeEuropaTexture() {
   ctx.fillStyle = "#c8c8c1";
   ctx.fillRect(0, 0, 1024, 512);
 
-  // Delikatne zróżnicowanie lodu.
   for (let i = 0; i < 2500; i++) {
     ctx.fillStyle = `rgba(255,255,255,${Math.random() * .17})`;
     ctx.beginPath();
@@ -705,7 +704,6 @@ function makeEuropaTexture() {
     ctx.fill();
   }
 
-  // Charakterystyczne ciemniejsze linie na lodzie.
   for (let i = 0; i < 100; i++) {
     const x = Math.random() * 1024;
     const y = Math.random() * 512;
@@ -972,7 +970,6 @@ const europaOrbitLine = new THREE.LineLoop(
 
 jupiter.add(europaOrbitLine);
 
-// Grupa obracająca Europę wokół Jowisza.
 europaOrbitPivot = new THREE.Group();
 jupiter.add(europaOrbitPivot);
 
@@ -1073,7 +1070,6 @@ function createSpacecraft() {
     label: "Europa Clipper"
   };
 
-  // Znacznie mniejszy model sondy.
   group.scale.setScalar(.23);
 
   scene.add(group);
@@ -1156,7 +1152,7 @@ function clearMessage() {
 }
 
 // ======================================================
-// OŚ CZASU MISJI
+// OŚ CZASU MISJI — POPRAWIONA
 // ======================================================
 
 function updateMissionTimeline() {
@@ -1178,7 +1174,7 @@ function updateMissionTimeline() {
     {
       date: "2026-12-03T00:00:00Z",
       label: "Asysta grawitacyjna Ziemi",
-      detail: "Przelot wspomagający.",
+      detail: "Przelot wspomagający — etap zakończony.",
       time: "3 grudnia 2026"
     },
     {
@@ -1195,20 +1191,24 @@ function updateMissionTimeline() {
     }
   ];
 
-  let currentIndex = -1;
-
-  for (let i = 0; i < events.length; i++) {
-    if (now >= new Date(events[i].date)) currentIndex = i;
-  }
-
   const stages = [
     ["Przed startem", "Misja nie rozpoczęła się."],
     ["Podróż po starcie", "Europa Clipper rozpoczęła podróż do Jowisza."],
     ["Po asyście Marsa", "Zakończyła się asysta grawitacyjna Marsa."],
-    ["Lot do Jowisza", "Zakończyła się asysta grawitacyjna Ziemi."],
+    ["Lot do Jowisza", "Asysta grawitacyjna Ziemi została zakończona. Sonda kontynuuje podróż do Jowisza."],
     ["W systemie Jowisza", "Według planu sonda dotarła do Jowisza."],
     ["Przeloty badawcze", "Planowane bliskie przeloty obok Europy."]
   ];
+
+  let currentIndex = -1;
+
+  for (let i = 0; i < events.length; i++) {
+    const eventDate = new Date(events[i].date);
+
+    if (now.getTime() >= eventDate.getTime()) {
+      currentIndex = i;
+    }
+  }
 
   const stage = stages[currentIndex + 1];
 
@@ -1217,7 +1217,8 @@ function updateMissionTimeline() {
 
   document.querySelector("#timeline").innerHTML =
     events.map((event, i) => {
-      const done = now >= new Date(event.date);
+      const eventDate = new Date(event.date);
+      const done = now.getTime() >= eventDate.getTime();
       const current = i === currentIndex;
 
       return `
@@ -1225,6 +1226,8 @@ function updateMissionTimeline() {
           <time>${event.time}</time>
           <strong>${event.label}</strong>
           <small>${event.detail}</small>
+          ${done ? '<small style="color:#70e6b1">✓ ETAP ZAKOŃCZONY</small>' : ''}
+          ${current ? '<small style="color:#62ddff">● AKTUALNY ETAP</small>' : ''}
         </div>`;
     }).join("");
 }
@@ -1469,8 +1472,6 @@ function animate() {
   const delta = Math.min(clock.getDelta(), .05);
   const visualSeconds = delta * VISUAL_TIME_SCALE;
 
-  // Aktualizacja położenia na podstawie wektorów
-  // prędkości z NASA/JPL Horizons.
   if (currentEphemeris) {
     const days = getDaysSinceUpdate(currentEphemeris);
 
@@ -1502,13 +1503,11 @@ function animate() {
     }
   }
 
-  // Obrót Słońca.
   sun.rotation.y +=
     visualSeconds * Math.PI * 2 / (25 * 86400);
 
   sunGlow.material.rotation += delta * .012;
 
-  // Obrót planet wokół własnych osi.
   for (const [name, mesh] of planetObjects) {
     const period = rotationPeriodsHours[name];
 
@@ -1518,15 +1517,12 @@ function animate() {
     }
   }
 
-  // Obieg Europy wokół Jowisza.
   europaOrbitPivot.rotation.y +=
     visualSeconds * Math.PI * 2 /
     (EUROPA_PERIOD_DAYS * 86400);
 
-  // Europa obraca się synchronicznie.
   europa.rotation.y = -europaOrbitPivot.rotation.y;
 
-  // Powolny obrót modelu sondy.
   if (spacecraftObject.visible) {
     spacecraftObject.rotation.y += delta * .25;
   }
