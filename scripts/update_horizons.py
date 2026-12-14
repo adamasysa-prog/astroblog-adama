@@ -10,14 +10,14 @@ from pathlib import Path
 
 API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 
-# Tylko te trzy planety
+# Planety widoczne na symulacji
 PLANETS = {
     "earth": "399",
     "mars": "499",
     "jupiter": "599",
 }
 
-# Europa Clipper
+# Identyfikator Europa Clipper – wymaga potwierdzenia w Horizons
 SPACECRAFT_ID = "-159"
 
 
@@ -50,13 +50,13 @@ def get_horizons_data(object_id, start_time, stop_time):
         payload = json.loads(response.read().decode("utf-8"))
 
     if "error" in payload:
-        raise RuntimeError(payload["error"])
+        raise RuntimeError(str(payload["error"]))
 
     result = payload.get("result", "")
 
     if "$$SOE" not in result or "$$EOE" not in result:
         raise RuntimeError(
-            f"Brak danych wektorowych dla obiektu {object_id}. "
+            f"Brak danych dla obiektu {object_id}. "
             f"Odpowiedź NASA: {result[:500]}"
         )
 
@@ -65,9 +65,6 @@ def get_horizons_data(object_id, start_time, stop_time):
     for row in csv.reader(io.StringIO(data_section)):
         values = [value.strip() for value in row]
 
-        # Wiersz zawiera datę oraz 6 wartości: XYZ i VX,VY,VZ.
-        # Poprzedni kod wymagał 8 kolumn, przez co odrzucał
-        # poprawne wiersze mające 7 kolumn.
         if len(values) < 7:
             continue
 
@@ -87,7 +84,7 @@ def get_horizons_data(object_id, start_time, stop_time):
 
     raise RuntimeError(
         f"Nie udało się odczytać wektorów obiektu {object_id}. "
-        fFragment odpowiedzi: {data_section[:500]}"
+        f"Fragment odpowiedzi: {data_section[:500]}"
     )
 
 
