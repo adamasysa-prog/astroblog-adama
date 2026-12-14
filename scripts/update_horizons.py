@@ -10,14 +10,15 @@ from pathlib import Path
 
 API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 
-# Planety widoczne na symulacji
+# Planety potrzebne do symulacji
 PLANETS = {
     "earth": "399",
     "mars": "499",
     "jupiter": "599",
 }
 
-# Identyfikator Europa Clipper – wymaga potwierdzenia w Horizons
+# Identyfikator Europa Clipper.
+# Musi zostać potwierdzony przez NASA Horizons.
 SPACECRAFT_ID = "-159"
 
 
@@ -43,11 +44,15 @@ def get_horizons_data(object_id, start_time, stop_time):
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "AstroblogAdama/1.0"}
+        headers={
+            "User-Agent": "AstroblogAdama/1.0"
+        }
     )
 
     with urllib.request.urlopen(request, timeout=60) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+        payload = json.loads(
+            response.read().decode("utf-8")
+        )
 
     if "error" in payload:
         raise RuntimeError(str(payload["error"]))
@@ -56,20 +61,35 @@ def get_horizons_data(object_id, start_time, stop_time):
 
     if "$$SOE" not in result or "$$EOE" not in result:
         raise RuntimeError(
-            f"Brak danych dla obiektu {object_id}. "
-            f"Odpowiedź NASA: {result[:500]}"
+            f"NASA nie zwróciła danych dla obiektu {object_id}. "
+            f"Odpowiedź: {result[:500]}"
         )
 
-    data_section = result.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
+    data_section = result.split(
+        "$$SOE", 1
+    )[1].split(
+        "$$EOE", 1
+    )[0]
 
-    for row in csv.reader(io.StringIO(data_section)):
+    reader = csv.reader(io.StringIO(data_section))
+
+    for row in reader:
         values = [value.strip() for value in row]
 
-        if len(values) < 7:
+        # Usuwamy puste pola na końcu wiersza CSV.
+        while values and values[-1] == "":
+            values.pop()
+
+        # Dwa pierwsze pola to data Julian i data tekstowa.
+        # Następne sześć to XYZ oraz VX,VY,VZ.
+        if len(values) < 8:
             continue
 
         try:
-            numbers = [float(value) for value in values[-6:]]
+            numbers = [
+                float(value)
+                for value in values[-6:]
+            ]
         except ValueError:
             continue
 
@@ -89,7 +109,11 @@ def get_horizons_data(object_id, start_time, stop_time):
 
 
 def main():
-    now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    now = datetime.now(timezone.utc).replace(
+        second=0,
+        microsecond=0
+    )
+
     tomorrow = now + timedelta(days=1)
 
     start_time = now.strftime("%Y-%m-%d %H:%M")
@@ -100,6 +124,7 @@ def main():
 
     planets_data = {}
 
+    # Pobieranie Ziemi, Marsa i Jowisza
     for name, object_id in PLANETS.items():
         print(f"Pobieram: {name}")
 
@@ -111,6 +136,7 @@ def main():
 
         print(f"OK: {name}")
 
+    # Pobieranie sondy Europa Clipper
     print("Pobieram: Europa Clipper")
 
     spacecraft_data = get_horizons_data(
@@ -132,12 +158,22 @@ def main():
         "spacecraft": spacecraft_data,
     }
 
+    # Zapis pliku w głównym folderze repozytorium
     output_path = (
-        Path(__file__).resolve().parent.parent / "dane-planety.json"
+        Path(__file__).resolve().parent.parent
+        / "dane-planety.json"
     )
 
-    with output_path.open("w", encoding="utf-8") as file:
-        json.dump(output, file, indent=2, ensure_ascii=False)
+    with output_path.open(
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            output,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
 
     print("Gotowe!")
     print("Zapisano:", output_path)
