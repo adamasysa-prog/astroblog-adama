@@ -1,0 +1,27 @@
+
+{
+  "updated_utc": "2026-12-14T00:00:00Z",
+  "source": "DANE DEMONSTRACYJNE - nie są aktualnymi danymi NASA",
+  "reference_plane": "ECLIPTIC",
+  "center": "Sun",
+  "position_unit": "AU",
+  "velocity_unit": "AU/day",
+  "planets": {
+    "mercury": {"x": 0.39, "y": 0, "z": 0, "vx": 0, "vy": 0.03, "vz": 0},
+    "venus": {"x": 0.72, "y": 0, "z": 0, "vx": 0, "vy": 0.02, "vz": 0},
+    "earth": {"x": 1.00, "y": 0, "z": 0, "vx": 0, "vy": 0.017, "vz": 0},
+    "mars": {"x": 1.52, "y": 0, "z": 0, "vx": 0, "vy": 0.013, "vz": 0},
+    "jupiter": {"x": 5.20, "y": 0, "z": 0, "vx": 0, "vy": 0.007, "vz": 0},
+    "saturn": {"x": 9.58, "y": 0, "z": 0, "vx": 0, "vy": 0.005, "vz": 0},
+    "uranus": {"x": 19.2, "y": 0, "z": 0, "vx": 0, "vy": 0.003, "vz": 0},
+    "neptune": {"x": 30.05, "y": 0, "z": 0, "vx": 0, "vy": 0.002, "vz": 0}
+  },
+  "spacecraft": {
+    "x": 5.0,
+    "y": 0.5,
+    "z": 0.1,
+    "vx": 0,
+    "vy": 0.005,
+    "vz": 0
+  }
+}
