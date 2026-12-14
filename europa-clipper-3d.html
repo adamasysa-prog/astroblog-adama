@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -7,12 +6,22 @@
 <title>Europa Clipper — Solar System Mission Tracker</title>
 <meta name="theme-color" content="#050914">
 
+<!-- Poprawne importowanie Three.js -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
 <style>
 :root {
   color-scheme: dark;
   --bg: #050914;
-  --panel: rgba(10, 19, 37, .88);
-  --line: rgba(133, 177, 235, .17);
+  --panel: rgba(10,19,37,.9);
+  --line: rgba(133,177,235,.17);
   --muted: #91a5c4;
   --cyan: #54d9ff;
   --green: #70e6b1;
@@ -25,14 +34,14 @@ html, body {
   overflow: hidden;
   background: var(--bg);
   color: #eef6ff;
-  font-family: Inter, ui-sans-serif, system-ui, Arial, sans-serif;
+  font-family: Inter, system-ui, Arial, sans-serif;
 }
 #space {
   position: fixed;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
   outline: none;
 }
 .vignette {
@@ -58,11 +67,7 @@ header {
   pointer-events: none;
 }
 header > * { pointer-events: auto; }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.brand { display: flex; align-items: center; gap: 12px; }
 .brand-icon {
   width: 42px;
   height: 42px;
@@ -301,6 +306,7 @@ button:focus-visible {
   line-height: 1.5;
 }
 #selectionName { color: var(--cyan); }
+
 @media (max-width: 650px) {
   header { padding: 12px 14px; min-height: 65px; }
   .brand h1 { font-size: 12px; }
@@ -381,38 +387,7 @@ button:focus-visible {
   <div class="separator"></div>
 
   <h3 class="section-title">Etapy misji</h3>
-  <div class="timeline" id="timeline">
-    <div class="milestone done">
-      <time>14 października 2024</time>
-      <strong>Start misji</strong>
-      <small>Wylot z Ziemi.</small>
-    </div>
-    <div class="milestone done">
-      <time>1 marca 2025</time>
-      <strong>Asysta grawitacyjna Marsa</strong>
-      <small>Zmiana trajektorii lotu.</small>
-    </div>
-    <div class="milestone">
-      <time>3 grudnia 2026</time>
-      <strong>Asysta grawitacyjna Ziemi</strong>
-      <small>Drugi przelot wspomagający.</small>
-    </div>
-    <div class="milestone">
-      <time>Kwiecień 2030</time>
-      <strong>Dotarcie do Jowisza</strong>
-      <small>Wejście na orbitę Jowisza.</small>
-    </div>
-    <div class="milestone">
-      <time>Wiosna 2031</time>
-      <strong>Pierwszy przelot obok Europy</strong>
-      <small>Rozpoczęcie badań księżyca.</small>
-    </div>
-    <div class="milestone">
-      <time>Maj 2031</time>
-      <strong>Pierwsza kampania naukowa</strong>
-      <small>Rozpoczęcie regularnych przelotów.</small>
-    </div>
-  </div>
+  <div class="timeline" id="timeline"></div>
 
   <div class="separator"></div>
   <h3 class="section-title">Wybrany obiekt</h3>
@@ -422,9 +397,9 @@ button:focus-visible {
   </div>
 
   <div class="separator"></div>
-  <div id="lastUpdate">Ostatnia aktualizacja: oczekiwanie na dane NASA...</div>
+  <div id="lastUpdate">Oczekiwanie na dane...</div>
   <p class="footer-note">
-    Pozycje planet i sondy: NASA/JPL Horizons.
+    Źródło i aktualność pozycji są podane w informacji o danych powyżej.
     Rozmiary obiektów są powiększone dla czytelności.
     Orbity są poglądowe.
   </p>
@@ -440,8 +415,8 @@ button:focus-visible {
 </div>
 
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const canvas = document.querySelector("#space");
 const scene = new THREE.Scene();
@@ -476,15 +451,12 @@ const sunLight = new THREE.PointLight(0xffffff, 2500, 0, 1.4);
 sunLight.position.set(0, 0, 0);
 scene.add(sunLight);
 
-const hemisphere = new THREE.HemisphereLight(0x9abaff, 0x080b18, 0.65);
-scene.add(hemisphere);
+scene.add(new THREE.HemisphereLight(0x9abaff, 0x080b18, 0.65));
 
 const AU_SCALE = 7.5;
 const planetObjects = new Map();
 const selectable = [];
 let spacecraftObject = null;
-let ephemeris = null;
-let selectedObject = null;
 
 const planetInfo = {
   Mercury: { pl: "Merkury", radius: .55, color: 0xaaa49c, orbit: .387 },
@@ -560,20 +532,22 @@ function makeLabel(text, color = "#d9efff") {
 function makeOrbit(radiusAU) {
   const points = [];
   const radius = radiusAU * AU_SCALE;
+
   for (let i = 0; i <= 256; i++) {
     const a = i / 256 * Math.PI * 2;
     points.push(new THREE.Vector3(
       Math.cos(a) * radius, 0, Math.sin(a) * radius
     ));
   }
+
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
   const material = new THREE.LineBasicMaterial({
     color: 0x426185,
     transparent: true,
     opacity: .27
   });
-  const line = new THREE.Line(geometry, material);
-  scene.add(line);
+
+  scene.add(new THREE.Line(geometry, material));
 }
 
 for (const [name, info] of Object.entries(planetInfo)) {
@@ -640,6 +614,7 @@ function glowTexture() {
   ctx.fillRect(0,0,256,256);
   return new THREE.CanvasTexture(c);
 }
+
 const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({
   map: glowTexture(),
   transparent: true,
@@ -654,21 +629,26 @@ scene.add(sunGlow);
   const count = 6500;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
+
   for (let i = 0; i < count; i++) {
     const r = 500 + Math.random() * 1400;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
+
     positions[i*3] = r * Math.sin(phi) * Math.cos(theta);
     positions[i*3+1] = r * Math.cos(phi);
     positions[i*3+2] = r * Math.sin(phi) * Math.sin(theta);
+
     const tint = .65 + Math.random() * .35;
     colors[i*3] = tint * .75;
     colors[i*3+1] = tint * .86;
     colors[i*3+2] = tint;
   }
+
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions,3));
   geometry.setAttribute("color", new THREE.BufferAttribute(colors,3));
+
   const stars = new THREE.Points(geometry, new THREE.PointsMaterial({
     size: 1.25,
     vertexColors: true,
@@ -679,7 +659,7 @@ scene.add(sunGlow);
   scene.add(stars);
 }
 
-// Sonda — specjalny znacznik, celowo większy dla czytelności.
+// Model sondy
 function createSpacecraft() {
   const group = new THREE.Group();
   group.name = "Europa Clipper";
@@ -732,6 +712,7 @@ function createSpacecraft() {
     );
     panel.position.x = side * 2.65;
     group.add(panel);
+
     for (let i = 0; i < 5; i++) {
       const stripe = new THREE.Mesh(
         new THREE.BoxGeometry(.035, .14, 1.05),
@@ -752,22 +733,26 @@ function createSpacecraft() {
     key: "Europa Clipper",
     label: "Europa Clipper"
   };
+
   scene.add(group);
   selectable.push(group);
   return group;
 }
+
 spacecraftObject = createSpacecraft();
 
-// Cienka linia łącząca sondę z aktualnie wybraną pozycją — nie jest trajektorią.
+// Linia pokazująca położenie sondy względem Słońca
 const markerLine = new THREE.Line(
   new THREE.BufferGeometry(),
-  new THREE.LineBasicMaterial({ color: 0x4ddfff, transparent: true, opacity: .45 })
+  new THREE.LineBasicMaterial({
+    color: 0x4ddfff,
+    transparent: true,
+    opacity: .45
+  })
 );
 scene.add(markerLine);
 
 function vectorFromData(p) {
-  // JPL: x,y,z w płaszczyźnie ekliptyki.
-  // Three.js: y jest osią pionową.
   return new THREE.Vector3(
     Number(p.x) * AU_SCALE,
     Number(p.z) * AU_SCALE,
@@ -780,17 +765,14 @@ function distance(a, b) {
     (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2
   );
 }
+
 function fmtAU(value) {
   if (!Number.isFinite(value)) return "—";
   return value.toFixed(3) + " AU";
 }
-function fmtKm(valueAU) {
-  return (valueAU * 149597870.7).toLocaleString("pl-PL", {
-    maximumFractionDigits: 0
-  }) + " km";
-}
+
 function fmtSpeed(v) {
-  if (!v) return "—";
+  if (!v || !Number.isFinite(Number(v.vx))) return "—";
   const speed = Math.hypot(v.vx, v.vy, v.vz) * 149597870.7 / 86400;
   return speed.toFixed(2) + " km/s";
 }
@@ -800,12 +782,15 @@ function showMessage(message) {
   el.textContent = message;
   el.classList.add("visible");
 }
+
 function clearMessage() {
   document.querySelector("#dataMessage").classList.remove("visible");
 }
 
+// Harmonogram misji
 function updateMissionTimeline() {
   const now = new Date();
+
   const events = [
     {
       date: "2024-10-14T00:00:00Z",
@@ -828,7 +813,7 @@ function updateMissionTimeline() {
     {
       date: "2030-04-01T00:00:00Z",
       label: "Dotarcie do Jowisza",
-      detail: "Planowane wejście na orbitę Jowisza.",
+      detail: "Planowane wejście do systemu Jowisza.",
       time: "Kwiecień 2030"
     },
     {
@@ -846,6 +831,7 @@ function updateMissionTimeline() {
   ];
 
   let currentIndex = -1;
+
   for (let i = 0; i < events.length; i++) {
     if (now >= new Date(events[i].date)) currentIndex = i;
   }
@@ -864,7 +850,7 @@ function updateMissionTimeline() {
     description = "Przelot obok Marsa zmienił trajektorię sondy.";
   } else if (currentIndex === 2) {
     stage = "Po asyście Ziemi — lot do Jowisza";
-    description = "Przelot obok Ziemi 3 grudnia 2026 r. zapewnił dodatkową energię do dalszej podróży.";
+    description = "Według harmonogramu zakończyła się asysta grawitacyjna Ziemi.";
   } else if (currentIndex === 3) {
     stage = "W systemie Jowisza";
     description = "Według harmonogramu sonda powinna już dotrzeć do Jowisza.";
@@ -882,6 +868,7 @@ function updateMissionTimeline() {
   document.querySelector("#timeline").innerHTML = events.map((e, i) => {
     const done = now >= new Date(e.date);
     const current = i === currentIndex;
+
     return `
       <div class="milestone ${done ? "done" : ""} ${current ? "current" : ""}">
         <time>${e.time}</time>
@@ -890,33 +877,37 @@ function updateMissionTimeline() {
       </div>`;
   }).join("");
 }
+
 updateMissionTimeline();
 
 function updateSelectedPanel(object) {
-  selectedObject = object;
-  const nameEl = document.querySelector("#selectionName");
-  const infoEl = document.querySelector("#selectionInfo");
   if (!object) return;
 
   const meta = object.userData || {};
-  nameEl.textContent = meta.label || object.name || "Obiekt";
+  document.querySelector("#selectionName").textContent =
+    meta.label || object.name || "Obiekt";
 
   if (meta.type === "spacecraft") {
-    infoEl.textContent = "Sonda NASA Europa Clipper. Jej pozycja jest pobierana z NASA/JPL Horizons.";
+    document.querySelector("#selectionInfo").textContent =
+      "Model sondy Europa Clipper. Źródło i aktualność jej pozycji zależą od wczytanego pliku danych.";
   } else if (meta.type === "planet") {
-    infoEl.textContent = "Planeta Układu Słonecznego. Pozycja z danych efemerydalnych NASA/JPL Horizons.";
+    document.querySelector("#selectionInfo").textContent =
+      "Planeta Układu Słonecznego. Pozycja pochodzi z aktualnie wczytanego pliku danych.";
   } else {
-    infoEl.textContent = "Gwiazda centralna Układu Słonecznego.";
+    document.querySelector("#selectionInfo").textContent =
+      "Gwiazda centralna Układu Słonecznego.";
   }
 }
 
+// Wczytywanie danych z lokalnego pliku JSON
 function updateFromEphemeris(data) {
-  ephemeris = data;
-
   if (data.planets) {
     for (const [name, p] of Object.entries(data.planets)) {
-      const mesh = planetObjects.get(name);
+      const planetKey = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+      const mesh = planetObjects.get(planetKey);
+
       if (!mesh || !p) continue;
+
       mesh.position.copy(vectorFromData(p));
       mesh.visible = true;
     }
@@ -924,11 +915,12 @@ function updateFromEphemeris(data) {
 
   if (data.spacecraft) {
     const p = data.spacecraft;
+
     spacecraftObject.position.copy(vectorFromData(p));
     spacecraftObject.visible = true;
 
     const sunAU = Math.hypot(p.x, p.y, p.z);
-    const earth = data.planets?.Earth;
+    const earth = data.planets?.earth || data.planets?.Earth;
     const earthAU = earth ? distance(p, earth) : NaN;
 
     document.querySelector("#sunDistance").textContent = fmtAU(sunAU);
@@ -936,7 +928,7 @@ function updateFromEphemeris(data) {
     document.querySelector("#speed").textContent = fmtSpeed(p);
 
     document.querySelector("#spacecraftPosition").textContent =
-      `${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)} AU`;
+      `${Number(p.x).toFixed(2)}, ${Number(p.y).toFixed(2)}, ${Number(p.z).toFixed(2)} AU`;
 
     markerLine.geometry.dispose();
     markerLine.geometry = new THREE.BufferGeometry().setFromPoints([
@@ -947,17 +939,21 @@ function updateFromEphemeris(data) {
   } else {
     spacecraftObject.visible = false;
     markerLine.visible = false;
+
     document.querySelector("#sunDistance").textContent = "Brak danych";
     document.querySelector("#earthDistance").textContent = "Brak danych";
     document.querySelector("#speed").textContent = "Brak danych";
     document.querySelector("#spacecraftPosition").textContent = "Brak danych";
+
     showMessage(
       data.spacecraft_error ||
-      "NASA/JPL nie zwróciło pozycji sondy. Nie pokazujemy zastępczej, zmyślonej lokalizacji."
+      "W pliku danych nie ma pozycji sondy. Nie pokazujemy zastępczej lokalizacji."
     );
   }
 
-  if (data.spacecraft && data.planets?.Earth) clearMessage();
+  if (data.spacecraft && (data.planets?.earth || data.planets?.Earth)) {
+    clearMessage();
+  }
 
   const stamp = data.updated_utc
     ? new Date(data.updated_utc).toLocaleString("pl-PL", {
@@ -967,83 +963,121 @@ function updateFromEphemeris(data) {
       })
     : "nieznana";
 
+  const source = data.source || "Źródło danych nieopisane";
+
   document.querySelector("#lastUpdate").textContent =
-    `Dane pobrano: ${stamp} (czas polski).`;
+    `Dane pobrano: ${stamp} (czas polski). Źródło: ${source}`;
 
   const planetCount = Object.keys(data.planets || {}).length;
-  document.querySelector("#connectionStatus").textContent =
-    data.spacecraft && planetCount === 8
-      ? "Dane NASA/JPL załadowane"
-      : `Częściowe dane: ${planetCount}/8 planet`;
+  const isDemo = /demonstracyjn|demo|test/i.test(source);
+
+  document.querySelector("#connectionStatus").textContent = isDemo
+    ? "Dane demonstracyjne — nie NASA"
+    : (data.spacecraft && planetCount === 8
+      ? "Dane z pliku załadowane"
+      : `Częściowe dane: ${planetCount}/8 planet`);
 }
 
 async function loadData() {
   const status = document.querySelector("#connectionStatus");
   status.textContent = "Pobieranie danych...";
+
   try {
     const response = await fetch("./dane-planety.json?v=" + Date.now(), {
       cache: "no-store"
     });
+
     if (!response.ok) {
-      throw new Error("Nie znaleziono dane-planety.json. Uruchom GitHub Actions.");
+      throw new Error("Nie znaleziono dane-planety.json. Sprawdź plik w repozytorium.");
     }
+
     const data = await response.json();
+
     if (!data.planets || typeof data.planets !== "object") {
       throw new Error("Plik danych nie zawiera tabeli planet.");
     }
+
     updateFromEphemeris(data);
+
   } catch (error) {
-    status.textContent = "Brak pliku z danymi NASA";
+    status.textContent = "Błąd wczytywania danych";
     showMessage(error.message);
+
     document.querySelector("#lastUpdate").textContent =
-      "Oczekiwanie na pierwsze pobranie danych przez GitHub Actions.";
+      "Nie udało się wczytać dane-planety.json.";
   }
 }
 
+// Wybieranie planet i sondy kliknięciem
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
 canvas.addEventListener("pointerdown", (event) => {
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
   raycaster.setFromCamera(pointer, camera);
 
   const hits = raycaster.intersectObjects(selectable, true);
   if (!hits.length) return;
 
   let obj = hits[0].object;
-  while (obj && !obj.userData?.type) obj = obj.parent;
+
+  while (obj && !obj.userData?.type) {
+    obj = obj.parent;
+  }
+
   if (obj) updateSelectedPanel(obj);
 });
 
+// Przybliżanie wybranego obiektu
 function focusObject(object, distance = 25) {
   if (!object || !object.visible) return;
+
   const target = object.position.clone();
   const direction = camera.position.clone().sub(controls.target).normalize();
+
   controls.target.copy(target);
   camera.position.copy(target.clone().add(direction.multiplyScalar(distance)));
+
   controls.update();
   updateSelectedPanel(object);
 }
 
-document.querySelector("#focusSun").addEventListener("click", () => focusObject(sun, 45));
-document.querySelector("#focusEarth").addEventListener("click", () => focusObject(planetObjects.get("Earth"), 25));
-document.querySelector("#focusJupiter").addEventListener("click", () => focusObject(planetObjects.get("Jupiter"), 45));
-document.querySelector("#focusClipper").addEventListener("click", () => {
-  if (spacecraftObject.visible) focusObject(spacecraftObject, 25);
-  else showMessage("Pozycja sondy nie jest obecnie dostępna w danych NASA.");
+document.querySelector("#focusSun").addEventListener("click", () => {
+  focusObject(sun, 45);
 });
+
+document.querySelector("#focusEarth").addEventListener("click", () => {
+  focusObject(planetObjects.get("Earth"), 25);
+});
+
+document.querySelector("#focusJupiter").addEventListener("click", () => {
+  focusObject(planetObjects.get("Jupiter"), 45);
+});
+
+document.querySelector("#focusClipper").addEventListener("click", () => {
+  if (spacecraftObject.visible) {
+    focusObject(spacecraftObject, 25);
+  } else {
+    showMessage("Pozycja sondy nie jest obecnie dostępna w danych.");
+  }
+});
+
 document.querySelector("#resetCamera").addEventListener("click", () => {
   camera.position.set(0, 190, 390);
   controls.target.set(0, 0, 0);
   controls.update();
 });
+
 document.querySelector("#refreshData").addEventListener("click", loadData);
 
+// Animacja sceny
 const clock = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
+
   const t = clock.getElapsedTime();
 
   sun.rotation.y += .0008;
@@ -1055,6 +1089,7 @@ function animate() {
 
   if (spacecraftObject.visible) {
     spacecraftObject.rotation.y += .002;
+
     const pulse = 1 + Math.sin(t * 2.5) * .045;
     spacecraftObject.scale.setScalar(pulse);
   }
@@ -1062,11 +1097,14 @@ function animate() {
   controls.update();
   renderer.render(scene, camera);
 }
+
 animate();
 
+// Dopasowanie sceny do rozmiaru okna
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
+
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 });
