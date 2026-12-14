@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#030711">
 <title>Europa Clipper — Mission Control</title>
 
 <script type="importmap">
@@ -19,11 +19,11 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg: #050914;
-  --panel: rgba(8, 18, 36, .92);
-  --line: rgba(133,177,235,.2);
-  --muted: #91a5c4;
-  --cyan: #54d9ff;
+  --bg: #030711;
+  --panel: rgba(8, 17, 34, .91);
+  --line: rgba(125, 180, 230, .19);
+  --muted: #91a6c4;
+  --cyan: #62ddff;
   --green: #70e6b1;
 }
 
@@ -45,6 +45,16 @@ html, body {
   width: 100%;
   height: 100%;
   display: block;
+  outline: none;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(1,5,14,.32) 100%),
+    linear-gradient(180deg, rgba(2,7,17,.4), transparent 25%, transparent 75%, rgba(2,7,17,.5));
 }
 
 header {
@@ -52,17 +62,17 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  min-height: 75px;
-  padding: 16px 23px;
+  min-height: 76px;
+  padding: 16px 24px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  background: linear-gradient(180deg, #040a17, transparent);
+  background: linear-gradient(180deg, rgba(4,10,23,.94), transparent);
   pointer-events: none;
 }
 
-.brand, .status { pointer-events: auto; }
+header > * { pointer-events: auto; }
 
 .brand {
   display: flex;
@@ -71,11 +81,11 @@ header {
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
+  width: 43px;
+  height: 43px;
   display: grid;
   place-items: center;
-  border: 1px solid #54d9ff66;
+  border: 1px solid #62ddff66;
   border-radius: 13px;
   color: var(--cyan);
   background: #238fc01c;
@@ -108,7 +118,7 @@ header {
   position: fixed;
   top: 90px;
   right: 20px;
-  width: min(340px, calc(100vw - 30px));
+  width: min(345px, calc(100vw - 30px));
   max-height: calc(100vh - 115px);
   overflow-y: auto;
   padding: 18px;
@@ -116,7 +126,13 @@ header {
   border-radius: 18px;
   background: var(--panel);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 70px #0007;
+  box-shadow: 0 18px 70px #0008;
+}
+
+.panel::-webkit-scrollbar { width: 5px; }
+.panel::-webkit-scrollbar-thumb {
+  background: #7898bc55;
+  border-radius: 10px;
 }
 
 .eyebrow {
@@ -148,13 +164,14 @@ header {
   padding: 13px;
   border: 1px solid #54d9ff44;
   border-radius: 13px;
-  background: #1e70a025;
+  background: linear-gradient(135deg, #1e70a025, #10213c33);
 }
 
 .stage-label {
   color: var(--muted);
   font-size: 10px;
   text-transform: uppercase;
+  letter-spacing: .1em;
 }
 
 .stage strong {
@@ -235,6 +252,7 @@ header {
 }
 
 .milestone.done::before { background: var(--green); }
+
 .milestone.current::before {
   background: var(--cyan);
   box-shadow: 0 0 13px var(--cyan);
@@ -265,6 +283,8 @@ header {
   font-size: 10px;
   line-height: 1.5;
 }
+
+#selectionName { color: var(--cyan); }
 
 #dataMessage {
   display: none;
@@ -300,11 +320,18 @@ button {
   font-size: 11px;
   cursor: pointer;
   backdrop-filter: blur(12px);
+  transition: .2s ease;
 }
 
 button:hover {
   border-color: #54d9ff88;
   background: #183853;
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 @media (max-width: 650px) {
@@ -313,6 +340,7 @@ button:hover {
   .brand p { font-size: 8px; }
   .brand-icon { width: 34px; height: 34px; }
   .status { font-size: 9px; padding: 7px; }
+
   .panel {
     top: 72px;
     right: 8px;
@@ -320,31 +348,43 @@ button:hover {
     max-height: calc(100vh - 145px);
     padding: 13px;
   }
-  .controls { left: 8px; bottom: 8px; gap: 5px; }
-  button { padding: 8px; font-size: 9px; }
+
+  .controls {
+    left: 8px;
+    bottom: 8px;
+    gap: 5px;
+  }
+
+  button {
+    padding: 8px;
+    font-size: 9px;
+  }
 }
 </style>
 </head>
 
 <body>
 <canvas id="space"></canvas>
+<div class="vignette"></div>
 
 <header>
   <div class="brand">
     <div class="brand-icon">✦</div>
     <div>
       <h1>SOLAR SYSTEM // EUROPA CLIPPER</h1>
-      <p>INTERACTIVE MISSION CONTROL</p>
+      <p>NASA MISSION CONTROL SIMULATION</p>
     </div>
   </div>
-  <div class="status" id="connectionStatus">Ładowanie mapy...</div>
+  <div class="status" id="connectionStatus">
+    Ładowanie danych...
+  </div>
 </header>
 
 <aside class="panel">
   <div class="eyebrow">NASA / JPL MISSION</div>
   <h2>Europa Clipper</h2>
   <div class="subtitle">
-    Misja NASA badająca księżyc Jowisza — Europę.
+    Misja NASA badająca lodowy księżyc Jowisza — Europę.
   </div>
 
   <div class="separator"></div>
@@ -358,6 +398,7 @@ button:hover {
   <div class="separator"></div>
 
   <h3 class="section-title">Dane sondy</h3>
+
   <div class="data-grid">
     <div class="metric">
       <span>Odległość od Słońca</span>
@@ -387,18 +428,19 @@ button:hover {
   <div class="separator"></div>
 
   <h3 class="section-title">Wybrany obiekt</h3>
-  <div id="selectionName" style="color:#54d9ff">Europa Clipper</div>
+  <div id="selectionName">Europa Clipper</div>
   <div class="subtitle" id="selectionInfo">
-    Kliknij planetę lub sondę na mapie.
+    Kliknij planetę, księżyc lub sondę na mapie.
   </div>
 
   <div class="separator"></div>
+
   <div id="lastUpdate">Oczekiwanie na dane...</div>
 
   <p class="footer-note">
-    Źródło pozycji: NASA/JPL Horizons.
-    Rozmiary obiektów są powiększone dla czytelności.
-    Okręgi orbit są poglądowe.
+    Pozycje planet i sondy: NASA/JPL Horizons.
+    Orbita Europy jest modelem poglądowym z rzeczywistym okresem obiegu.
+    Rozmiary i odległości w scenie są powiększone dla czytelności.
   </p>
 </aside>
 
@@ -407,7 +449,8 @@ button:hover {
   <button id="focusEarth">⊕ Ziemia</button>
   <button id="focusMars">● Mars</button>
   <button id="focusJupiter">◉ Jowisz</button>
-  <button id="focusClipper">✦ Europa Clipper</button>
+  <button id="focusEuropa">❄ Europa</button>
+  <button id="focusClipper">✦ Sonda</button>
   <button id="resetCamera">Reset kamery</button>
   <button id="refreshData">Odśwież dane</button>
 </div>
@@ -416,19 +459,28 @@ button:hover {
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
+// ======================================================
+// USTAWIENIA SCENY
+// ======================================================
+
 const canvas = document.querySelector("#space");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x030711);
 
 const camera = new THREE.PerspectiveCamera(
-  48, window.innerWidth / window.innerHeight, 0.1, 5000
+  48,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  5000
 );
-camera.position.set(0, 190, 390);
+
+camera.position.set(0, 150, 360);
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
   antialias: true
 });
+
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -438,65 +490,160 @@ renderer.toneMappingExposure = 1.25;
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.055;
-controls.minDistance = 12;
-controls.maxDistance = 1100;
+controls.minDistance = 5;
+controls.maxDistance = 1200;
 
-scene.add(new THREE.AmbientLight(0x8799bb, 1));
+scene.add(new THREE.AmbientLight(0x8799bb, 0.9));
+scene.add(new THREE.HemisphereLight(0x9abaff, 0x080b18, 0.55));
 
 const sunLight = new THREE.PointLight(0xffffff, 2500, 0, 1.4);
 scene.add(sunLight);
 
-scene.add(new THREE.HemisphereLight(0x9abaff, 0x080b18, 0.65));
+// ======================================================
+// USTAWIENIA ASTRONOMICZNE I WIZUALNE
+// ======================================================
 
-const AU_SCALE = 45;
+const AU_SCALE = 38;
+
 const planetObjects = new Map();
 const selectable = [];
-let spacecraftObject;
-let currentData = null;
+
+let spacecraftObject = null;
+let currentEphemeris = null;
+let europaOrbitPivot = null;
+let europa = null;
 
 const planetInfo = {
   Earth: {
     pl: "Ziemia",
-    radius: 1.3,
-    color: 0x438de5,
-    orbit: 1.0
+    radius: 1.45,
+    color: 0x438de5
   },
   Mars: {
     pl: "Mars",
-    radius: 1.0,
-    color: 0xc76c4c,
-    orbit: 1.524
+    radius: 1.05,
+    color: 0xc76c4c
   },
   Jupiter: {
     pl: "Jowisz",
-    radius: 3.8,
-    color: 0xd7ae83,
-    orbit: 5.203
+    radius: 4.0,
+    color: 0xd7ae83
   }
 };
 
-function makeTexture(color, type = "planet") {
+// Okresy obrotu wokół własnej osi w godzinach.
+const rotationPeriodsHours = {
+  Earth: 23.934,
+  Mars: 24.623,
+  Jupiter: 9.925
+};
+
+// Wizualne przyspieszenie obrotów i obiegu Europy.
+// 300 sekund symulacji na 1 sekundę zegara.
+const VISUAL_TIME_SCALE = 300;
+
+// Okres obiegu Europy w dniach.
+const EUROPA_PERIOD_DAYS = 3.551181;
+
+// Odległość Europy od Jowisza w kilometrach.
+const EUROPA_DISTANCE_KM = 671100;
+
+// Promień orbity w scenie jest celowo powiększony.
+const EUROPA_ORBIT_VISUAL = 13.5;
+
+// ======================================================
+// TEKSTURY
+// ======================================================
+
+function makePlanetTexture(kind) {
   const c = document.createElement("canvas");
   c.width = 1024;
   c.height = 512;
+
   const ctx = c.getContext("2d");
 
-  ctx.fillStyle = "#" + color.toString(16).padStart(6, "0");
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  if (type === "sun") {
-    const g = ctx.createLinearGradient(0, 0, 0, 512);
-    g.addColorStop(0, "#ffed9b");
-    g.addColorStop(.5, "#ff9d28");
-    g.addColorStop(1, "#bd3d0b");
-    ctx.fillStyle = g;
+  if (kind === "Earth") {
+    ctx.fillStyle = "#164c91";
     ctx.fillRect(0, 0, 1024, 512);
-  } else {
-    for (let i = 0; i < 65; i++) {
+
+    for (let i = 0; i < 160; i++) {
+      const x = Math.random() * 1024;
       const y = Math.random() * 512;
-      ctx.fillStyle = `rgba(255,255,255,${Math.random() * .12})`;
-      ctx.fillRect(0, y, 1024, 3 + Math.random() * 12);
+
+      ctx.fillStyle = i % 3 === 0 ? "#b9a875" : "#4d985f";
+      ctx.beginPath();
+      ctx.ellipse(
+        x, y,
+        12 + Math.random() * 60,
+        5 + Math.random() * 25,
+        Math.random() * Math.PI,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
     }
+
+    for (let i = 0; i < 400; i++) {
+      ctx.fillStyle = "rgba(255,255,255,.25)";
+      ctx.fillRect(
+        Math.random() * 1024,
+        Math.random() * 512,
+        2 + Math.random() * 20,
+        1 + Math.random() * 4
+      );
+    }
+  }
+
+  if (kind === "Mars") {
+    ctx.fillStyle = "#a94e31";
+    ctx.fillRect(0, 0, 1024, 512);
+
+    for (let i = 0; i < 900; i++) {
+      ctx.fillStyle = `rgba(65,24,16,${Math.random() * .28})`;
+      ctx.beginPath();
+      ctx.ellipse(
+        Math.random() * 1024,
+        Math.random() * 512,
+        4 + Math.random() * 35,
+        2 + Math.random() * 12,
+        Math.random() * Math.PI,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+  }
+
+  if (kind === "Jupiter") {
+    const bands = [
+      "#c5a17c",
+      "#e0c3a0",
+      "#a8795c",
+      "#e9d1ae",
+      "#b98767",
+      "#d9b795",
+      "#8e634d",
+      "#e2c6a5"
+    ];
+
+    let y = 0;
+
+    while (y < 512) {
+      const h = 12 + Math.random() * 35;
+      ctx.fillStyle = bands[Math.floor(Math.random() * bands.length)];
+      ctx.fillRect(0, y, 1024, h);
+      y += h;
+    }
+
+    // Wielka Czerwona Plama — stylizowany detal.
+    ctx.fillStyle = "#a95138";
+    ctx.beginPath();
+    ctx.ellipse(690, 300, 75, 30, -.12, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#d18c6a";
+    ctx.lineWidth = 5;
+    ctx.stroke();
   }
 
   const texture = new THREE.CanvasTexture(c);
@@ -504,12 +651,97 @@ function makeTexture(color, type = "planet") {
   return texture;
 }
 
+function makeSunTexture() {
+  const c = document.createElement("canvas");
+  c.width = 1024;
+  c.height = 512;
+
+  const ctx = c.getContext("2d");
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 512);
+  gradient.addColorStop(0, "#ffe8a0");
+  gradient.addColorStop(.5, "#ff9d28");
+  gradient.addColorStop(1, "#c7470c");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  for (let i = 0; i < 800; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${Math.random() * .1})`;
+    ctx.fillRect(
+      Math.random() * 1024,
+      Math.random() * 512,
+      3 + Math.random() * 12,
+      2 + Math.random() * 7
+    );
+  }
+
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeEuropaTexture() {
+  const c = document.createElement("canvas");
+  c.width = 1024;
+  c.height = 512;
+
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#c8c8c1";
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Delikatne zróżnicowanie lodu.
+  for (let i = 0; i < 2500; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${Math.random() * .17})`;
+    ctx.beginPath();
+    ctx.arc(
+      Math.random() * 1024,
+      Math.random() * 512,
+      1 + Math.random() * 4,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+  }
+
+  // Charakterystyczne ciemniejsze linie na lodzie.
+  for (let i = 0; i < 100; i++) {
+    const x = Math.random() * 1024;
+    const y = Math.random() * 512;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+
+    let px = x;
+    let py = y;
+
+    for (let j = 0; j < 8; j++) {
+      px += (Math.random() - .5) * 55;
+      py += (Math.random() - .5) * 35;
+      ctx.lineTo(px, py);
+    }
+
+    ctx.strokeStyle = `rgba(105,65,58,${.15 + Math.random() * .3})`;
+    ctx.lineWidth = 1 + Math.random() * 2;
+    ctx.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+// ======================================================
+// PODPISY
+// ======================================================
+
 function makeLabel(text, color = "#d9efff") {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 128;
-  const ctx = c.getContext("2d");
 
+  const ctx = c.getContext("2d");
   ctx.font = "bold 38px Arial";
   ctx.textAlign = "center";
   ctx.fillStyle = color;
@@ -518,6 +750,7 @@ function makeLabel(text, color = "#d9efff") {
   ctx.fillText(text, 256, 76);
 
   const texture = new THREE.CanvasTexture(c);
+
   const sprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: texture,
@@ -525,44 +758,57 @@ function makeLabel(text, color = "#d9efff") {
       depthWrite: false
     })
   );
-  sprite.scale.set(15, 3.75, 1);
+
+  sprite.scale.set(14, 3.5, 1);
   return sprite;
 }
+
+// ======================================================
+// ORBITY PLANET
+// ======================================================
 
 function makeOrbit(radiusAU) {
   const points = [];
   const radius = radiusAU * AU_SCALE;
 
   for (let i = 0; i <= 256; i++) {
-    const a = i / 256 * Math.PI * 2;
+    const angle = i / 256 * Math.PI * 2;
+
     points.push(new THREE.Vector3(
-      Math.cos(a) * radius,
+      Math.cos(angle) * radius,
       0,
-      Math.sin(a) * radius
+      Math.sin(angle) * radius
     ));
   }
 
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
-  const material = new THREE.LineBasicMaterial({
-    color: 0x426185,
-    transparent: true,
-    opacity: .27
-  });
 
-  scene.add(new THREE.Line(geometry, material));
+  const line = new THREE.LineLoop(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color: 0x496a92,
+      transparent: true,
+      opacity: .25
+    })
+  );
+
+  scene.add(line);
 }
 
-// Tworzymy tylko Ziemię, Marsa i Jowisza.
+// ======================================================
+// PLANETY
+// ======================================================
+
 for (const [name, info] of Object.entries(planetInfo)) {
-  makeOrbit(info.orbit);
+  const material = new THREE.MeshStandardMaterial({
+    map: makePlanetTexture(name),
+    roughness: .88,
+    metalness: .02
+  });
 
   const mesh = new THREE.Mesh(
-    new THREE.SphereGeometry(info.radius, 48, 36),
-    new THREE.MeshStandardMaterial({
-      map: makeTexture(info.color),
-      roughness: .88,
-      metalness: .02
-    })
+    new THREE.SphereGeometry(info.radius, 64, 48),
+    material
   );
 
   mesh.name = name;
@@ -578,36 +824,50 @@ for (const [name, info] of Object.entries(planetInfo)) {
   label.position.y = info.radius + 3;
   mesh.add(label);
 
+  if (name === "Earth") makeOrbit(1.0);
+  if (name === "Mars") makeOrbit(1.524);
+  if (name === "Jupiter") makeOrbit(5.203);
+
   planetObjects.set(name, mesh);
   selectable.push(mesh);
 }
 
-// Słońce
+// ======================================================
+// SŁOŃCE I POŚWIATA
+// ======================================================
+
 const sun = new THREE.Mesh(
   new THREE.SphereGeometry(7, 64, 48),
   new THREE.MeshBasicMaterial({
-    map: makeTexture(0xff9a22, "sun")
+    map: makeSunTexture()
   })
 );
+
 sun.name = "Sun";
 sun.userData = {
   type: "sun",
   label: "Słońce"
 };
+
 scene.add(sun);
 selectable.push(sun);
+
 sun.add(makeLabel("SŁOŃCE", "#ffd98a"));
 
-// Poświata Słońca
 const glowCanvas = document.createElement("canvas");
-glowCanvas.width = glowCanvas.height = 256;
+glowCanvas.width = 256;
+glowCanvas.height = 256;
+
 const glowContext = glowCanvas.getContext("2d");
 const glowGradient = glowContext.createRadialGradient(
-  128, 128, 5, 128, 128, 128
+  128, 128, 5,
+  128, 128, 128
 );
+
 glowGradient.addColorStop(0, "rgba(255,220,130,.75)");
 glowGradient.addColorStop(.25, "rgba(255,155,50,.25)");
 glowGradient.addColorStop(1, "rgba(255,120,20,0)");
+
 glowContext.fillStyle = glowGradient;
 glowContext.fillRect(0, 0, 256, 256);
 
@@ -619,23 +879,32 @@ const sunGlow = new THREE.Sprite(
     depthWrite: false
   })
 );
+
 sunGlow.scale.set(65, 65, 1);
 scene.add(sunGlow);
 
-// Gwiazdy
+// ======================================================
+// GWIAZDY
+// ======================================================
+
 {
-  const count = 6500;
+  const count = 7000;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
 
   for (let i = 0; i < count; i++) {
-    const r = 500 + Math.random() * 1400;
+    const radius = 500 + Math.random() * 1500;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
 
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.cos(phi);
-    positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3] =
+      radius * Math.sin(phi) * Math.cos(theta);
+
+    positions[i * 3 + 1] =
+      radius * Math.cos(phi);
+
+    positions[i * 3 + 2] =
+      radius * Math.sin(phi) * Math.sin(theta);
 
     const tint = .65 + Math.random() * .35;
     colors[i * 3] = tint * .75;
@@ -644,65 +913,121 @@ scene.add(sunGlow);
   }
 
   const geometry = new THREE.BufferGeometry();
+
   geometry.setAttribute(
     "position",
     new THREE.BufferAttribute(positions, 3)
   );
+
   geometry.setAttribute(
     "color",
     new THREE.BufferAttribute(colors, 3)
   );
 
-  scene.add(new THREE.Points(
+  const stars = new THREE.Points(
     geometry,
     new THREE.PointsMaterial({
-      size: 1.25,
+      size: 1.2,
       vertexColors: true,
       sizeAttenuation: true,
       transparent: true,
       opacity: .9
     })
-  ));
+  );
+
+  scene.add(stars);
 }
 
-// Uproszczony model sondy
+// ======================================================
+// EUROPA — KSIĘŻYC JOWISZA
+// ======================================================
+
+const jupiter = planetObjects.get("Jupiter");
+
+const europaOrbitGeometry = new THREE.BufferGeometry();
+const europaOrbitPoints = [];
+
+for (let i = 0; i < 256; i++) {
+  const angle = i / 256 * Math.PI * 2;
+
+  europaOrbitPoints.push(
+    new THREE.Vector3(
+      Math.cos(angle) * EUROPA_ORBIT_VISUAL,
+      0,
+      Math.sin(angle) * EUROPA_ORBIT_VISUAL
+    )
+  );
+}
+
+europaOrbitGeometry.setFromPoints(europaOrbitPoints);
+
+const europaOrbitLine = new THREE.LineLoop(
+  europaOrbitGeometry,
+  new THREE.LineBasicMaterial({
+    color: 0x8ec9e8,
+    transparent: true,
+    opacity: .48
+  })
+);
+
+jupiter.add(europaOrbitLine);
+
+// Grupa obracająca Europę wokół Jowisza.
+europaOrbitPivot = new THREE.Group();
+jupiter.add(europaOrbitPivot);
+
+europa = new THREE.Mesh(
+  new THREE.SphereGeometry(.72, 48, 36),
+  new THREE.MeshStandardMaterial({
+    map: makeEuropaTexture(),
+    roughness: .82,
+    metalness: 0
+  })
+);
+
+europa.position.set(EUROPA_ORBIT_VISUAL, 0, 0);
+europa.userData = {
+  type: "moon",
+  label: "Europa — księżyc Jowisza"
+};
+
+europaOrbitPivot.add(europa);
+selectable.push(europa);
+
+const europaLabel = makeLabel("EUROPA", "#e7f4ff");
+europaLabel.position.y = 1.35;
+europaLabel.scale.set(9, 2.25, 1);
+europa.add(europaLabel);
+
+// ======================================================
+// SONDA EUROPA CLIPPER
+// ======================================================
+
 function createSpacecraft() {
   const group = new THREE.Group();
   group.name = "Europa Clipper";
 
   const core = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 32, 24),
+    new THREE.BoxGeometry(1.4, 1.1, 1.4),
     new THREE.MeshStandardMaterial({
-      color: 0x9ceeff,
-      emissive: 0x168acb,
-      emissiveIntensity: 2.2,
-      metalness: .5,
-      roughness: .25
+      color: 0xb9c9d7,
+      metalness: .75,
+      roughness: .3
     })
   );
+
   group.add(core);
 
-  const halo = new THREE.Mesh(
-    new THREE.SphereGeometry(1.8, 32, 24),
-    new THREE.MeshBasicMaterial({
-      color: 0x37cfff,
-      transparent: true,
-      opacity: .12,
-      side: THREE.BackSide
+  const antenna = new THREE.Mesh(
+    new THREE.CylinderGeometry(.04, .04, 1.6, 12),
+    new THREE.MeshStandardMaterial({
+      color: 0xdce5ed,
+      metalness: .8
     })
   );
-  group.add(halo);
 
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(2.1, .055, 8, 64),
-    new THREE.MeshBasicMaterial({
-      color: 0x6ce6ff,
-      transparent: true,
-      opacity: .9
-    })
-  );
-  ring.rotation.x = Math.PI / 2;
-  group.add(ring);
+  antenna.position.y = .95;
+  group.add(antenna);
 
   const panelMaterial = new THREE.MeshStandardMaterial({
     color: 0x174d86,
@@ -713,16 +1038,34 @@ function createSpacecraft() {
 
   for (const side of [-1, 1]) {
     const panel = new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, .12, 1.05),
+      new THREE.BoxGeometry(3.2, .08, 1.2),
       panelMaterial
     );
-    panel.position.x = side * 2.65;
+
+    panel.position.x = side * 2.25;
     group.add(panel);
+
+    for (let i = 0; i < 6; i++) {
+      const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(.035, .1, 1.2),
+        new THREE.MeshBasicMaterial({
+          color: 0x62bfff
+        })
+      );
+
+      stripe.position.set(
+        side * (1.1 + i * .46),
+        .06,
+        0
+      );
+
+      group.add(stripe);
+    }
   }
 
   const label = makeLabel("EUROPA CLIPPER", "#70eaff");
-  label.position.y = 4.2;
-  label.scale.set(20, 5, 1);
+  label.position.y = 3.3;
+  label.scale.set(16, 4, 1);
   group.add(label);
 
   group.userData = {
@@ -730,29 +1073,41 @@ function createSpacecraft() {
     label: "Europa Clipper"
   };
 
+  // Znacznie mniejszy model sondy.
+  group.scale.setScalar(.23);
+
   scene.add(group);
   selectable.push(group);
+
   return group;
 }
 
 spacecraftObject = createSpacecraft();
 
-// Linia od Słońca do sondy
+// ======================================================
+// LINIA POŁOŻENIA SONDY
+// ======================================================
+
 const markerLine = new THREE.Line(
   new THREE.BufferGeometry(),
   new THREE.LineBasicMaterial({
     color: 0x4ddfff,
     transparent: true,
-    opacity: .5
+    opacity: .4
   })
 );
+
 scene.add(markerLine);
 
-function vectorFromData(p) {
+// ======================================================
+// PRZELICZANIE DANYCH NASA/JPL
+// ======================================================
+
+function vectorFromData(p, days = 0) {
   return new THREE.Vector3(
-    Number(p.x) * AU_SCALE,
-    Number(p.z) * AU_SCALE,
-    Number(p.y) * AU_SCALE
+    (Number(p.x) + Number(p.vx || 0) * days) * AU_SCALE,
+    (Number(p.z) + Number(p.vz || 0) * days) * AU_SCALE,
+    (Number(p.y) + Number(p.vy || 0) * days) * AU_SCALE
   );
 }
 
@@ -773,10 +1128,21 @@ function fmtAU(value) {
 function fmtSpeed(v) {
   if (!v || !Number.isFinite(Number(v.vx))) return "—";
 
-  const speed = Math.hypot(v.vx, v.vy, v.vz)
-    * 149597870.7 / 86400;
+  const speed = Math.hypot(
+    Number(v.vx),
+    Number(v.vy),
+    Number(v.vz)
+  ) * 149597870.7 / 86400;
 
   return speed.toFixed(2) + " km/s";
+}
+
+function getDaysSinceUpdate(data) {
+  const epoch = Date.parse(data.updated_utc);
+
+  if (!Number.isFinite(epoch)) return 0;
+
+  return (Date.now() - epoch) / 86400000;
 }
 
 function showMessage(message) {
@@ -789,7 +1155,10 @@ function clearMessage() {
   document.querySelector("#dataMessage").classList.remove("visible");
 }
 
-// Harmonogram misji
+// ======================================================
+// OŚ CZASU MISJI
+// ======================================================
+
 function updateMissionTimeline() {
   const now = new Date();
 
@@ -820,7 +1189,7 @@ function updateMissionTimeline() {
     },
     {
       date: "2031-04-01T00:00:00Z",
-      label: "Pierwsze przeloty obok Europy",
+      label: "Przeloty obok Europy",
       detail: "Planowane bliskie przeloty badawcze.",
       time: "2031"
     }
@@ -828,9 +1197,9 @@ function updateMissionTimeline() {
 
   let currentIndex = -1;
 
-  events.forEach((event, i) => {
-    if (now >= new Date(event.date)) currentIndex = i;
-  });
+  for (let i = 0; i < events.length; i++) {
+    if (now >= new Date(events[i].date)) currentIndex = i;
+  }
 
   const stages = [
     ["Przed startem", "Misja nie rozpoczęła się."],
@@ -838,10 +1207,10 @@ function updateMissionTimeline() {
     ["Po asyście Marsa", "Zakończyła się asysta grawitacyjna Marsa."],
     ["Lot do Jowisza", "Zakończyła się asysta grawitacyjna Ziemi."],
     ["W systemie Jowisza", "Według planu sonda dotarła do Jowisza."],
-    ["Przeloty badawcze", "Planowane badania księżyca Europa."]
+    ["Przeloty badawcze", "Planowane bliskie przeloty obok Europy."]
   ];
 
-  const stage = stages[currentIndex + 1] || stages[0];
+  const stage = stages[currentIndex + 1];
 
   document.querySelector("#missionStage").textContent = stage[0];
   document.querySelector("#stageDescription").textContent = stage[1];
@@ -862,6 +1231,10 @@ function updateMissionTimeline() {
 
 updateMissionTimeline();
 
+// ======================================================
+// PANEL WYBRANEGO OBIEKTU
+// ======================================================
+
 function updateSelectedPanel(object) {
   if (!object) return;
 
@@ -870,50 +1243,72 @@ function updateSelectedPanel(object) {
   document.querySelector("#selectionName").textContent =
     meta.label || object.name || "Obiekt";
 
-  if (meta.type === "spacecraft") {
-    document.querySelector("#selectionInfo").textContent =
-      "Uproszczony model sondy Europa Clipper. Jej pozycja pochodzi z wczytanego pliku danych.";
+  const info = document.querySelector("#selectionInfo");
+
+  if (meta.type === "moon") {
+    info.textContent =
+      "Europa to lodowy księżyc Jowisza. Średnia odległość od planety wynosi około 671 100 km, a okres obiegu około 3,551 dnia. Orbita w scenie jest powiększona.";
+  } else if (meta.type === "spacecraft") {
+    info.textContent =
+      "Europa Clipper. Jej pozycja i prędkość są pobierane z danych NASA/JPL Horizons.";
   } else if (meta.type === "planet") {
-    document.querySelector("#selectionInfo").textContent =
-      "Pozycja planety pochodzi z pliku danych NASA/JPL Horizons.";
+    info.textContent =
+      "Pozycja planety jest odczytywana z NASA/JPL Horizons i uzupełniana wektorem prędkości.";
   } else {
-    document.querySelector("#selectionInfo").textContent =
-      "Gwiazda centralna Układu Słonecznego.";
+    info.textContent =
+      "Słońce — centralna gwiazda Układu Słonecznego.";
   }
 }
 
+// ======================================================
+// WCZYTYWANIE EPHEMERYD
+// ======================================================
+
 function updateFromEphemeris(data) {
   if (!data.planets || !data.spacecraft) {
-    throw new Error("Brakuje danych planet lub sondy w pliku JSON.");
+    throw new Error("W pliku brakuje danych planet lub sondy.");
   }
 
+  currentEphemeris = data;
+
+  const days = getDaysSinceUpdate(data);
+
   for (const [name, p] of Object.entries(data.planets)) {
-    const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    const key =
+      name.charAt(0).toUpperCase() +
+      name.slice(1).toLowerCase();
+
     const mesh = planetObjects.get(key);
 
     if (mesh && p) {
-      mesh.position.copy(vectorFromData(p));
+      mesh.position.copy(vectorFromData(p, days));
       mesh.visible = true;
     }
   }
 
   const p = data.spacecraft;
 
-  spacecraftObject.position.copy(vectorFromData(p));
+  spacecraftObject.position.copy(vectorFromData(p, days));
   spacecraftObject.visible = true;
 
   const sunAU = Math.hypot(p.x, p.y, p.z);
-  const earth = data.planets.earth;
+  const earth = data.planets.earth || data.planets.Earth;
   const earthAU = earth ? distance(p, earth) : NaN;
 
-  document.querySelector("#sunDistance").textContent = fmtAU(sunAU);
-  document.querySelector("#earthDistance").textContent = fmtAU(earthAU);
-  document.querySelector("#speed").textContent = fmtSpeed(p);
+  document.querySelector("#sunDistance").textContent =
+    fmtAU(sunAU);
+
+  document.querySelector("#earthDistance").textContent =
+    fmtAU(earthAU);
+
+  document.querySelector("#speed").textContent =
+    fmtSpeed(p);
 
   document.querySelector("#spacecraftPosition").textContent =
     `${Number(p.x).toFixed(3)}, ${Number(p.y).toFixed(3)}, ${Number(p.z).toFixed(3)} AU`;
 
   markerLine.geometry.dispose();
+
   markerLine.geometry = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(0, 0, 0),
     spacecraftObject.position.clone()
@@ -933,41 +1328,57 @@ function updateFromEphemeris(data) {
     `Dane pobrano: ${stamp} (czas polski). Źródło: ${data.source || "nieznane"}.`;
 
   const count = Object.keys(data.planets).length;
+  const source = data.source || "";
+
+  const isDemo = /demo|test|demonstrac/i.test(source);
 
   document.querySelector("#connectionStatus").textContent =
-    count === 3
-      ? "Dane NASA/JPL załadowane"
-      : `Wczytano ${count} planet`;
+    isDemo
+      ? "Dane demonstracyjne"
+      : (count === 3
+          ? "Dane NASA/JPL załadowane"
+          : `Częściowe dane: ${count}/3 planet`);
 
   clearMessage();
-  currentData = data;
 }
+
+// ======================================================
+// POBIERANIE PLIKU JSON
+// ======================================================
 
 async function loadData() {
   const status = document.querySelector("#connectionStatus");
   status.textContent = "Pobieranie danych...";
 
   try {
-    const response = await fetch("./dane-planety.json?v=" + Date.now(), {
-      cache: "no-store"
-    });
+    const response = await fetch(
+      "./dane-planety.json?v=" + Date.now(),
+      { cache: "no-store" }
+    );
 
     if (!response.ok) {
-      throw new Error("Nie znaleziono dane-planety.json. Sprawdź plik w repozytorium.");
+      throw new Error(
+        "Nie znaleziono dane-planety.json. Sprawdź plik w repozytorium."
+      );
     }
 
     const data = await response.json();
+
     updateFromEphemeris(data);
 
   } catch (error) {
-    status.textContent = "Błąd wczytywania danych";
+    status.textContent = "Błąd danych";
     showMessage(error.message);
+
     document.querySelector("#lastUpdate").textContent =
       "Nie udało się wczytać dane-planety.json.";
   }
 }
 
-// Klikanie obiektów na mapie
+// ======================================================
+// KAMERA I WYBIERANIE OBIEKTÓW
+// ======================================================
+
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -978,26 +1389,30 @@ canvas.addEventListener("pointerdown", (event) => {
   raycaster.setFromCamera(pointer, camera);
 
   const hits = raycaster.intersectObjects(selectable, true);
+
   if (!hits.length) return;
 
-  let obj = hits[0].object;
+  let object = hits[0].object;
 
-  while (obj && !obj.userData?.type) {
-    obj = obj.parent;
+  while (object && !object.userData?.type) {
+    object = object.parent;
   }
 
-  if (obj) updateSelectedPanel(obj);
+  if (object) updateSelectedPanel(object);
 });
 
-// Przybliżanie obiektów
 function focusObject(object, distance = 25) {
   if (!object || !object.visible) return;
 
-  const target = object.position.clone();
+  const target = new THREE.Vector3();
+  object.getWorldPosition(target);
+
   const direction = camera.position.clone()
-    .sub(controls.target).normalize();
+    .sub(controls.target)
+    .normalize();
 
   controls.target.copy(target);
+
   camera.position.copy(
     target.clone().add(direction.multiplyScalar(distance))
   );
@@ -1011,52 +1426,109 @@ document.querySelector("#focusSun").addEventListener("click", () => {
 });
 
 document.querySelector("#focusEarth").addEventListener("click", () => {
-  focusObject(planetObjects.get("Earth"), 25);
+  focusObject(planetObjects.get("Earth"), 18);
 });
 
 document.querySelector("#focusMars").addEventListener("click", () => {
-  focusObject(planetObjects.get("Mars"), 25);
+  focusObject(planetObjects.get("Mars"), 18);
 });
 
 document.querySelector("#focusJupiter").addEventListener("click", () => {
-  focusObject(planetObjects.get("Jupiter"), 45);
+  focusObject(jupiter, 38);
+});
+
+document.querySelector("#focusEuropa").addEventListener("click", () => {
+  focusObject(europa, 8);
 });
 
 document.querySelector("#focusClipper").addEventListener("click", () => {
   if (spacecraftObject.visible) {
-    focusObject(spacecraftObject, 25);
+    focusObject(spacecraftObject, 12);
   } else {
-    showMessage("Pozycja sondy nie jest obecnie dostępna.");
+    showMessage("Pozycja sondy nie jest dostępna.");
   }
 });
 
 document.querySelector("#resetCamera").addEventListener("click", () => {
-  camera.position.set(0, 190, 390);
+  camera.position.set(0, 150, 360);
   controls.target.set(0, 0, 0);
   controls.update();
 });
 
 document.querySelector("#refreshData").addEventListener("click", loadData);
 
-// Animacja
+// ======================================================
+// ANIMACJA
+// ======================================================
+
 const clock = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
 
-  const t = clock.getElapsedTime();
+  const delta = Math.min(clock.getDelta(), .05);
+  const visualSeconds = delta * VISUAL_TIME_SCALE;
 
-  sun.rotation.y += .0008;
-  sunGlow.material.rotation += .00015;
+  // Aktualizacja położenia na podstawie wektorów
+  // prędkości z NASA/JPL Horizons.
+  if (currentEphemeris) {
+    const days = getDaysSinceUpdate(currentEphemeris);
 
-  for (const [name, mesh] of planetObjects) {
-    mesh.rotation.y += name === "Jupiter" ? .0015 : .0007;
+    for (const [name, p] of Object.entries(
+      currentEphemeris.planets || {}
+    )) {
+      const key =
+        name.charAt(0).toUpperCase() +
+        name.slice(1).toLowerCase();
+
+      const mesh = planetObjects.get(key);
+
+      if (mesh && p) {
+        mesh.position.copy(vectorFromData(p, days));
+      }
+    }
+
+    if (currentEphemeris.spacecraft) {
+      spacecraftObject.position.copy(
+        vectorFromData(currentEphemeris.spacecraft, days)
+      );
+
+      markerLine.geometry.dispose();
+
+      markerLine.geometry = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        spacecraftObject.position.clone()
+      ]);
+    }
   }
 
+  // Obrót Słońca.
+  sun.rotation.y +=
+    visualSeconds * Math.PI * 2 / (25 * 86400);
+
+  sunGlow.material.rotation += delta * .012;
+
+  // Obrót planet wokół własnych osi.
+  for (const [name, mesh] of planetObjects) {
+    const period = rotationPeriodsHours[name];
+
+    if (period) {
+      mesh.rotation.y +=
+        visualSeconds * Math.PI * 2 / (period * 3600);
+    }
+  }
+
+  // Obieg Europy wokół Jowisza.
+  europaOrbitPivot.rotation.y +=
+    visualSeconds * Math.PI * 2 /
+    (EUROPA_PERIOD_DAYS * 86400);
+
+  // Europa obraca się synchronicznie.
+  europa.rotation.y = -europaOrbitPivot.rotation.y;
+
+  // Powolny obrót modelu sondy.
   if (spacecraftObject.visible) {
-    spacecraftObject.rotation.y += .002;
-    const pulse = 1 + Math.sin(t * 2.5) * .045;
-    spacecraftObject.scale.setScalar(pulse);
+    spacecraftObject.rotation.y += delta * .25;
   }
 
   controls.update();
@@ -1065,16 +1537,25 @@ function animate() {
 
 animate();
 
-// Dopasowanie do okna
+// ======================================================
+// RESPONSYWNOŚĆ
+// ======================================================
+
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
+
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 });
 
+// ======================================================
+// START
+// ======================================================
+
 updateSelectedPanel(spacecraftObject);
 loadData();
+
 </script>
 </body>
 </html>
