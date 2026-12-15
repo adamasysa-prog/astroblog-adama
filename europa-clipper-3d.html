@@ -127,7 +127,7 @@ header > * { pointer-events: auto; }
   top: 90px;
   right: 20px;
   width: min(345px, calc(100vw - 30px));
-  max-height: calc(100vh - 115px);
+  max-height: calc(100vh - 175px); /* na dole miejsce na przycisk muzyki */
   overflow-y: auto;
   padding: 18px;
   border: 1px solid var(--line);
@@ -325,7 +325,7 @@ header > * { pointer-events: auto; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: calc(100vw - 40px);
+  max-width: calc(100vw - 110px); /* przyciski nie wchodzą pod przycisk muzyki */
 }
 
 button {
@@ -363,7 +363,7 @@ button:focus-visible {
     top: 72px;
     right: 8px;
     width: min(300px, calc(100vw - 16px));
-    max-height: calc(100vh - 145px);
+    max-height: calc(100vh - 160px);
     padding: 13px;
   }
 
@@ -371,6 +371,7 @@ button:focus-visible {
     left: 8px;
     bottom: 8px;
     gap: 5px;
+    max-width: calc(100vw - 86px);
   }
 
   button {
@@ -443,7 +444,7 @@ button:focus-visible {
       <strong id="earthDistance">—</strong>
     </div>
     <div class="metric">
-      <span>Prędkość</span>
+      <span>Prędkość (wzgl. Słońca)</span>
       <strong id="speed">—</strong>
     </div>
     <div class="metric">
@@ -475,6 +476,8 @@ button:focus-visible {
     Pozycje planet i sondy: NASA/JPL Horizons.
     Orbita Europy jest modelem poglądowym z rzeczywistym okresem obiegu.
     Rozmiary i odległości w scenie są powiększone dla czytelności.
+    Tekstury planet i Słońca: Solar System Scope (solarsystemscope.com), licencja CC BY 4.0.
+    Mapa Europy: NASA/JPL/USGS.
   </p>
 </aside>
 
@@ -518,19 +521,19 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.055;
-controls.minDistance = 5;
+controls.minDistance = 2;
 controls.maxDistance = 1200;
 
-scene.add(new THREE.AmbientLight(0x8799bb, 0.9));
-scene.add(new THREE.HemisphereLight(0x9abaff, 0x080b18, 0.55));
+// Światło jak w symulacji Układu Słonecznego: słabe tło + Słońce,
+// które świeci tak samo mocno blisko i daleko. Dzięki temu planety
+// mają stronę dzienną i nocną, a Jowisz nie jest ciemniejszy od Ziemi.
+scene.add(new THREE.AmbientLight(0x8090c0, 0.25));
 
-const sunLight = new THREE.PointLight(0xffffff, 2500, 0, 1.4);
+const sunLight = new THREE.PointLight(0xfff1dd, 3.2, 0, 0);
 scene.add(sunLight);
 
 // ======================================================
@@ -547,21 +550,33 @@ let currentEphemeris = null;
 let europaOrbitPivot = null;
 let europa = null;
 
+// tilt — nachylenie osi obrotu (°), jak w symulacji Układu Słonecznego.
+// orbit — elementy orbity J2000 wg NASA/JPL (ssd.jpl.nasa.gov/planets/approx_pos.html, tabela 1):
+// a (AU), e, nachylenie I (°), długość peryhelium (°), długość węzła wstępującego (°).
 const planetInfo = {
   Earth: {
     pl: "Ziemia",
     radius: 1.45,
-    color: 0x438de5
+    color: 0x438de5,
+    texture: "earth_daymap.jpg",
+    tilt: 23.4,
+    orbit: { a: 1.00000261, e: .01671123, inc: -.00001531, peri: 102.93768193, node: 0 }
   },
   Mars: {
     pl: "Mars",
     radius: 1.05,
-    color: 0xc76c4c
+    color: 0xc76c4c,
+    texture: "mars.jpg",
+    tilt: 25.2,
+    orbit: { a: 1.52371034, e: .09339410, inc: 1.84969142, peri: -23.94362959, node: 49.55953891 }
   },
   Jupiter: {
     pl: "Jowisz",
     radius: 4.0,
-    color: 0xd7ae83
+    color: 0xd7ae83,
+    texture: "jupiter.jpg",
+    tilt: 3.1,
+    orbit: { a: 5.20288700, e: .04838624, inc: 1.30439695, peri: 14.72847983, node: 100.47390909 }
   }
 };
 
@@ -754,6 +769,23 @@ function makeEuropaTexture() {
   return texture;
 }
 
+// Prawdziwe mapy powierzchni — te same pliki, co w symulacji Układu Słonecznego
+// (folder uklad-sloneczny/tekstury). Najpierw widać teksturę rysowaną wyżej;
+// gdy plik się wczyta, zastępuje ją. Gdy się nie wczyta, zostaje rysowana.
+const TEXTURE_DIR = "uklad-sloneczny/tekstury/";
+const textureLoader = new THREE.TextureLoader();
+
+function useTexture(material, file, slot = "map", onLoad) {
+  textureLoader.load(TEXTURE_DIR + file, (texture) => {
+    if (slot === "map") texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    material[slot] = texture;
+    if (slot === "map" && material.color) material.color.set(0xffffff);
+    material.needsUpdate = true;
+    if (onLoad) onLoad(texture);
+  });
+}
+
 // ======================================================
 // PODPISY
 // ======================================================
@@ -789,18 +821,35 @@ function makeLabel(text, color = "#d9efff") {
 // ORBITY PLANET
 // ======================================================
 
-function makeOrbit(radiusAU) {
+// Układ współrzędnych jak w symulacji Układu Słonecznego:
+// x ekliptyczne → x, z ekliptyczne (północ) → y, y ekliptyczne → −z.
+// Dzięki temu planety krążą przeciwnie do wskazówek zegara, patrząc z północy
+// (wcześniej obraz był lustrzanym odbiciem).
+function toScene(x, y, z) {
+  return new THREE.Vector3(x * AU_SCALE, z * AU_SCALE, -y * AU_SCALE);
+}
+
+// Orbita eliptyczna z elementów NASA/JPL: równanie Keplera, potem obrót
+// o argument peryhelium, nachylenie i węzeł (to samo, co w symulacji Układu).
+function makeOrbit(o) {
+  const D2R = Math.PI / 180;
+  const w = (o.peri - o.node) * D2R;
+  const O = o.node * D2R;
+  const I = o.inc * D2R;
   const points = [];
-  const radius = radiusAU * AU_SCALE;
 
-  for (let i = 0; i <= 256; i++) {
-    const angle = i / 256 * Math.PI * 2;
+  for (let i = 0; i <= 360; i++) {
+    const E = i / 360 * Math.PI * 2;
+    const xp = o.a * (Math.cos(E) - o.e);
+    const yp = o.a * Math.sqrt(1 - o.e * o.e) * Math.sin(E);
 
-    points.push(new THREE.Vector3(
-      Math.cos(angle) * radius,
-      0,
-      Math.sin(angle) * radius
-    ));
+    const x = (Math.cos(w) * Math.cos(O) - Math.sin(w) * Math.sin(O) * Math.cos(I)) * xp +
+              (-Math.sin(w) * Math.cos(O) - Math.cos(w) * Math.sin(O) * Math.cos(I)) * yp;
+    const y = (Math.cos(w) * Math.sin(O) + Math.sin(w) * Math.cos(O) * Math.cos(I)) * xp +
+              (-Math.sin(w) * Math.sin(O) + Math.cos(w) * Math.cos(O) * Math.cos(I)) * yp;
+    const z = Math.sin(w) * Math.sin(I) * xp + Math.cos(w) * Math.sin(I) * yp;
+
+    points.push(toScene(x, y, z));
   }
 
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
@@ -808,9 +857,10 @@ function makeOrbit(radiusAU) {
   const line = new THREE.LineLoop(
     geometry,
     new THREE.LineBasicMaterial({
-      color: 0x496a92,
+      color: 0x6a80c0,
       transparent: true,
-      opacity: .25
+      opacity: .32,
+      depthWrite: false
     })
   );
 
@@ -821,37 +871,73 @@ function makeOrbit(radiusAU) {
 // PLANETY
 // ======================================================
 
+// Budowa każdej planety:
+// holder (położenie z danych NASA) → tilt (nachylona oś) → mesh (obrót dobowy).
+// Podpis wisi na holderze, więc nie kręci się razem z planetą.
+const planetSpin = new Map();
+const planetTilt = new Map();
+
 for (const [name, info] of Object.entries(planetInfo)) {
   const material = new THREE.MeshStandardMaterial({
     map: makePlanetTexture(name),
-    roughness: .88,
-    metalness: .02
+    roughness: 1,
+    metalness: 0
   });
+
+  useTexture(material, info.texture);
+
+  const holder = new THREE.Group();
+  holder.name = name;
+  holder.visible = false;
+  holder.userData = {
+    type: "planet",
+    key: name,
+    label: info.pl
+  };
+  scene.add(holder);
+
+  // Ziemia: biegun północny pochylony ku Słońcu w czerwcu (jak w symulacji Układu).
+  const tilt = new THREE.Group();
+  if (name === "Earth") tilt.rotation.x = -info.tilt * Math.PI / 180;
+  else tilt.rotation.z = info.tilt * Math.PI / 180;
+  holder.add(tilt);
 
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(info.radius, 64, 48),
     material
   );
+  tilt.add(mesh);
 
-  mesh.name = name;
-  mesh.userData = {
-    type: "planet",
-    key: name,
-    label: info.pl
-  };
-
-  scene.add(mesh);
+  if (name === "Earth") {
+    // Chmury: osobna, trochę większa kula; jasność mapy chmur = nieprzezroczystość.
+    const clouds = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0,
+      roughness: 1,
+      depthWrite: false
+    });
+    mesh.add(new THREE.Mesh(
+      new THREE.SphereGeometry(info.radius * 1.012, 64, 48),
+      clouds
+    ));
+    textureLoader.load(TEXTURE_DIR + "earth_clouds.jpg", (t) => {
+      clouds.alphaMap = t;
+      clouds.opacity = .9;
+      clouds.needsUpdate = true;
+    });
+  }
 
   const label = makeLabel(info.pl);
   label.position.y = info.radius + 3;
-  mesh.add(label);
+  holder.add(label);
 
-  if (name === "Earth") makeOrbit(1.0);
-  if (name === "Mars") makeOrbit(1.524);
-  if (name === "Jupiter") makeOrbit(5.203);
+  makeOrbit(info.orbit);
 
-  planetObjects.set(name, mesh);
-  selectable.push(mesh);
+  planetObjects.set(name, holder);
+  planetSpin.set(name, mesh);
+  planetTilt.set(name, tilt);
+  selectable.push(holder);
 }
 
 // ======================================================
@@ -873,65 +959,76 @@ sun.userData = {
 
 scene.add(sun);
 selectable.push(sun);
+useTexture(sun.material, "sun.jpg");
 
-sun.add(makeLabel("SŁOŃCE", "#ffd98a"));
+// Podpis nad Słońcem (wcześniej był w środku kuli i go nie było widać).
+const sunLabel = makeLabel("SŁOŃCE", "#ffd98a");
+sunLabel.position.y = 10;
+scene.add(sunLabel);
 
+// Poświata jak w symulacji Układu Słonecznego: biały gradient barwiony na pomarańczowo.
 const glowCanvas = document.createElement("canvas");
-glowCanvas.width = 256;
-glowCanvas.height = 256;
+glowCanvas.width = 128;
+glowCanvas.height = 128;
 
 const glowContext = glowCanvas.getContext("2d");
 const glowGradient = glowContext.createRadialGradient(
-  128, 128, 5,
-  128, 128, 128
+  64, 64, 0,
+  64, 64, 64
 );
 
-glowGradient.addColorStop(0, "rgba(255,220,130,.75)");
-glowGradient.addColorStop(.25, "rgba(255,155,50,.25)");
-glowGradient.addColorStop(1, "rgba(255,120,20,0)");
+glowGradient.addColorStop(0, "rgba(255,255,255,1)");
+glowGradient.addColorStop(.18, "rgba(255,255,255,.55)");
+glowGradient.addColorStop(.45, "rgba(255,255,255,.12)");
+glowGradient.addColorStop(1, "rgba(255,255,255,0)");
 
 glowContext.fillStyle = glowGradient;
-glowContext.fillRect(0, 0, 256, 256);
+glowContext.fillRect(0, 0, 128, 128);
+
+const glowTexture = new THREE.CanvasTexture(glowCanvas);
+glowTexture.colorSpace = THREE.SRGBColorSpace;
 
 const sunGlow = new THREE.Sprite(
   new THREE.SpriteMaterial({
-    map: new THREE.CanvasTexture(glowCanvas),
+    map: glowTexture,
+    color: 0xffa640,
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   })
 );
 
-sunGlow.scale.set(65, 65, 1);
+sunGlow.scale.set(52, 52, 1);
 scene.add(sunGlow);
 
 // ======================================================
 // GWIAZDY
 // ======================================================
 
+// Jak w symulacji Układu Słonecznego: gwiazdy na dalekiej kuli, która
+// przesuwa się razem z kamerą, więc są zawsze w tle i mają stałą wielkość.
+let stars = null;
+
 {
-  const count = 7000;
+  const count = 4000;
+  const radius = 4000;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
 
   for (let i = 0; i < count; i++) {
-    const radius = 500 + Math.random() * 1500;
+    const u = Math.random() * 2 - 1;
     const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
+    const s = Math.sqrt(1 - u * u);
 
-    positions[i * 3] =
-      radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3] = radius * s * Math.cos(theta);
+    positions[i * 3 + 1] = radius * u;
+    positions[i * 3 + 2] = radius * s * Math.sin(theta);
 
-    positions[i * 3 + 1] =
-      radius * Math.cos(phi);
-
-    positions[i * 3 + 2] =
-      radius * Math.sin(phi) * Math.sin(theta);
-
-    const tint = .65 + Math.random() * .35;
-    colors[i * 3] = tint * .75;
-    colors[i * 3 + 1] = tint * .86;
-    colors[i * 3 + 2] = tint;
+    const b = .35 + Math.random() * .65;
+    const w = Math.random();
+    colors[i * 3] = b * (w < .15 ? 1 : .85);
+    colors[i * 3 + 1] = b * .9;
+    colors[i * 3 + 2] = b * (w > .8 ? 1 : .85);
   }
 
   const geometry = new THREE.BufferGeometry();
@@ -946,17 +1043,17 @@ scene.add(sunGlow);
     new THREE.BufferAttribute(colors, 3)
   );
 
-  const stars = new THREE.Points(
+  stars = new THREE.Points(
     geometry,
     new THREE.PointsMaterial({
-      size: 1.2,
+      size: 1.6,
+      sizeAttenuation: false,
       vertexColors: true,
-      sizeAttenuation: true,
-      transparent: true,
-      opacity: .9
+      depthWrite: false
     })
   );
 
+  stars.frustumCulled = false;
   scene.add(stars);
 }
 
@@ -992,21 +1089,31 @@ const europaOrbitLine = new THREE.LineLoop(
   })
 );
 
-jupiter.add(europaOrbitLine);
+// Orbita Europy leży w płaszczyźnie równika Jowisza (grupa „tilt”), ale NIE
+// w kręcącej się kuli planety — wcześniej Europa obiegała Jowisza razem z jego
+// obrotem dobowym, czyli ok. 9 razy za szybko.
+const jupiterEquator = planetTilt.get("Jupiter");
+jupiterEquator.add(europaOrbitLine);
 
 europaOrbitPivot = new THREE.Group();
-jupiter.add(europaOrbitPivot);
+jupiterEquator.add(europaOrbitPivot);
+
+const europaMaterial = new THREE.MeshStandardMaterial({
+  map: makeEuropaTexture(),
+  roughness: 1,
+  metalness: 0
+});
+useTexture(europaMaterial, "europa.jpg");
 
 europa = new THREE.Mesh(
   new THREE.SphereGeometry(.72, 48, 36),
-  new THREE.MeshStandardMaterial({
-    map: makeEuropaTexture(),
-    roughness: .82,
-    metalness: 0
-  })
+  europaMaterial
 );
 
 europa.position.set(EUROPA_ORBIT_VISUAL, 0, 0);
+// Obrót synchroniczny (jak w symulacji Układu): Europa zwraca się do Jowisza
+// zawsze tą samą stroną — środkiem mapy (długość 0°).
+europa.rotation.y = Math.PI;
 europa.userData = {
   type: "moon",
   label: "Europa — księżyc Jowisza"
@@ -1032,8 +1139,8 @@ function createSpacecraft() {
     new THREE.BoxGeometry(1.4, 1.1, 1.4),
     new THREE.MeshStandardMaterial({
       color: 0xb9c9d7,
-      metalness: .75,
-      roughness: .3
+      metalness: .35,
+      roughness: .45
     })
   );
 
@@ -1043,7 +1150,8 @@ function createSpacecraft() {
     new THREE.CylinderGeometry(.04, .04, 1.6, 12),
     new THREE.MeshStandardMaterial({
       color: 0xdce5ed,
-      metalness: .8
+      metalness: .35,
+      roughness: .45
     })
   );
 
@@ -1095,6 +1203,7 @@ function createSpacecraft() {
   };
 
   group.scale.setScalar(.23);
+  group.visible = false; // pokaże się, gdy wczytają się dane NASA
 
   scene.add(group);
   selectable.push(group);
@@ -1109,7 +1218,10 @@ spacecraftObject = createSpacecraft();
 // ======================================================
 
 const markerLine = new THREE.Line(
-  new THREE.BufferGeometry(),
+  new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(),
+    new THREE.Vector3()
+  ]),
   new THREE.LineBasicMaterial({
     color: 0x4ddfff,
     transparent: true,
@@ -1117,17 +1229,31 @@ const markerLine = new THREE.Line(
   })
 );
 
+markerLine.visible = false;
 scene.add(markerLine);
+
+// Linia od Słońca do sondy: przesuwamy jej koniec zamiast tworzyć
+// nową geometrię w każdej klatce animacji.
+function updateMarkerLine() {
+  const pos = markerLine.geometry.attributes.position;
+  pos.setXYZ(1,
+    spacecraftObject.position.x,
+    spacecraftObject.position.y,
+    spacecraftObject.position.z
+  );
+  pos.needsUpdate = true;
+  markerLine.geometry.computeBoundingSphere();
+}
 
 // ======================================================
 // PRZELICZANIE DANYCH NASA/JPL
 // ======================================================
 
 function vectorFromData(p, days = 0) {
-  return new THREE.Vector3(
-    (Number(p.x) + Number(p.vx || 0) * days) * AU_SCALE,
-    (Number(p.z) + Number(p.vz || 0) * days) * AU_SCALE,
-    (Number(p.y) + Number(p.vy || 0) * days) * AU_SCALE
+  return toScene(
+    Number(p.x) + Number(p.vx || 0) * days,
+    Number(p.y) + Number(p.vy || 0) * days,
+    Number(p.z) + Number(p.vz || 0) * days
   );
 }
 
@@ -1157,12 +1283,18 @@ function fmtSpeed(v) {
   return speed.toFixed(2) + " km/s";
 }
 
+// Pozycje z pliku są przesuwane do „teraz” wzdłuż wektora prędkości.
+// To dobre przybliżenie na kilka dni; dla starszych danych dalej nie
+// przesuwamy, żeby planety nie „uciekły” ze swoich orbit.
+const MAX_EXTRAPOLATION_DAYS = 3;
+
 function getDaysSinceUpdate(data) {
   const epoch = Date.parse(data.updated_utc);
 
   if (!Number.isFinite(epoch)) return 0;
 
-  return (Date.now() - epoch) / 86400000;
+  const days = (Date.now() - epoch) / 86400000;
+  return Math.max(0, Math.min(days, MAX_EXTRAPOLATION_DAYS));
 }
 
 function showMessage(message) {
@@ -1334,13 +1466,7 @@ function updateFromEphemeris(data) {
   document.querySelector("#spacecraftPosition").textContent =
     `${Number(p.x).toFixed(3)}, ${Number(p.y).toFixed(3)}, ${Number(p.z).toFixed(3)} AU`;
 
-  markerLine.geometry.dispose();
-
-  markerLine.geometry = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(0, 0, 0),
-    spacecraftObject.position.clone()
-  ]);
-
+  updateMarkerLine();
   markerLine.visible = true;
 
   const stamp = data.updated_utc
@@ -1366,7 +1492,15 @@ function updateFromEphemeris(data) {
           ? "Dane NASA/JPL załadowane"
           : `Częściowe dane: ${count}/3 planet`);
 
-  clearMessage();
+  const ageDays = (Date.now() - Date.parse(data.updated_utc)) / 86400000;
+
+  if (ageDays > MAX_EXTRAPOLATION_DAYS) {
+    showMessage(
+      `Dane mają ${Math.floor(ageDays)} dni — pozycje na mapie mogą być nieaktualne.`
+    );
+  } else {
+    clearMessage();
+  }
 }
 
 // ======================================================
@@ -1409,7 +1543,18 @@ async function loadData() {
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
+// Wybór obiektu tylko po kliknięciu — przeciąganie (obracanie kamery) nic nie wybiera.
+let pressX = 0;
+let pressY = 0;
+
 canvas.addEventListener("pointerdown", (event) => {
+  pressX = event.clientX;
+  pressY = event.clientY;
+});
+
+canvas.addEventListener("pointerup", (event) => {
+  if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 6) return;
+
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
@@ -1428,8 +1573,14 @@ canvas.addEventListener("pointerdown", (event) => {
   if (object) updateSelectedPanel(object);
 });
 
+let followed = null;
+const followPos = new THREE.Vector3();
+const followDelta = new THREE.Vector3();
+
 function focusObject(object, distance = 25) {
   if (!object || !object.visible) return;
+
+  followed = object === sun ? null : object;
 
   const target = new THREE.Vector3();
   object.getWorldPosition(target);
@@ -1477,6 +1628,7 @@ document.querySelector("#focusClipper").addEventListener("click", () => {
 });
 
 document.querySelector("#resetCamera").addEventListener("click", () => {
+  followed = null;
   camera.position.set(0, 150, 360);
   controls.target.set(0, 0, 0);
   controls.update();
@@ -1518,12 +1670,7 @@ function animate() {
         vectorFromData(currentEphemeris.spacecraft, days)
       );
 
-      markerLine.geometry.dispose();
-
-      markerLine.geometry = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(0, 0, 0),
-        spacecraftObject.position.clone()
-      ]);
+      updateMarkerLine();
     }
   }
 
@@ -1532,7 +1679,7 @@ function animate() {
 
   sunGlow.material.rotation += delta * .012;
 
-  for (const [name, mesh] of planetObjects) {
+  for (const [name, mesh] of planetSpin) {
     const period = rotationPeriodsHours[name];
 
     if (period) {
@@ -1545,11 +1692,19 @@ function animate() {
     visualSeconds * Math.PI * 2 /
     (EUROPA_PERIOD_DAYS * 86400);
 
-  europa.rotation.y = -europaOrbitPivot.rotation.y;
-
   if (spacecraftObject.visible) {
     spacecraftObject.rotation.y += delta * .25;
   }
+
+  // Kamera leci razem z wybranym obiektem (jak w symulacji Układu),
+  // więc np. Europa nie ucieka z ekranu.
+  if (followed) {
+    followed.getWorldPosition(followPos);
+    camera.position.add(followDelta.copy(followPos).sub(controls.target));
+    controls.target.copy(followPos);
+  }
+
+  stars.position.copy(camera.position);
 
   controls.update();
   renderer.render(scene, camera);
@@ -1577,5 +1732,6 @@ updateSelectedPanel(spacecraftObject);
 loadData();
 
 </script>
+<script src="music.js"></script>
 </body>
 </html>
