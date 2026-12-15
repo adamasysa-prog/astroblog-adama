@@ -323,26 +323,22 @@
       }
     }
   </style>
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="wspolne.css">
 </head>
 
 <body>
 
-  <header>
-    <div class="naglowek-bloga">🌌 ASTROBLOG ADAMA</div>
-
-    <button class="menu-btn" type="button"
-            aria-expanded="false" aria-controls="menu">
-      ☰ Menu
-    </button>
-
-    <nav id="menu">
-      <a href="index.html">Strona główna</a>
-      <a href="index.html#galeria">Galeria</a>
-      <a href="index.html#artykul">Czarne dziury</a>
-      <a href="index.html#onas">O mnie</a>
-      <a href="roman.html">Teleskop Roman</a>
-    </nav>
-  </header>
+<div class="ab-bar">
+  <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+  <span class="ab-linki">
+    <a href="index.html">Strona główna</a>
+    <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+    <a href="index.html#astro-quiz">Quiz</a>
+    <a href="index.html#onas">O mnie</a>
+  </span>
+</div>
 
   <main>
 
@@ -683,41 +679,19 @@
 
   </section>
 
-  <footer>
-    <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
-    <p>Zdjęcia: NASA, ESA i zespoły badawcze.</p>
-  </footer>
+<div class="ab-stopka">
+  <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
+  <p>Zdjęcia: NASA, ESA i zespoły badawcze.</p>
+  <p><a href="index.html">← Wróć na stronę główną</a></p>
+</div>
 
   <!-- POŁĄCZENIE Z ISTNIEJĄCYM SUPABASE I KOMENTARZAMI -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
   <script src="supabase-config.js"></script>
   <script src="comments.js"></script>
 
-  <!-- MENU MOBILNE -->
-  <script>
-    (function () {
-      var header = document.querySelector("header");
-      var btn = document.querySelector(".menu-btn");
 
-      if (!header || !btn) return;
 
-      function ustaw(otwarte) {
-        header.classList.toggle("menu-open", otwarte);
-        btn.setAttribute("aria-expanded", otwarte);
-        btn.textContent = otwarte ? "✕ Zamknij menu" : "☰ Menu";
-      }
-
-      btn.addEventListener("click", function () {
-        ustaw(!header.classList.contains("menu-open"));
-      });
-
-      document.querySelectorAll("#menu a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          ustaw(false);
-        });
-      });
-    })();
-  </script>
-
+<script src="music.js"></script>
 </body>
 </html>
