@@ -478,14 +478,23 @@
       }
     }
   </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="wspolne.css">
 </head>
 
 <body>
 
-<header class="site-header">
-  <h2>🌌 ASTROBLOG ADAMA</h2>
-  <a class="back-link" href="index.html">← Powrót na stronę główną</a>
-</header>
+<div class="ab-bar">
+  <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+  <span class="ab-linki">
+    <a href="index.html">Strona główna</a>
+    <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+    <a href="index.html#astro-quiz">Quiz</a>
+    <a href="index.html#onas">O mnie</a>
+  </span>
+</div>
 
 <main class="black-hole-article">
 
@@ -902,16 +911,17 @@
 
 </section>
 
-<footer class="site-footer">
-  <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
+<div class="ab-stopka">
+  <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
   <p>Zdjęcia: NASA i autorzy fotografii.</p>
-  <a href="index.html" class="back-link">← Strona główna</a>
-</footer>
+  <p><a href="index.html">← Wróć na stronę główną</a></p>
+</div>
 
 <!-- SUPABASE I KOMENTARZE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
 <script src="supabase-config.js"></script>
 <script src="comments.js"></script>
 
+<script src="music.js"></script>
 </body>
 </html>
