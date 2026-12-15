@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Soczewkowanie grawitacyjne – poznaj kosmiczne zjawisko, dzięki któremu galaktyki działają jak gigantyczne teleskopy.">
+
+  <title>Soczewkowanie grawitacyjne | Astroblog Adama</title>
+<link rel="canonical" href="https://astroblog.com.pl/soczewkowanie-grawitacyjne.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Astroblog Adama">
+<meta property="og:title" content="Soczewkowanie grawitacyjne | Astroblog Adama">
+<meta property="og:description" content="Soczewkowanie grawitacyjne – poznaj kosmiczne zjawisko, dzięki któremu galaktyki działają jak gigantyczne teleskopy.">
+<meta property="og:url" content="https://astroblog.com.pl/soczewkowanie-grawitacyjne.html">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background-color: #030817;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+        radial-gradient(2px 2px at 100px 150px, #9bdcff 99%, transparent),
+        radial-gradient(1px 1px at 200px 80px, white 99%, transparent),
+        radial-gradient(2px 2px at 300px 220px, white 99%, transparent),
+        radial-gradient(1px 1px at 400px 100px, #8bcfff 99%, transparent);
+      background-size: 550px 350px;
+      background-attachment: fixed;
+      color: white;
+      margin: 0;
+    }
+
+    header {
+      background: rgba(5, 17, 39, .96);
+      text-align: center;
+      padding: 25px;
+      border-bottom: 1px solid #24466f;
+    }
+
+    header h1,
+    header .naglowek-bloga {
+      color: #75c7ff;
+      text-shadow: 0 0 12px #2476c7;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: #75c7ff;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    main {
+      max-width: 1000px;
+      width: 90%;
+      margin: auto;
+    }
+
+    .article-header {
+      text-align: center;
+      padding: 35px 15px 20px;
+    }
+
+    .article-header h2,
+    .article-header h1 {
+      color: #75c7ff;
+      font-size: 2rem;
+    }
+
+    .article-header h1 {
+      margin: .83em 0;
+      text-shadow: 0 0 12px rgba(57, 143, 224, .2);
+    }
+
+    .article-header p {
+      color: #c9def5;
+      line-height: 1.8;
+    }
+
+    .article-content {
+      background: rgba(16, 35, 61, .94);
+      border: 1px solid #347fc2;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 25px 0;
+      box-shadow: 0 0 22px rgba(36, 118, 199, .18);
+    }
+
+    .article-content h2 {
+      color: #75c7ff;
+      margin-top: 32px;
+    }
+
+    .article-content h2:first-child {
+      margin-top: 0;
+    }
+
+    .article-content p {
+      color: #e0ecfa;
+      line-height: 1.85;
+      font-size: 1.04rem;
+    }
+
+    .article-content strong {
+      color: #9bdcff;
+    }
+
+    .article-image {
+      margin: 25px 0;
+      text-align: center;
+    }
+
+    .article-image img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      background: #020713;
+      border: 1px solid #398fe0;
+      border-radius: 12px;
+    }
+
+    .article-image figcaption {
+      color: #a9bfd8;
+      font-size: .9rem;
+      line-height: 1.6;
+      margin-top: 9px;
+    }
+
+    .article-image a {
+      color: #75c7ff;
+    }
+
+    .fact-box {
+      background: rgba(36, 118, 199, .16);
+      border-left: 4px solid #75c7ff;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 25px 0;
+      color: #e0ecfa;
+      line-height: 1.8;
+    }
+
+    .article-button {
+      display: inline-block;
+      background: #2476c7;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: .3s;
+    }
+
+    .article-button:hover {
+      background: #398fe0;
+      box-shadow: 0 0 15px #398fe0;
+    }
+
+    .comments-area {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 22px;
+      background: rgba(13, 31, 57, .96);
+      border: 1px solid #347fc2;
+      border-radius: 14px;
+      color: #eaf2ff;
+    }
+
+    .comments-area h2,
+    .comments-area h3 {
+      color: #9bcfff;
+    }
+
+    .comments-area label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+    }
+
+    .comments-area input,
+    .comments-area textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #52769b;
+      border-radius: 8px;
+      background: #07182c;
+      color: white;
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    .comments-area textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .comments-area button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #2878c7;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .comments-area button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .comment-card {
+      padding: 13px 15px;
+      margin: 12px 0;
+      background: rgba(35, 65, 101, .65);
+      border: 1px solid #345477;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-card p {
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+
+    .comment-meta {
+      color: #b6cce6;
+      font-size: .88rem;
+    }
+
+    .comment-status {
+      min-height: 1.5em;
+      color: #b9d8ff;
+    }
+
+    .comment-trap {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    footer {
+      background: rgba(5, 17, 39, .96);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #24466f;
+      color: #c9def5;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px;
+      }
+
+      header h1,
+      header .naglowek-bloga {
+        font-size: 1.5rem;
+      }
+
+      .menu-btn {
+        display: inline-block;
+        padding: 9px 18px;
+        border: 1px solid #347fc2;
+        border-radius: 10px;
+        background: #102b4c;
+        color: white;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      header nav {
+        display: none;
+        margin-top: 10px;
+      }
+
+      header.menu-open nav {
+        display: block;
+      }
+
+      header nav a {
+        display: block;
+        margin: 0;
+        padding: 10px;
+        border-top: 1px solid #24466f;
+      }
+
+      .article-content {
+        padding: 18px;
+      }
+
+      .article-header h2,
+      .article-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .comments-area {
+        padding: 16px;
+        margin: 18px 12px;
+      }
+
+      .comments-area button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="naglowek-bloga">🌌 ASTROBLOG ADAMA</div>
+
+    <button class="menu-btn" type="button"
+            aria-expanded="false" aria-controls="menu">
+      ☰ Menu
+    </button>
+
+    <nav id="menu">
+      <a href="index.html">Strona główna</a>
+      <a href="index.html#galeria">Galeria</a>
+      <a href="index.html#artykul">Czarne dziury</a>
+      <a href="index.html#onas">O mnie</a>
+      <a href="roman.html">Teleskop Roman</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="article-header">
+      <h1>🔭 Soczewkowanie grawitacyjne – Wszechświat jak gigantyczny teleskop</h1>
+
+      <p>
+        Czy grawitacja może działać jak lupa?
+        Okazuje się, że tak! Dzięki soczewkowaniu grawitacyjnemu
+        astronomowie mogą obserwować bardzo odległe galaktyki,
+        których normalnie nie byliby w stanie dostrzec.
+      </p>
+    </section>
+
+    <article class="article-content">
+
+      <h2>🌌 Czym jest soczewkowanie grawitacyjne?</h2>
+
+      <p>
+        Soczewkowanie grawitacyjne to niezwykłe zjawisko,
+        w którym światło pochodzące z odległego obiektu
+        zmienia kierunek podczas przechodzenia w pobliżu
+        bardzo masywnego ciała.
+      </p>
+
+      <p>
+        Takim obiektem może być galaktyka, gromada galaktyk
+        albo inny obiekt o ogromnej masie. Jego grawitacja
+        zakrzywia czasoprzestrzeń, a światło podąża po
+        zakrzywionej drodze.
+      </p>
+
+      <p>
+        W efekcie odległa galaktyka może wyglądać na
+        powiększoną, rozciągniętą, zniekształconą,
+        a czasami nawet pojawiać się na niebie w kilku
+        obrazach.
+      </p>
+
+      <figure class="article-image">
+        <img
+          src="https://cdn.esahubble.org/archives/images/large/heic0113c.jpg"
+          alt="Gromada galaktyk Abell 2218 – przykład soczewkowania grawitacyjnego"
+          loading="lazy">
+        <figcaption>
+          Gromada galaktyk Abell 2218. Jej ogromna masa
+          zakrzywia światło odległych galaktyk.
+          Źródło: NASA / ESA / A. Fruchter i zespół ERO.
+          <a href="https://esahubble.org/images/heic0113c/"
+             target="_blank" rel="noopener">
+            Zobacz opis zdjęcia ESA/Hubble
+          </a>.
+        </figcaption>
+      </figure>
+
+      <h2>🧠 Jak działa kosmiczna soczewka?</h2>
+
+      <p>
+        Wyobraź sobie, że między Ziemią a bardzo odległą
+        galaktyką znajduje się ogromna gromada galaktyk.
+        Jej masa jest tak wielka, że wpływa na drogę
+        światła docierającego do naszych teleskopów.
+      </p>
+
+      <p>
+        Światło nie musi wtedy podróżować po prostej linii.
+        Może zostać zakrzywione, a obraz odległej galaktyki
+        może zostać powiększony lub rozciągnięty.
+      </p>
+
+      <p>
+        To trochę tak, jakby Wszechświat sam zbudował
+        gigantyczny teleskop. Różnica polega na tym,
+        że zamiast szklanej soczewki wykorzystuje
+        grawitację.
+      </p>
+
+      <div class="fact-box">
+        <strong>Ciekawostka:</strong>
+        soczewkowanie grawitacyjne wynika z ogólnej teorii
+        względności Alberta Einsteina. Masa wpływa na
+        geometrię czasoprzestrzeni, a światło podąża
+        w tej zakrzywionej czasoprzestrzeni.
+      </div>
+
+      <h2>⭕ Pierścienie Einsteina</h2>
+
+      <p>
+        Jednym z najbardziej niezwykłych efektów
+        soczewkowania jest pierścień Einsteina.
+        Powstaje wtedy, gdy obserwator, masywny obiekt
+        soczewkujący i odległe źródło światła znajdują
+        się niemal na jednej linii.
+      </p>
+
+      <p>
+        Światło odległej galaktyki zostaje wtedy
+        zniekształcone w kształt pierścienia lub łuku
+        otaczającego bliższą galaktykę.
+      </p>
+
+      <figure class="article-image">
+        <img
+          src="https://cdn.esahubble.org/archives/images/large/sci25004a.jpg"
+          alt="Pierścień Einsteina – światło odległej galaktyki zakrzywione przez bliższą galaktykę"
+          loading="lazy">
+        <figcaption>
+          Przykład pierścienia Einsteina. Światło odległej
+          galaktyki zostało zakrzywione przez grawitację
+          galaktyki znajdującej się bliżej nas.
+          Źródło: ESA / Webb / NASA / CSA.
+          <a href="https://esahubble.org/images/sci25004a/"
+             target="_blank" rel="noopener">
+            Zobacz opis zdjęcia
+          </a>.
+        </figcaption>
+      </figure>
+
+      <h2>✖️ Krzyż Einsteina i wiele obrazów</h2>
+
+      <p>
+        Soczewkowanie grawitacyjne może czasami sprawić,
+        że jeden odległy obiekt zobaczymy w kilku miejscach
+        na niebie.
+      </p>
+
+      <p>
+        Szczególnym przykładem jest tak zwany Krzyż
+        Einsteina. W tym przypadku światło jednego
+        odległego kwazara dociera do nas kilkoma drogami,
+        tworząc cztery obrazy wokół bliższej galaktyki.
+      </p>
+
+      <figure class="article-image">
+        <img
+          src="https://cdn.esahubble.org/archives/images/large/heic0404b.jpg"
+          alt="Schemat różnych obrazów powstających w wyniku soczewkowania grawitacyjnego"
+          loading="lazy">
+        <figcaption>
+          Ilustracja różnych rodzajów soczewkowania:
+          pierścień Einsteina, Krzyż Einsteina oraz łuki
+          tworzone przez gromady galaktyk.
+          Źródło: ESA/Hubble.
+          <a href="https://esahubble.org/images/heic0404b/"
+             target="_blank" rel="noopener">
+            Zobacz oryginalną ilustrację
+          </a>.
+        </figcaption>
+      </figure>
+
+      <h2>🔬 Do czego astronomowie wykorzystują to zjawisko?</h2>
+
+      <p>
+        Soczewkowanie grawitacyjne jest bardzo ważnym
+        narzędziem współczesnej astronomii.
+        Dzięki niemu naukowcy mogą:
+      </p>
+
+      <ul>
+        <li>
+          obserwować bardzo odległe i słabe galaktyki,
+        </li>
+        <li>
+          badać rozkład masy w gromadach galaktyk,
+        </li>
+        <li>
+          poznawać rozmieszczenie ciemnej materii,
+        </li>
+        <li>
+          analizować obiekty znajdujące się we wczesnym Wszechświecie,
+        </li>
+        <li>
+          wykrywać niektóre planety poza Układem Słonecznym
+          za pomocą mikrosoczewkowania.
+        </li>
+      </ul>
+
+      <p>
+        Szczególnie interesujące jest badanie ciemnej materii.
+        Nie emituje ona światła, ale jej masa wpływa na
+        zakrzywienie światła pochodzącego z odległych galaktyk.
+        Astronomowie mogą więc badać jej rozmieszczenie
+        na podstawie obserwowanych zniekształceń.
+      </p>
+
+      <figure class="article-image">
+        <img
+          src="https://cdn.esahubble.org/archives/images/large/heic0814a.jpg"
+          alt="Gromada galaktyk Abell 2218 i rozciągnięte obrazy odległych galaktyk"
+          loading="lazy">
+        <figcaption>
+          Gromada Abell 2218 działa jak kosmiczna soczewka,
+          pozwalając badać znacznie dalsze obiekty.
+          Źródło: NASA / ESA / Johan Richard.
+          <a href="https://esahubble.org/images/heic0814a/"
+             target="_blank" rel="noopener">
+            Zobacz opis zdjęcia ESA/Hubble
+          </a>.
+        </figcaption>
+      </figure>
+
+      <h2>🌠 Trzy rodzaje soczewkowania</h2>
+
+      <p>
+        Astronomowie wyróżniają kilka sposobów obserwowania
+        tego zjawiska:
+      </p>
+
+      <p>
+        <strong>Silne soczewkowanie</strong> – może tworzyć
+        wyraźne łuki, pierścienie Einsteina i wiele obrazów
+        tego samego obiektu.
+      </p>
+
+      <p>
+        <strong>Słabe soczewkowanie</strong> – powoduje
+        niewielkie zniekształcenia kształtów wielu odległych
+        galaktyk. Naukowcy analizują je statystycznie.
+      </p>
+
+      <p>
+        <strong>Mikrosoczewkowanie</strong> – występuje,
+        gdy obiekt o dużej masie przechodzi na tle
+        odległego źródła światła. Może na krótki czas
+        zwiększyć jego obserwowaną jasność.
+      </p>
+
+      <h2>🚀 Dlaczego soczewkowanie jest tak ważne?</h2>
+
+      <p>
+        Bez soczewkowania grawitacyjnego wiele bardzo
+        odległych galaktyk byłoby trudniejszych do
+        zaobserwowania. To zjawisko pozwala astronomom
+        badać obiekty, których światło podróżowało
+        przez Wszechświat przez miliardy lat.
+      </p>
+
+      <p>
+        Pokazuje również, że grawitacja nie tylko
+        przyciąga obiekty, ale wpływa także na drogę
+        światła i sposób, w jaki widzimy kosmos.
+      </p>
+
+      <div class="fact-box">
+        <strong>Podsumowanie:</strong>
+        soczewkowanie grawitacyjne to naturalna kosmiczna
+        lupa. Dzięki niemu możemy obserwować odległe
+        galaktyki, badać ciemną materię i lepiej poznawać
+        historię Wszechświata.
+      </div>
+
+      <h2>📚 Źródła i dalsza lektura</h2>
+
+      <ul>
+        <li>
+          <a href="https://science.nasa.gov/missions/hubble/hubble-views-distant-galaxies-through-a-cosmic-lens/"
+             target="_blank" rel="noopener">
+            NASA – Hubble Views Distant Galaxies through a Cosmic Lens
+          </a>
+        </li>
+        <li>
+          <a href="https://esahubble.org/images/heic0113c/"
+             target="_blank" rel="noopener">
+            ESA/Hubble – The galaxy cluster Abell 2218
+          </a>
+        </li>
+        <li>
+          <a href="https://esahubble.org/images/heic0404b/"
+             target="_blank" rel="noopener">
+            ESA/Hubble – Different types of gravitational lenses
+          </a>
+        </li>
+      </ul>
+
+      <a href="index.html" class="article-button">
+        ← Wróć na stronę główną
+      </a>
+
+    </article>
+
+  </main>
+
+  <!-- KOMENTARZE – TEN SAM SYSTEM CO NA STRONIE GŁÓWNEJ -->
+  <section class="comments-area" aria-labelledby="comments-heading">
+
+    <h2 id="comments-heading">💬 Komentarze do artykułu</h2>
+
+    <p>
+      Masz pytanie lub własne przemyślenia na temat
+      soczewkowania grawitacyjnego? Napisz komentarz!
+      Pojawi się on po zatwierdzeniu przez administratora.
+    </p>
+
+    <form class="comment-form"
+          data-article="soczewkowanie-grawitacyjne">
+
+      <label for="comment-nickname-lensing">
+        Pseudonim (do 24 znaków)
+      </label>
+
+      <input
+        id="comment-nickname-lensing"
+        name="nickname"
+        maxlength="24"
+        required
+        autocomplete="nickname">
+
+      <label for="comment-body-lensing">
+        Treść komentarza (do 1000 znaków)
+      </label>
+
+      <textarea
+        id="comment-body-lensing"
+        name="body"
+        maxlength="1000"
+        required></textarea>
+
+      <div class="comment-trap" aria-hidden="true">
+        <label>
+          Nie wypełniaj tego pola
+          <input name="website" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+
+      <button type="submit">Wyślij komentarz</button>
+
+      <p class="comment-status"
+         role="status"
+         aria-live="polite"></p>
+
+    </form>
+
+    <h3>Opublikowane komentarze</h3>
+
+    <div class="comments-list" aria-live="polite">
+      <p>Ładowanie komentarzy…</p>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
+    <p>Zdjęcia: NASA, ESA i zespoły badawcze.</p>
+  </footer>
+
+  <!-- POŁĄCZENIE Z ISTNIEJĄCYM SUPABASE I KOMENTARZAMI -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+  <script src="supabase-config.js"></script>
+  <script src="comments.js"></script>
+
+  <!-- MENU MOBILNE -->
+  <script>
+    (function () {
+      var header = document.querySelector("header");
+      var btn = document.querySelector(".menu-btn");
+
+      if (!header || !btn) return;
+
+      function ustaw(otwarte) {
+        header.classList.toggle("menu-open", otwarte);
+        btn.setAttribute("aria-expanded", otwarte);
+        btn.textContent = otwarte ? "✕ Zamknij menu" : "☰ Menu";
+      }
+
+      btn.addEventListener("click", function () {
+        ustaw(!header.classList.contains("menu-open"));
+      });
+
+      document.querySelectorAll("#menu a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          ustaw(false);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

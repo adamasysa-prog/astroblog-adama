@@ -99,7 +99,6 @@
 
     .solar-sim-card p { color: #d7eaff; }
 
-    /* DWIE KARTY OBOK SIEBIE */
     .space-simulations {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -744,6 +743,7 @@
       <a href="kometa-halleya.html">Kometa Halleya</a>
       <a href="niebo-zima.html">Zimowe niebo</a>
       <a href="geminidy.html">Geminidy</a>
+      <a href="kalendarz-astronomiczny.html">📅 Kalendarz astronomiczny</a>
       <a href="roman.html">Teleskop Roman</a>
       <a href="#voyager-1">Voyager 1</a>
       <a href="#astro-quiz">Quiz astronomiczny</a>
@@ -849,7 +849,7 @@
           Otwórz interaktywną mapę 3D i poznaj trasę misji,
           której celem jest zbadanie lodowego księżyca Jowisza – Europy.
         </p>
-        <a href="europa-clipper-3d.html" class="article-button">
+        <a href="./europa-clipper-3d.html" class="article-button">
           Otwórz mapę 3D Europa Clipper →
         </a>
       </section>
@@ -1015,7 +1015,35 @@
       </a>
     </section>
 
-    <!-- NOWY ARTYKUŁ: CZARNE DZIURY -->
+    <!-- NOWY ARTYKUŁ: KALENDARZ ASTRONOMICZNY -->
+    <section id="kalendarz-grudzien" class="article-card" data-date="2026-12-14">
+      <div class="article-card-image">
+        <img
+          src="Kalendarz%20Astronomiczny%20Grudzie%C5%84%202026.png"
+          alt="Kalendarz astronomiczny Astroblogu Adama – grudzień 2026"
+          loading="lazy"
+        >
+      </div>
+
+      <h2>📅 Kalendarz Astronomiczny – Grudzień 2026</h2>
+
+      <p>
+        Co ciekawego wydarzy się na grudniowym niebie?
+        Poznaj najważniejsze zjawiska astronomiczne,
+        fazy Księżyca, roje meteorów i widoczność planet.
+      </p>
+
+      <p>
+        Geminidy, Ursydy, przesilenie zimowe i wiele
+        innych ciekawostek czeka na odkrycie!
+      </p>
+
+      <a href="kalendarz-astronomiczny.html" class="article-button">
+        📅 Otwórz kalendarz astronomiczny →
+      </a>
+    </section>
+    <!-- KONIEC NOWEGO ARTYKUŁU -->
+
     <section id="czarne-dziury" class="article-card" data-date="2026-12-13">
       <div class="article-card-image">
         <img
@@ -1041,7 +1069,40 @@
         Odkryj tajemnice czarnych dziur →
       </a>
     </section>
-    <!-- KONIEC NOWEGO ARTYKUŁU -->
+
+<!-- ARTYKUŁ: SOCZEWKOWANIE GRAWITACYJNE -->
+<section id="soczewkowanie-grawitacyjne"
+         class="article-card"
+         data-date="2026-12-15">
+
+  <div class="article-card-image">
+    <img
+      src="https://cdn.esahubble.org/archives/images/large/sci25004a.jpg"
+      alt="Pierścień Einsteina – przykład soczewkowania grawitacyjnego"
+      loading="lazy">
+  </div>
+
+  <h2>🌌 Soczewkowanie grawitacyjne – kosmiczna lupa</h2>
+
+  <p>
+    Czy grawitacja może działać jak gigantyczna lupa?
+    Poznaj niezwykłe zjawisko, dzięki któremu astronomowie
+    obserwują odległe galaktyki i badają tajemnice Wszechświata.
+  </p>
+
+  <p>
+    Dowiedz się, czym są pierścienie Einsteina,
+    jak powstają wielokrotne obrazy galaktyk
+    i co soczewkowanie mówi nam o ciemnej materii.
+  </p>
+
+  <a href="soczewkowanie-grawitacyjne.html"
+     class="article-button">
+    Odkryj soczewkowanie grawitacyjne →
+  </a>
+
+</section>
+<!-- KONIEC ARTYKUŁU -->
 
     <section id="astro-quiz" aria-label="Wielki quiz astronomiczny">
       <h2>🧠 Wielki Quiz Astronomiczny</h2>
@@ -1058,9 +1119,9 @@
     <section id="onas" class="about">
       <h2>👨‍🚀 O mnie – Adam</h2>
       <p>
-        Mam 11 lat i interesuję się astrofizyką.
-        Fascynują mnie czarne dziury, prawa rządzące
-        Wszechświatem oraz tajemnice jego powstania.
+         Jestem pasjonatem kosmosu i astrofizyki.
+  Fascynują mnie czarne dziury, prawa rządzące
+  Wszechświatem oraz tajemnice jego powstania.
       </p>
       <p>
         Mam własną teorię na temat powstania Wszechświata,
@@ -1119,6 +1180,8 @@
         return b._order - a._order;
       });
 
+      var pages = Math.ceil(cards.length / PER_PAGE);
+
       var wrap = document.createElement("section");
       wrap.className = "news-carousel";
       wrap.id = "najnowsze";
@@ -1133,7 +1196,6 @@
       firstCard.parentNode.insertBefore(wrap, firstCard);
       cards.forEach(function (c) { grid.appendChild(c); });
 
-      var pages = Math.ceil(cards.length / PER_PAGE);
       if (pages <= 1) return;
 
       var page = 0, timer = null, paused = false;

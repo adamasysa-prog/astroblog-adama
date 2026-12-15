@@ -1,0 +1,42 @@
+
+name: Aktualizacja danych NASA Horizons
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Przygotuj Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pobierz dane z NASA/JPL Horizons
+        run: python scripts/update_horizons.py
+
+      - name: Zapisz aktualne dane w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add dane-planety.json
+
+          if git diff --cached --quiet; then
+            echo "Dane nie uległy zmianie."
+          else
+            git commit -m "Aktualizacja danych NASA Horizons"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
