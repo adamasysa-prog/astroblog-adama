@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Poznaj gwiazdy neutronowe, pulsary i magnetary – niezwykle gęste pozostałości po wybuchach masywnych gwiazd.">
+  <title>Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach | Astroblog Adama</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --space-bg: #080d1b;
+      --space-panel: #111a30;
+      --space-text: #eaf0ff;
+      --space-muted: #b8c5df;
+      --space-accent: #8bc5ff;
+    }
+    body {
+      margin: 0;
+      background: var(--space-bg);
+      color: var(--space-text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+    }
+    .neutron-page {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+    .neutron-header, .neutron-footer {
+      text-align: center;
+      padding: 18px 0;
+    }
+    .neutron-header a, .neutron-footer a {
+      color: var(--space-accent);
+      text-decoration: none;
+    }
+    .neutron-hero {
+      background: linear-gradient(145deg, #172746, #101629 70%);
+      border: 1px solid #293b60;
+      border-radius: 18px;
+      padding: clamp(20px, 5vw, 42px);
+      margin: 18px 0 28px;
+    }
+    .neutron-hero h1 {
+      line-height: 1.2;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 16px;
+    }
+    .neutron-hero p, .neutron-section p, .neutron-section li {
+      color: var(--space-muted);
+    }
+    .neutron-hero img, .neutron-section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      margin: 22px 0 8px;
+    }
+    .neutron-caption {
+      font-size: .88rem;
+      color: #aab8d2;
+      text-align: center;
+      margin: 6px 0 22px;
+    }
+    .neutron-section {
+      background: var(--space-panel);
+      border: 1px solid #263653;
+      border-radius: 16px;
+      padding: clamp(18px, 4vw, 30px);
+      margin: 20px 0;
+    }
+    .neutron-section h2 {
+      color: #dceaff;
+      line-height: 1.3;
+      margin-top: 0;
+    }
+    .neutron-fact {
+      border-left: 4px solid var(--space-accent);
+      padding: 12px 18px;
+      margin: 20px 0;
+      background: #172541;
+      border-radius: 0 10px 10px 0;
+      color: var(--space-text);
+    }
+    .neutron-sources a { color: var(--space-accent); }
+    .neutron-back {
+      display: inline-block;
+      margin: 12px 0 24px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #20385e;
+      color: white;
+      text-decoration: none;
+    }
+    .comments-area {
+      background: var(--space-panel);
+      border: 1px solid #263653;
+      border-radius: 16px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-top: 28px;
+    }
+    .comment-form label { display: block; margin: 12px 0 6px; }
+    .comment-form input, .comment-form textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #536789;
+      background: #091225;
+      color: white;
+      font: inherit;
+    }
+    .comment-form textarea { min-height: 120px; resize: vertical; }
+    .comment-form button {
+      margin-top: 14px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #3478bd;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    .comment-status, .comments-list { color: var(--space-muted); }
+    .comment-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <main class="neutron-page">
+    <header class="neutron-header">
+      <a href="index.html">← Powrót do Astroblogu Adama</a>
+    </header>
+
+    <article>
+      <section class="neutron-hero">
+        <h1>⭐ Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach</h1>
+        <p>
+          Wyobraź sobie obiekt, który ma masę większą od masy Słońca, a jednocześnie
+          rozmiary porównywalne z miastem. To właśnie gwiazda neutronowa – jedna
+          z najbardziej niezwykłych pozostałości po życiu masywnej gwiazdy.
+        </p>
+        <img
+          src="https://ras.ac.uk/sites/default/files/2024-07/Goddard-Pulsar.jpg"
+          alt="Artystyczna wizja gwiazdy neutronowej z polami magnetycznymi i wiązkami promieniowania"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images-assets.nasa.gov/image/PIA16695/PIA16695~orig.jpg';"
+        >
+        <p class="neutron-caption">Artystyczna wizja ekstremalnego obiektu gwiazdowego. Ilustracja: NASA.</p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>1. Czym jest gwiazda neutronowa?</h2>
+        <p>
+          Gwiazda neutronowa to bardzo gęsta pozostałość jądra masywnej gwiazdy,
+          która zakończyła życie wybuchem supernowej. Podczas zapadania się jądra
+          materia zostaje ściśnięta do ogromnej gęstości. W takich warunkach
+          protony i elektrony mogą łączyć się, tworząc neutrony.
+        </p>
+        <p>
+          Typowa gwiazda neutronowa może mieć masę większą niż masa Słońca,
+          a jej średnica wynosi zaledwie kilkanaście–kilkadziesiąt kilometrów.
+          Nie jest więc zwykłą, świecącą gwiazdą podobną do Słońca, lecz
+          niezwykle zwartym obiektem.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>2. Jak powstaje gwiazda neutronowa?</h2>
+        <p>
+          Masywna gwiazda przez miliony lat wytwarza energię w swoim wnętrzu.
+          Gdy kończy się paliwo jądrowe, ciśnienie podtrzymujące jej jądro słabnie
+          i grawitacja może doprowadzić do gwałtownego zapadania się centralnej
+          części gwiazdy. Zewnętrzne warstwy zostają wyrzucone w przestrzeń
+          podczas wybuchu supernowej.
+        </p>
+        <p>
+          Jeśli pozostałe jądro ma odpowiednie właściwości, jego zapadanie
+          zatrzymuje się i powstaje gwiazda neutronowa. W innych warunkach
+          pozostałość może zapadać się dalej, tworząc czarną dziurę.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>3. Niewyobrażalna gęstość</h2>
+        <p>
+          Materia gwiazdy neutronowej jest ściśnięta tak mocno, że jej gęstość
+          trudno porównać z czymkolwiek spotykanym na Ziemi. NASA podaje
+          obrazowe porównanie: łyżeczka takiej materii miałaby masę rzędu
+          milionów ton.
+        </p>
+        <div class="neutron-fact">
+          <strong>Ciekawostka:</strong> gwiazda neutronowa może upakować masę
+          większą od masy Słońca w kuli o rozmiarach dużego miasta.
+        </div>
+        <p>
+          To właśnie ogromna gęstość sprawia, że grawitacja przy powierzchni
+          gwiazdy neutronowej jest niezwykle silna. Jej wnętrze jest naturalnym
+          laboratorium do badania materii w warunkach, których nie potrafimy
+          odtworzyć w zwykłym laboratorium.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>4. Pulsary – kosmiczne latarnie</h2>
+        <p>
+          Niektóre gwiazdy neutronowe obracają się bardzo szybko i wysyłają
+          wiązki promieniowania w pobliżu swoich biegunów magnetycznych.
+          Jeśli taka wiązka podczas obrotu omiata Ziemię, teleskopy rejestrują
+          regularne impulsy. Takie obiekty nazywamy pulsarami.
+        </p>
+        <p>
+          Można porównać je do latarni morskiej: źródło światła obraca się,
+          a obserwator widzi błysk za każdym razem, gdy wiązka skieruje się
+          w jego stronę. Pulsary obserwuje się między innymi w falach radiowych,
+          promieniowaniu rentgenowskim i gamma.
+        </p>
+        <img
+          src="https://chandra.harvard.edu/deadstar/images/vela_sm.png"
+          alt="Artystyczna wizualizacja pulsara i jego wiązek promieniowania"
+          loading="lazy"
+        >
+        <p class="neutron-caption">Wizualizacja pulsara – szybko obracającej się gwiazdy neutronowej. Ilustracja: NASA.</p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>5. Magnetary – gwiazdy o potężnych polach magnetycznych</h2>
+        <p>
+          Magnetary to szczególny rodzaj gwiazd neutronowych wyróżniający się
+          wyjątkowo silnym polem magnetycznym. Potrafią emitować krótkie,
+          intensywne rozbłyski promieniowania rentgenowskiego i gamma.
+          Naukowcy badają je, aby lepiej zrozumieć zachowanie materii
+          i pól magnetycznych w ekstremalnych warunkach.
+        </p>
+        <p>
+          Nie każdy pulsar jest magnetarem i nie każdy magnetar obserwujemy
+          jako typowego pulsara – są to nazwy opisujące różne właściwości
+          gwiazd neutronowych.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>6. Co się dzieje, gdy zderzą się dwie gwiazdy neutronowe?</h2>
+        <p>
+          Niektóre gwiazdy neutronowe krążą wokół siebie w układach podwójnych.
+          Z czasem mogą tracić energię orbitalną, emitując fale grawitacyjne,
+          i zbliżać się do siebie. Ich połączenie jest jednym z najbardziej
+          energetycznych zjawisk we Wszechświecie.
+        </p>
+        <p>
+          Takie zderzenia mogą wytwarzać ciężkie pierwiastki i wysyłać sygnały,
+          które astronomowie obserwują na różne sposoby: jako fale grawitacyjne
+          oraz promieniowanie elektromagnetyczne. Dzięki temu można badać jedno
+          kosmiczne wydarzenie za pomocą kilku rodzajów obserwacji.
+        </p>
+        <p class="neutron-caption">
+          Zobacz także
+          <a href="https://www.nasa.gov/image-article/neutron-stars-collide/"
+             target="_blank" rel="noopener noreferrer">oficjalną ilustrację NASA przedstawiającą zderzenie dwóch gwiazd neutronowych</a>.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>7. Jak astronomowie je badają?</h2>
+        <p>
+          Gwiazdy neutronowe są obserwowane przez teleskopy rejestrujące różne
+          rodzaje promieniowania, między innymi fale radiowe, promieniowanie
+          rentgenowskie i gamma. Przy zderzeniach gwiazd neutronowych naukowcy
+          mogą dodatkowo wykrywać fale grawitacyjne – drobne zaburzenia
+          czasoprzestrzeni.
+        </p>
+        <p>
+          Połączenie wielu metod obserwacji pozwala poznawać masę, obrót,
+          pole magnetyczne i otoczenie tych niezwykłych obiektów.
+        </p>
+      </section>
+
+      <section class="neutron-section">
+        <h2>Podsumowanie</h2>
+        <p>
+          Gwiazdy neutronowe pokazują, jak niezwykłe mogą być końcowe etapy
+          życia gwiazd. Są małe w porównaniu ze zwykłymi gwiazdami, ale
+          zawierają ogromną masę. Wśród nich znajdują się pulsary i magnetary,
+          a ich zderzenia pomagają badać fale grawitacyjne oraz pochodzenie
+          ciężkich pierwiastków.
+        </p>
+        <div class="neutron-fact">
+          Kosmos kryje obiekty, które brzmią jak science fiction, ale są
+          prawdziwymi laboratoriami natury.
+        </div>
+      </section>
+
+      <section class="neutron-section neutron-sources">
+        <h2>Źródła i materiały</h2>
+        <ul>
+          <li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/" target="_blank" rel="noopener noreferrer">NASA – Pulsary i gwiazdy neutronowe</a></li>
+          <li><a href="https://science.nasa.gov/svs/neutron-star-merge/" target="_blank" rel="noopener noreferrer">NASA – łączenie się gwiazd neutronowych</a></li>
+          <li><a href="https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/" target="_blank" rel="noopener noreferrer">NASA – ciekawostki o gwiazdach neutronowych</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <a class="neutron-back" href="index.html">← Wróć na stronę główną</a>
+
+    <section class="comments-area" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">💬 Komentarze do artykułu</h2>
+      <form class="comment-form" data-article="gwiazdy-neutronowe">
+        <label for="comment-nickname-neutron">Pseudonim (do 24 znaków)</label>
+        <input id="comment-nickname-neutron" name="nickname" maxlength="24" required autocomplete="nickname">
+
+        <label for="comment-body-neutron">Treść komentarza (do 1000 znaków)</label>
+        <textarea id="comment-body-neutron" name="body" maxlength="1000" required></textarea>
+
+        <div class="comment-trap" aria-hidden="true">
+          <label>Nie wypełniaj tego pola
+            <input name="website" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <button type="submit">Wyślij komentarz</button>
+        <p class="comment-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h3>Opublikowane komentarze</h3>
+      <div class="comments-list" aria-live="polite">
+        <p>Ładowanie komentarzy…</p>
+      </div>
+    </section>
+
+    <footer class="neutron-footer">
+      <p>© Astroblog Adama</p>
+      <a href="index.html">Strona główna</a>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+  <script src="supabase-config.js"></script>
+  <script src="comments.js"></script>
+</body>
+</html>
