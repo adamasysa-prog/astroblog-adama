@@ -12,6 +12,10 @@
   <meta property="og:title" content="Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach | Astroblog Adama">
   <meta property="og:description" content="Poznaj gwiazdy neutronowe, pulsary, magnetary i zderzenia tych niezwykłych pozostałości po gwiezdnych eksplozjach.">
   <meta property="og:url" content="https://astroblog.com.pl/gwiazdy-neutronowe.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="wspolne.css">
   <meta property="og:image" content="https://astroblog.com.pl/og-astroblog.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -147,6 +151,20 @@
       margin-top: 0;
     }
 
+    .tag {
+      color: #83c5ff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1.tytul {
+      color: #8fcaff;
+      line-height: 1.25;
+      font-size: clamp(28px, 5vw, 38px);
+      margin: 12px 0;
+    }
     article h3 {
       color: #75c7ff !important;
       margin-top: 30px;
@@ -332,20 +350,26 @@
 
 <body>
 
-  <header>
-    <h1>⭐ ASTROBLOG ADAMA</h1>
-
-    <nav aria-label="Nawigacja">
+  <div class="ab-bar">
+    <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+    <span class="ab-linki">
       <a href="index.html">Strona główna</a>
-      <a href="index.html#najnowsze">Najnowsze artykuły</a>
-      <a href="soczewkowanie-grawitacyjne.html">Soczewkowanie grawitacyjne</a>
-    </nav>
+      <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+      <a href="index.html#astro-quiz">Quiz</a>
+      <a href="index.html#onas">O mnie</a>
+    </span>
+  </div>
+
+  <header>
+    <p class="naglowek-bloga">ASTROBLOG ADAMA</p>
+    <p>Odkrywamy tajemnice Wszechświata</p>
   </header>
 
   <main>
     <article>
 
-      <h2>⭐ Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach</h2>
+      <div class="tag">Gwiazdy • Pozostałości po supernowych</div>
+      <h1 class="tytul">Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach</h1>
 
       <img class="hero-image"
         src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia23/pia23863/PIA23863.jpg?fit=clip&amp;h=900&amp;w=1536"
@@ -535,10 +559,12 @@
   <script src="supabase-config.js"></script>
   <script src="comments.js"></script>
 
-  <footer>
-    <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
+  <div class="ab-stopka">
+    <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
     <p>Ilustracja: NASA/JPL-Caltech.</p>
-  </footer>
+    <p><a href="index.html">← Wróć na stronę główną</a></p>
+  </div>
+  <script src="music.js"></script>
 
 </body>
 </html>
