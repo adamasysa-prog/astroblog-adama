@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Poznaj gwiazdy neutronowe, pulsary, magnetary i zderzenia tych niezwykłych pozostałości po gwiezdnych eksplozjach.">
+  <title>Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach | Astroblog Adama</title>
+  <link rel="canonical" href="https://astroblog.com.pl/gwiazdy-neutronowe.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Astroblog Adama">
+  <meta property="og:title" content="Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach | Astroblog Adama">
+  <meta property="og:description" content="Poznaj gwiazdy neutronowe, pulsary, magnetary i zderzenia tych niezwykłych pozostałości po gwiezdnych eksplozjach.">
+  <meta property="og:url" content="https://astroblog.com.pl/gwiazdy-neutronowe.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="wspolne.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background-color: #030817;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+        radial-gradient(2px 2px at 100px 150px, #9bdcff 99%, transparent),
+        radial-gradient(1px 1px at 200px 80px, white 99%, transparent),
+        radial-gradient(2px 2px at 300px 220px, white 99%, transparent);
+      background-size: 550px 350px;
+      background-attachment: fixed;
+      color: #eaf2ff;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      display: block !important;
+      visibility: visible !important;
+      background: rgba(5, 17, 39, .97);
+      text-align: center;
+      padding: 25px 15px;
+      border-bottom: 1px solid #24466f;
+    }
+
+    header h1 {
+      color: #75c7ff;
+      text-shadow: 0 0 12px #2476c7;
+      margin: 0 0 15px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid #398fe0;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      background: #2476c7;
+    }
+
+    main {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      max-width: 1000px;
+      width: 92%;
+      margin: 30px auto;
+      min-height: 200px;
+    }
+
+    main article {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      margin: 30px 0;
+      padding: 28px;
+      background: rgba(16, 35, 61, .97);
+      border: 1px solid #398fe0;
+      border-radius: 16px;
+      color: #eaf2ff !important;
+      line-height: 1.8;
+      box-shadow: 0 0 20px rgba(36, 118, 199, .2);
+    }
+
+    article h2 {
+      color: #75c7ff !important;
+      font-size: 1.8rem;
+      margin-top: 0;
+    }
+
+    .tag {
+      color: #83c5ff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1.tytul {
+      color: #8fcaff;
+      line-height: 1.25;
+      font-size: clamp(28px, 5vw, 38px);
+      margin: 12px 0;
+    }
+
+    article h3 {
+      color: #75c7ff !important;
+      margin-top: 30px;
+      font-size: 1.25rem;
+    }
+
+    article p {
+      color: #eaf2ff !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block !important;
+      margin: 20px auto;
+    }
+
+    .image-credit {
+      color: #b6cce6 !important;
+      font-size: .9rem;
+    }
+
+    .image-credit a {
+      color: #75c7ff;
+    }
+
+    .fact {
+      display: block !important;
+      margin: 22px 0;
+      padding: 18px;
+      border-left: 4px solid #75c7ff;
+      background: rgba(36, 118, 199, .16);
+      border-radius: 8px;
+      color: #eaf2ff;
+    }
+
+    .article-button {
+      display: inline-block;
+      background: #2476c7;
+      color: white !important;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px 8px 0 0;
+      border: 1px solid #398fe0;
+    }
+
+    .article-button:hover {
+      background: #398fe0;
+    }
+
+    .comments-area {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      max-width: 900px;
+      margin: 26px auto;
+      padding: 22px;
+      width: 92%;
+      background: rgba(13, 31, 57, .97);
+      border: 1px solid #347fc2;
+      border-radius: 14px;
+      color: #eaf2ff;
+    }
+
+    .comments-area h2,
+    .comments-area h3 {
+      color: #9bcfff;
+      margin-top: 0;
+    }
+
+    .comments-area label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+    }
+
+    .comments-area input,
+    .comments-area textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #52769b;
+      border-radius: 8px;
+      background: #07182c;
+      color: #fff;
+      font: inherit;
+    }
+
+    .comments-area textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .comments-area button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #2878c7;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .comment-status {
+      min-height: 1.5em;
+      color: #b9d8ff;
+    }
+
+    .comment-trap {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    .comment-card {
+      padding: 13px 15px;
+      margin: 12px 0;
+      background: rgba(35, 65, 101, .65);
+      border: 1px solid #345477;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-card p {
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+
+    .comment-meta {
+      color: #b6cce6;
+      font-size: .88rem;
+    }
+
+    footer {
+      display: block !important;
+      background: rgba(5, 17, 39, .97);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #24466f;
+      color: #b6cce6;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px;
+      }
+
+      main article {
+        padding: 17px;
+      }
+
+      article h2 {
+        font-size: 1.45rem;
+      }
+
+      .comments-area {
+        padding: 16px;
+        margin: 18px auto;
+      }
+
+      .comments-area button {
+        width: 100%;
+      }
+
+      .article-button {
+        display: block;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ab-bar">
+    <a class="ab-logo" href="index.html">🌌 ASTROBLOG ADAMA</a>
+    <span class="ab-linki">
+      <a href="index.html">Strona główna</a>
+      <a href="uklad-sloneczny/index.html">Układ Słoneczny 3D</a>
+      <a href="index.html#astro-quiz">Quiz</a>
+      <a href="index.html#onas">O mnie</a>
+    </span>
+  </div>
+
+  <header>
+    <p class="naglowek-bloga">ASTROBLOG ADAMA</p>
+    <p>Odkrywamy tajemnice Wszechświata</p>
+  </header>
+
+  <main>
+    <article>
+
+      <div class="tag">Gwiazdy • Pozostałości po supernowych</div>
+      <h1 class="tytul">Gwiazdy neutronowe – niezwykłe pozostałości po gwiezdnych eksplozjach</h1>
+
+      <img class="hero-image"
+        src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia23/pia23863/PIA23863.jpg?fit=clip&amp;h=900&amp;w=1536"
+        alt="Ilustracja NASA przedstawiająca różne rodzaje gwiazd neutronowych"
+        loading="eager">
+
+      <p class="image-credit">
+        Ilustracja: NASA/JPL-Caltech.
+        <a href="https://science.nasa.gov/photojournal/different-types-of-neutron-stars-illustration/" target="_blank" rel="noopener">
+          Źródło ilustracji NASA
+        </a>.
+      </p>
+
+      <p>
+        Gwiazdy neutronowe należą do najbardziej niezwykłych obiektów we Wszechświecie.
+        Są pozostałościami jąder masywnych gwiazd, które zakończyły życie w potężnych
+        eksplozjach supernowych. Choć mają rozmiary porównywalne z miastem, mogą
+        zawierać więcej masy niż Słońce.
+      </p>
+
+      <h3>1. Czym jest gwiazda neutronowa?</h3>
+
+      <p>
+        To bardzo zwarty obiekt powstały, gdy jądro masywnej gwiazdy zapada się pod
+        wpływem własnej grawitacji. Podczas tego procesu materia zostaje ściśnięta
+        do ogromnej gęstości. Elektrony i protony mogą łączyć się, tworząc neutrony.
+        W rezultacie pozostaje niezwykle gęste jądro gwiazdy.
+      </p>
+
+      <p>
+        Typowa gwiazda neutronowa ma około 20 kilometrów średnicy, a jej masa może
+        być większa od masy Słońca. To oznacza, że materia jest w niej upakowana
+        niewyobrażalnie ciasno.
+      </p>
+
+      <div class="fact">
+        <strong>Ciekawostka:</strong> gdyby udało się zabrać na Ziemię niewielką
+        ilość materii z gwiazdy neutronowej, ważyłaby niewyobrażalnie dużo.
+        Nie jest to jednak materiał, który można bezpiecznie przenieść lub przechowywać
+        w zwykłych warunkach.
+      </div>
+
+      <h3>2. Jak powstają gwiazdy neutronowe?</h3>
+
+      <p>
+        Masywna gwiazda przez miliony lat wytwarza energię w swoim wnętrzu dzięki
+        reakcjom jądrowym. Kiedy kończy się paliwo, które podtrzymywało jej strukturę,
+        jądro może gwałtownie się zapaść. Zewnętrzne warstwy gwiazdy zostają wyrzucone
+        w przestrzeń podczas eksplozji supernowej, a w centrum może pozostać gwiazda
+        neutronowa.
+      </p>
+
+      <p>
+        Nie każda gwiazda kończy w ten sposób. Ostateczny los zależy między innymi
+        od masy jądra pozostałego po zapadnięciu. W odpowiednich warunkach może
+        powstać gwiazda neutronowa, a przy większej masie – czarna dziura.
+      </p>
+
+      <h3>3. Pulsary – kosmiczne latarnie</h3>
+
+      <p>
+        Niektóre gwiazdy neutronowe obracają się bardzo szybko i emitują wiązki
+        promieniowania z okolic swoich biegunów magnetycznych. Jeśli taka wiązka
+        podczas obrotu omiata Ziemię, teleskopy rejestrują regularne impulsy.
+        Takie obiekty nazywamy pulsarami.
+      </p>
+
+      <p>
+        Można porównać je do latarni morskiej: źródło światła się obraca, a obserwator
+        widzi błysk za każdym razem, gdy wiązka skieruje się w jego stronę.
+      </p>
+
+      <h3>4. Magnetary – niezwykle silne pola magnetyczne</h3>
+
+      <p>
+        Magnetary to szczególny rodzaj gwiazd neutronowych, wyróżniający się
+        wyjątkowo silnym polem magnetycznym. Mogą emitować krótkie, intensywne
+        rozbłyski promieniowania rentgenowskiego i gamma. Naukowcy badają je,
+        aby lepiej zrozumieć zachowanie materii w ekstremalnych warunkach.
+      </p>
+
+      <h3>5. Co się dzieje, gdy zderzą się dwie gwiazdy neutronowe?</h3>
+
+      <p>
+        W niektórych układach podwójnych dwie gwiazdy neutronowe krążą wokół wspólnego
+        środka masy. Z czasem mogą zbliżać się do siebie i połączyć. Takie zdarzenie
+        może wytworzyć fale grawitacyjne – zmarszczki czasoprzestrzeni – oraz jasny
+        rozbłysk promieniowania.
+      </p>
+
+      <p>
+        Podczas zderzenia część materii zostaje wyrzucona w przestrzeń. Zachodzą
+        w niej reakcje jądrowe, które mogą prowadzić do powstawania ciężkich
+        pierwiastków, na przykład złota i platyny.
+      </p>
+
+      <h3>6. Jak astronomowie je badają?</h3>
+
+      <p>
+        Gwiazdy neutronowe obserwuje się między innymi w zakresie fal radiowych,
+        promieniowania rentgenowskiego i gamma. Teleskopy kosmiczne, takie jak
+        obserwatorium NICER na Międzynarodowej Stacji Kosmicznej, pomagają badać
+        ich rozmiary, masy i właściwości materii w ekstremalnych warunkach.
+        Detektory fal grawitacyjnych pozwalają natomiast badać niektóre zderzenia
+        gwiazd neutronowych.
+      </p>
+
+      <div class="fact">
+        <strong>Zapamiętaj:</strong> pulsar nie jest innym rodzajem obiektu niż
+        gwiazda neutronowa – to gwiazda neutronowa obserwowana dzięki regularnym
+        impulsom promieniowania.
+      </div>
+
+      <h3>Podsumowanie</h3>
+
+      <p>
+        Gwiazdy neutronowe pokazują, jak niezwykłe mogą być pozostałości po życiu
+        masywnych gwiazd. Ich ogromna gęstość, szybki obrót i potężne pola magnetyczne
+        sprawiają, że są naturalnymi laboratoriami fizyki. Dzięki ich obserwacjom
+        poznajemy zachowanie materii, grawitacji i czasoprzestrzeni.
+      </p>
+
+      <p>
+        <a class="article-button" href="index.html">← Wróć na stronę główną</a>
+
+        <a class="article-button"
+          href="https://science.nasa.gov/universe/stars/neutron-stars/"
+          target="_blank" rel="noopener">
+          Więcej o gwiazdach neutronowych – NASA
+        </a>
+      </p>
+
+    </article>
+  </main>
+
+  <section class="comments-area" aria-labelledby="comments-heading">
+
+    <h2 id="comments-heading">💬 Komentarze do artykułu</h2>
+
+    <p>
+      Możesz podzielić się pytaniem lub przemyśleniem.
+      Komentarz pojawi się po zatwierdzeniu przez administratora.
+    </p>
+
+    <form class="comment-form" data-article="gwiazdy-neutronowe">
+
+      <label for="comment-nickname-neutron">Pseudonim (do 24 znaków)</label>
+
+      <input
+        id="comment-nickname-neutron"
+        name="nickname"
+        maxlength="24"
+        required
+        autocomplete="nickname">
+
+      <label for="comment-body-neutron">Treść komentarza (do 1000 znaków)</label>
+
+      <textarea
+        id="comment-body-neutron"
+        name="body"
+        maxlength="1000"
+        required>
+      </textarea>
+
+      <div class="comment-trap" aria-hidden="true">
+        <label>
+          Nie wypełniaj tego pola
+          <input name="website" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+
+      <button type="submit">Wyślij komentarz</button>
+
+      <p class="comment-status" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <h3>Opublikowane komentarze</h3>
+
+    <div class="comments-list" aria-live="polite">
+      <p>Ładowanie komentarzy…</p>
+    </div>
+
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+  <script src="supabase-config.js"></script>
+  <script src="comments.js"></script>
+
+  <div class="ab-stopka">
+    <p>© 2026 ASTROBLOG ADAMA · Kosmos jest fascynujący!</p>
+    <p>Ilustracja: NASA/JPL-Caltech.</p>
+    <p><a href="index.html">← Wróć na stronę główną</a></p>
+  </div>
+  <script src="music.js"></script>
+
+</body>
+</html>
