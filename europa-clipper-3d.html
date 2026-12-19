@@ -13,6 +13,39 @@
 <meta property="og:site_name" content="Astroblog Adama">
 <meta property="og:description" content="Interaktywna mapa 3D lotu sondy NASA Europa Clipper do Jowisza: pozycja sondy, odległość od Ziemi i prędkość (dane NASA/JPL Horizons).">
 <meta property="og:url" content="https://astroblog.com.pl/europa-clipper-3d.html">
+<meta property="og:image" content="https://astroblog.com.pl/og-astroblog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Astroblog Adama – blog o astronomii i kosmosie">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Europa Clipper — Mission Control",
+  "description": "Interaktywna mapa 3D lotu sondy NASA Europa Clipper do Jowisza: pozycja sondy, odległość od Ziemi i prędkość (dane NASA/JPL Horizons).",
+  "url": "https://astroblog.com.pl/europa-clipper-3d.html",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://astroblog.com.pl/og-astroblog.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "inLanguage": "pl-PL",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-15",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Astroblog Adama",
+    "url": "https://astroblog.com.pl/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Astroblog Adama",
+    "url": "https://astroblog.com.pl/"
+  }
+}
+</script>
 <meta property="og:title" content="Europa Clipper — Mission Control">
 
 <script type="importmap">
@@ -391,6 +424,36 @@ button:focus-visible {
   pointer-events: auto;
 }
 .powrot-blog:hover { background: rgba(36, 118, 199, 0.35); }
+
+/* Panel zwijany na telefonie: na wąskim ekranie startuje zwinięty,
+   żeby było widać mapę. Na komputerze przycisk jest ukryty, a panel zawsze otwarty. */
+.panel-toggle { display: none; }
+
+@media (max-width: 650px) {
+  .panel-toggle {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .panel.zwiniety {
+    width: auto;
+    padding: 6px;
+    overflow: visible;
+  }
+
+  .panel.zwiniety .panel-toggle { margin-bottom: 0; }
+
+  .panel.zwiniety > :not(.panel-toggle) { display: none; }
+
+  .powrot-blog {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 9px;
+    margin-right: 6px;
+  }
+}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -416,6 +479,7 @@ button:focus-visible {
 </header>
 
 <aside class="panel">
+  <button class="panel-toggle" id="panelToggle" type="button"></button>
   <div class="eyebrow">NASA / JPL MISSION</div>
   <h2>Europa Clipper</h2>
   <div class="subtitle">
@@ -491,6 +555,26 @@ button:focus-visible {
   <button id="resetCamera">Reset kamery</button>
   <button id="refreshData">Odśwież dane</button>
 </div>
+
+<script>
+// Zwijanie panelu na telefonie (≤ 650 px): startuje zwinięty, dotknięcie przycisku go rozwija.
+(function () {
+  const panel = document.querySelector(".panel");
+  const btn = document.querySelector("#panelToggle");
+
+  function ustaw(zwiniety) {
+    panel.classList.toggle("zwiniety", zwiniety);
+    btn.textContent = zwiniety ? "📡 Dane misji ▾" : "Zwiń panel ▴";
+    btn.setAttribute("aria-expanded", String(!zwiniety));
+  }
+
+  btn.addEventListener("click", () => {
+    ustaw(!panel.classList.contains("zwiniety"));
+  });
+
+  ustaw(window.matchMedia("(max-width: 650px)").matches);
+})();
+</script>
 
 <script type="module">
 import * as THREE from "three";
