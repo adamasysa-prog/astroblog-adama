@@ -1,4 +1,3 @@
-
 import csv
 import io
 import json
@@ -22,7 +21,7 @@ PLANETS = {
 SPACECRAFT_ID = "-159"
 
 
-def get_horizons_data(object_id, start_time, stop_time):
+def get_horizons_data(object_id, start_time, stop_time, step="1 d", series=False):
     params = {
         "format": "json",
         "COMMAND": f"'{object_id}'",
@@ -37,7 +36,7 @@ def get_horizons_data(object_id, start_time, stop_time):
         "OUT_UNITS": "'AU-D'",
         "START_TIME": f"'{start_time}'",
         "STOP_TIME": f"'{stop_time}'",
-        "STEP_SIZE": "'1 d'",
+        "STEP_SIZE": f"'{step}'",
     }
 
     url = API_URL + "?" + urllib.parse.urlencode(params)
@@ -73,6 +72,8 @@ def get_horizons_data(object_id, start_time, stop_time):
 
     reader = csv.reader(io.StringIO(data_section))
 
+    rows = []
+
     for row in reader:
         values = [value.strip() for value in row]
 
@@ -93,6 +94,10 @@ def get_horizons_data(object_id, start_time, stop_time):
         except ValueError:
             continue
 
+        if series:
+            rows.append([float(values[0])] + [round(n, 4) for n in numbers[:3]])
+            continue
+
         return {
             "x": numbers[0],
             "y": numbers[1],
@@ -101,6 +106,9 @@ def get_horizons_data(object_id, start_time, stop_time):
             "vy": numbers[4],
             "vz": numbers[5],
         }
+
+    if rows:
+        return rows
 
     raise RuntimeError(
         f"Nie udało się odczytać wektorów obiektu {object_id}. "
@@ -157,6 +165,18 @@ def main():
         "planets": planets_data,
         "spacecraft": spacecraft_data,
     }
+
+    # Trasa dla suwaka czasu. Jej błąd nie blokuje bieżących danych.
+    try:
+        ids = dict(PLANETS, spacecraft=SPACECRAFT_ID)
+        output["trasa"] = {
+            name: get_horizons_data(
+                object_id, "2024-10-16", "2030-04-01", "10 d", True
+            )
+            for name, object_id in ids.items()
+        }
+    except Exception as error:
+        print("Nie pobrano trasy:", error)
 
     # Zapis pliku w głównym folderze repozytorium
     output_path = (
