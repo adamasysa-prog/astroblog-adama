@@ -505,6 +505,18 @@ button:focus-visible {
 
   <div class="separator"></div>
 
+  <div id="tripBox" hidden>
+    <h3 class="section-title">Podróż w czasie</h3>
+    <div class="metric">
+      <strong id="tripDate">Teraz</strong>
+      <input type="range" id="tripSlider" min="0" value="0" style="width:100%" aria-label="Data podróży">
+      <button type="button" id="tripPlay">▶ Odtwórz</button>
+      <button type="button" id="tripNow">Teraz</button>
+      <span>Jasna linia: trasa przebyta, przerywana: przed sondą. Liczby w panelu dotyczą chwili obecnej.</span>
+    </div>
+    <div class="separator"></div>
+  </div>
+
   <h3 class="section-title">Dane sondy</h3>
 
   <div class="data-grid">
@@ -1539,7 +1551,81 @@ function updateSelectedPanel(object) {
 // WCZYTYWANIE EPHEMERYD
 // ======================================================
 
+// Suwak czasu: trasa z NASA/JPL Horizons (punkty co 10 dni).
+let trip = null, tripIndex = null, tripTimer = null, pastLine, futureLine;
+const tripSlider = document.querySelector("#tripSlider");
+const tripPlay = document.querySelector("#tripPlay");
+
+function setupTrip(data) {
+  if (trip || !data.trasa) return;
+  trip = data.trasa;
+  const points = trip.spacecraft.map(r => toScene(r[1], r[2], r[3]));
+  const geometry = () => new THREE.BufferGeometry().setFromPoints(points);
+  pastLine = new THREE.Line(geometry(), new THREE.LineBasicMaterial({ color: 0x62ddff }));
+  futureLine = new THREE.Line(geometry(), new THREE.LineDashedMaterial({ color: 0x8899bb, dashSize: 4, gapSize: 3 }));
+  futureLine.computeLineDistances();
+  pastLine.frustumCulled = futureLine.frustumCulled = false;
+  scene.add(pastLine, futureLine);
+  tripSlider.max = trip.spacecraft.length - 1;
+  document.querySelector("#tripBox").hidden = false;
+  drawTrip(nowIndex());
+}
+
+function nowIndex() {
+  const jd = Date.now() / 86400000 + 2440587.5;
+  const i = trip.spacecraft.findIndex(r => r[0] >= jd);
+  return i < 0 ? trip.spacecraft.length - 1 : i;
+}
+
+function drawTrip(i) {
+  tripSlider.value = i;
+  pastLine.geometry.setDrawRange(0, i + 1);
+  futureLine.geometry.setDrawRange(i, trip.spacecraft.length - i);
+}
+
+function showTrip(i) {
+  tripIndex = i;
+  drawTrip(i);
+  const date = new Date((trip.spacecraft[i][0] - 2440587.5) * 86400000);
+  document.querySelector("#tripDate").textContent = date.toLocaleDateString("pl-PL", { dateStyle: "long" });
+}
+
+function stopTrip() {
+  clearInterval(tripTimer);
+  tripTimer = null;
+  tripPlay.textContent = "▶ Odtwórz";
+}
+
+tripSlider.addEventListener("input", () => { stopTrip(); showTrip(Number(tripSlider.value)); });
+tripPlay.addEventListener("click", () => {
+  if (tripTimer) return stopTrip();
+  let i = Number(tripSlider.value);
+  if (i >= Number(tripSlider.max)) i = 0;
+  tripPlay.textContent = "⏸ Pauza";
+  tripTimer = setInterval(() => {
+    showTrip(i);
+    if (i++ >= Number(tripSlider.max)) stopTrip();
+  }, 60);
+});
+document.querySelector("#tripNow").addEventListener("click", () => {
+  stopTrip();
+  tripIndex = null;
+  drawTrip(nowIndex());
+  document.querySelector("#tripDate").textContent = "Teraz";
+});
+
+function applyTrip() {
+  for (const [name, rows] of Object.entries(trip)) {
+    const object = name === "spacecraft" ? spacecraftObject :
+      planetObjects.get(name.charAt(0).toUpperCase() + name.slice(1));
+    const r = rows[tripIndex];
+    if (object && r) object.position.copy(toScene(r[1], r[2], r[3]));
+  }
+  updateMarkerLine();
+}
+
 function updateFromEphemeris(data) {
+  setupTrip(data);
   if (!data.planets || !data.spacecraft) {
     throw new Error("W pliku brakuje danych planet lub sondy.");
   }
@@ -1794,6 +1880,8 @@ function animate() {
       updateMarkerLine();
     }
   }
+
+  if (tripIndex !== null) applyTrip();
 
   sun.rotation.y +=
     visualSeconds * Math.PI * 2 / (25 * 86400);
