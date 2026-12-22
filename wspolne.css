@@ -67,3 +67,36 @@
 .comment-status{min-height:1.5em;color:#b9d8ff}
 .comment-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:600px){.comments-area{padding:16px;margin:18px 12px}.comments-area button{width:100%}}
+
+/* Czytaj też – linki do podobnych artykułów, nad stopką.
+   !important, bo każdy artykuł ma własne style h2/li/a, które inaczej by tu przeciekały. */
+nav.ab-czytaj {
+  display: block;
+  max-width: 900px;
+  margin: 30px auto 10px;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  background: rgba(13, 31, 57, 0.92);
+  border: 1px solid #2f5f8f;
+  border-radius: 14px;
+  color: #c9d8ee;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  text-align: left;
+}
+nav.ab-czytaj h2 {
+  margin: 0 0 10px !important; padding: 0 !important; border: 0 !important;
+  background: none !important; font-size: 19px !important; line-height: 1.3 !important;
+  color: #9bcfff !important; text-align: left !important;
+}
+nav.ab-czytaj ul { margin: 0 !important; padding: 0 0 0 20px !important; list-style: disc !important; text-align: left !important; }
+nav.ab-czytaj li { margin: 7px 0 !important; padding: 0 !important; line-height: 1.5 !important; font-size: 16px !important; color: #c9d8ee !important; background: none !important; border: 0 !important; }
+nav.ab-czytaj a {
+  display: inline !important; padding: 0 !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  color: #8ccaff !important; font-size: inherit !important; font-weight: bold !important; text-decoration: underline !important;
+}
+nav.ab-czytaj a:hover { color: #b9e1ff !important; }
+@media (max-width: 600px) {
+  nav.ab-czytaj { margin: 20px 12px 10px; padding: 14px 16px; }
+}
