@@ -1258,6 +1258,23 @@
   <!-- KARUZELA NAJNOWSZYCH ARTYKUŁÓW -->
   <script>
     (function () {
+      // Widoczna data dodania na każdym kafelku (z atrybutu data-date)
+      var m = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+      document.querySelectorAll(".article-card[data-date]").forEach(function (card) {
+        var p = card.dataset.date.split("-"), h = card.querySelector("h2");
+        if (p.length !== 3 || !h) return;
+        var el = document.createElement("p"), t = document.createElement("time");
+        t.dateTime = card.dataset.date;
+        t.textContent = Number(p[2]) + " " + m[p[1] - 1] + " " + p[0];
+        el.style.cssText = "display:inline-block;margin:0 0 10px;padding:4px 12px;border:1px solid #42a5f5;border-radius:20px;background:#172d48;color:#e5efff;font-size:14px";
+        el.append("📅 Dodano: ", t);
+        h.insertAdjacentElement("afterend", el);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
       var PER_PAGE = 4;
       var AUTO_MS = 8000;
 
