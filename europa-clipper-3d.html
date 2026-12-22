@@ -496,6 +496,15 @@ button:focus-visible {
 
   <div class="separator"></div>
 
+  <h3 class="section-title">Do Jowisza</h3>
+  <div class="metric">
+    <strong id="countdown">—</strong>
+    <progress id="journey" max="100" value="0" aria-label="Upływ czasu podróży do Jowisza" style="width:100%;margin-top:8px;accent-color:#62ddff"></progress>
+    <span id="journeyText"></span>
+  </div>
+
+  <div class="separator"></div>
+
   <h3 class="section-title">Dane sondy</h3>
 
   <div class="data-grid">
@@ -515,6 +524,11 @@ button:focus-visible {
       <span>Położenie sondy</span>
       <strong id="spacecraftPosition">—</strong>
     </div>
+  </div>
+
+  <div class="metric" style="margin-top:9px">
+    <span>Sygnał radiowy z Ziemi do sondy leci</span>
+    <strong id="signalTime">—</strong>
   </div>
 
   <div id="dataMessage"></div>
@@ -1351,7 +1365,8 @@ function distance(a, b) {
 
 function fmtAU(value) {
   return Number.isFinite(value)
-    ? value.toFixed(3) + " AU"
+    ? Math.round(value * 149.5979).toLocaleString("pl-PL") + " mln km (" +
+      value.toFixed(2).replace(".", ",") + " au)"
     : "—";
 }
 
@@ -1474,6 +1489,23 @@ function updateMissionTimeline() {
 
 updateMissionTimeline();
 
+// Odliczanie do Jowisza (planowany termin: kwiecień 2030, liczone od 1 kwietnia).
+function updateCountdown() {
+  const start = Date.parse("2024-10-14T00:00:00Z");
+  const end = Date.parse("2030-04-01T00:00:00Z");
+  const now = Date.now();
+  const percent = Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
+  const days = Math.ceil((end - now) / 86400000);
+
+  document.querySelector("#countdown").textContent =
+    days > 0 ? `Jeszcze około ${days.toLocaleString("pl-PL")} dni` : "Planowany termin przybycia już minął";
+  document.querySelector("#journey").value = percent;
+  document.querySelector("#journeyText").textContent =
+    `Minęło ${Math.floor(percent)}% czasu podróży (to czas, nie przebyta droga).`;
+}
+
+updateCountdown();
+
 // ======================================================
 // PANEL WYBRANEGO OBIEKTU
 // ======================================================
@@ -1543,6 +1575,11 @@ function updateFromEphemeris(data) {
 
   document.querySelector("#earthDistance").textContent =
     fmtAU(earthAU);
+
+  // Światło (i fale radiowe) pokonuje 1 au w ok. 499 sekund.
+  const sec = Math.round(earthAU * 499.005);
+  document.querySelector("#signalTime").textContent =
+    Number.isFinite(sec) ? `${Math.floor(sec / 60)} min ${sec % 60} s` : "—";
 
   document.querySelector("#speed").textContent =
     fmtSpeed(p);
