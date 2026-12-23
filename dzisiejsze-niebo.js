@@ -37,6 +37,23 @@
     return p;
   }
 
+  // Obiekty nad nami dziś wieczorem i w nocy, niezależnie od chmur.
+  function obiekty(d) {
+    const m = d.getMonth(), dzien = d.getFullYear() * 10000 + (m + 1) * 100 + d.getDate();
+    const sezon = [
+      [["Orion", "Trzy gwiazdy w pasie, a pod nimi Wielka Mgławica (M42)."], ["Syriusz", "Najjaśniejsza gwiazda nocnego nieba, nisko na południu."], ["Plejady", "Mała gromada gwiazd w Byku, piękna w lornetce."], ["Betelgeza", "Czerwonawy olbrzym w Orionie."]],
+      [["Lew i Regulus", "Gwiazdozbiór z „sierpem” gwiazd."], ["Arktur", "Jasna, pomarańczowa gwiazda w Wolarzu."], ["Żłóbek (M44)", "Gromada gwiazd w Raku, najlepiej przez lornetkę."]],
+      [["Wega, Deneb i Altair", "Tworzą Trójkąt Letni."], ["Droga Mleczna", "Widoczna z dala od miejskich świateł."], ["M13", "Gromada kulista w Herkulesie, potrzebna lornetka."]],
+      [["Kwadrat Pegaza", "Duży czworokąt, dobry punkt orientacyjny."], ["Galaktyka Andromedy (M31)", "Mglista plamka w ciemnym miejscu."], ["Kasjopeja", "Gwiazdy w kształcie litery W."]]
+    ][Math.floor(((m + 1) % 12) / 3)];
+    const lista = sezon.concat([["Wielki Wóz i Gwiazda Polarna", "Widoczne z Polski przez cały rok. Gwiazda Polarna wskazuje północ."]]);
+    if (dzien >= 20261201 && dzien <= 20270331) {
+      lista.push(["Jowisz", "Bardzo jasny, przez lornetkę widać jego największe księżyce."], ["Saturn", "Wieczorem po zachodniej stronie nieba. Pierścienie zobaczysz w teleskopie."], ["Mars", "Pomarańczowy punkt, najlepiej późnym wieczorem i w nocy."]);
+    }
+    return '<h3>🔭 Co jest dziś na niebie?</h3><p>Te obiekty są tam także wtedy, gdy zasłaniają je chmury. Wróć do nich przy lepszej pogodzie.</p><ul>' +
+      lista.map(o => "<li><strong>" + o[0] + "</strong>: " + o[1] + "</li>").join("") + "</ul>";
+  }
+
   const kafel = (nazwa, wartosc) => '<div style="background:#ffffff12;border-radius:10px;padding:10px">' + nazwa + '<br><strong style="font-size:22px">' + wartosc + "</strong></div>";
 
   async function odswiez() {
@@ -56,9 +73,9 @@
         kafel("💨 Wiatr", Math.round(c.wind_speed_10m) + " km/h") + kafel("🌙 Księżyc (" + ks.nazwa + ")", ks.jasnosc + "%") +
         kafel("🌇 Zachód Słońca", j.daily.sunset[0].slice(11, 16)) + kafel("🔭 Warunki teraz", warunki) + "</div>" +
         "<strong>Co dziś obserwować?</strong><ul>" + porady(wieczor, c.precipitation, ks, teraz).map(t => "<li>" + t + "</li>").join("") + "</ul>" +
-        '<small>Aktualizacja: ' + teraz.toLocaleString("pl-PL") + ' · Pogoda: <a style="color:#80c4ff" href="https://open-meteo.com/">Open-Meteo</a></small>';
+        obiekty(teraz) + '<small>Aktualizacja: ' + teraz.toLocaleString("pl-PL") + ' · Pogoda: <a style="color:#80c4ff" href="https://open-meteo.com/">Open-Meteo</a></small>';
     } catch (e) {
-      out.textContent = "Nie udało się pobrać pogody. Spróbujemy ponownie za kilka minut.";
+      out.innerHTML = "<p>Nie udało się pobrać pogody. Spróbujemy ponownie za kilka minut.</p>" + obiekty(new Date());
     }
   }
 
