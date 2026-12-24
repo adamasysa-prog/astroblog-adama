@@ -29,9 +29,7 @@
     p.push(ks.jasnosc > 60 ? "Księżyc świeci mocno: obejrzyj go przez lornetkę. Słabe mgławice będą trudniejsze."
       : "Księżyc nie przeszkadza zbyt mocno: spróbuj dojrzeć Plejady i Wielką Mgławicę w Andromedzie.");
     const mies = d.getMonth();
-    p.push(["Zimą szukaj Oriona, Syriusza i Plejad.", "Wiosną szukaj Lwa i Arktura.", "Latem szukaj Trójkąta Letniego i Drogi Mlecznej.", "Jesienią szukaj Kwadratu Pegaza i Andromedy."][Math.floor(((mies + 1) % 12) / 3)]);
     const dzien = d.getFullYear() * 10000 + (mies + 1) * 100 + d.getDate();
-    if (dzien >= 20261201 && dzien <= 20270331) p.push("Planety: jasny Jowisz wieczorem i w nocy, Saturn wieczorem.");
     [[20261228, 20270102, "Zbliżają się Kwadrantydy (noc 3/4 stycznia)."], [20270103, 20270104, "☄️ Kwadrantydy! Maksimum w nocy z 3 na 4 stycznia."], [20270809, 20270814, "☄️ Czas na Perseidy!"], [20270802, 20270802, "Zaćmienie Słońca! Patrz tylko przez certyfikowane okulary do zaćmień."]]
       .forEach(w => { if (dzien >= w[0] && dzien <= w[1]) p.unshift(w[2]); });
     return p;
@@ -50,6 +48,7 @@
     if (dzien >= 20261201 && dzien <= 20270331) {
       lista.push(["Jowisz", "Bardzo jasny, przez lornetkę widać jego największe księżyce."], ["Saturn", "Wieczorem po zachodniej stronie nieba. Pierścienie zobaczysz w teleskopie."], ["Mars", "Pomarańczowy punkt, najlepiej późnym wieczorem i w nocy."]);
     }
+    if (dzien >= 20261201 && dzien <= 20270228) lista.push(["Wenus", "Bardzo jasna „gwiazda poranna”, przed wschodem Słońca na południowym wschodzie."]);
     return '<h3>🔭 Co jest dziś na niebie?</h3><p>Te obiekty są tam także wtedy, gdy zasłaniają je chmury. Wróć do nich przy lepszej pogodzie.</p><ul>' +
       lista.map(o => "<li><strong>" + o[0] + "</strong>: " + o[1] + "</li>").join("") + "</ul>";
   }
@@ -66,13 +65,13 @@
       if (wybrane !== miasto) return;
       const c = j.current, teraz = new Date(), ks = ksiezyc(teraz);
       const wieczor = j.hourly.cloud_cover[21];
-      const warunki = c.precipitation > 0 || c.cloud_cover > 75 ? "słabe" : c.cloud_cover > 35 ? "średnie" : "dobre";
+      const warunki = wieczor > 75 ? "słabe" : wieczor > 35 || ks.jasnosc > 60 ? "średnie" : "dobre";
       out.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0">' +
         kafel("🌡️ Temperatura", Math.round(c.temperature_2m) + " °C") + kafel("💧 Wilgotność", c.relative_humidity_2m + "%") +
         kafel("☁️ Chmury teraz", c.cloud_cover + "%") + kafel("🕘 Chmury ok. 21:00", wieczor + "%") +
         kafel("💨 Wiatr", Math.round(c.wind_speed_10m) + " km/h") + kafel("🌙 Księżyc (" + ks.nazwa + ")", ks.jasnosc + "%") +
-        kafel("🌇 Zachód Słońca", j.daily.sunset[0].slice(11, 16)) + kafel("🔭 Warunki teraz", warunki) + "</div>" +
-        "<strong>Co dziś obserwować?</strong><ul>" + porady(wieczor, c.precipitation, ks, teraz).map(t => "<li>" + t + "</li>").join("") + "</ul>" +
+        kafel("🌇 Zachód Słońca", j.daily.sunset[0].slice(11, 16)) + kafel("🔭 Ocena na ok. 21:00", warunki) + "</div>" +
+        "<strong>Co dziś obserwować?</strong><ul>" + porady(wieczor, 0, ks, teraz).map(t => "<li>" + t + "</li>").join("") + "</ul>" +
         obiekty(teraz) + '<small>Aktualizacja: ' + teraz.toLocaleString("pl-PL") + ' · Pogoda: <a style="color:#80c4ff" href="https://open-meteo.com/">Open-Meteo</a></small>';
     } catch (e) {
       out.innerHTML = "<p>Nie udało się pobrać pogody. Spróbujemy ponownie za kilka minut.</p>" + obiekty(new Date());
