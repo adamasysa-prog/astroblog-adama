@@ -65,13 +65,19 @@
       if (wybrane !== miasto) return;
       const c = j.current, teraz = new Date(), ks = ksiezyc(teraz);
       const wieczor = j.hourly.cloud_cover[21];
-      const warunki = wieczor > 75 ? "słabe" : wieczor > 35 || ks.jasnosc > 60 ? "średnie" : "dobre";
+      const opad = Number(c.precipitation ?? 0);
+      const warunki = opad > 0 || wieczor > 75
+        ? "słabe"
+        : wieczor > 35 || ks.jasnosc > 60
+          ? "średnie"
+          : "dobre";
       out.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0">' +
         kafel("🌡️ Temperatura", Math.round(c.temperature_2m) + " °C") + kafel("💧 Wilgotność", c.relative_humidity_2m + "%") +
         kafel("☁️ Chmury teraz", c.cloud_cover + "%") + kafel("🕘 Chmury ok. 21:00", wieczor + "%") +
+        kafel("🌧️ Opad teraz", opad + " mm") +
         kafel("💨 Wiatr", Math.round(c.wind_speed_10m) + " km/h") + kafel("🌙 Księżyc (" + ks.nazwa + ")", ks.jasnosc + "%") +
         kafel("🌇 Zachód Słońca", j.daily.sunset[0].slice(11, 16)) + kafel("🔭 Ocena na ok. 21:00", warunki) + "</div>" +
-        "<strong>Co dziś obserwować?</strong><ul>" + porady(wieczor, 0, ks, teraz).map(t => "<li>" + t + "</li>").join("") + "</ul>" +
+        "<strong>Co dziś obserwować?</strong><ul>" + porady(wieczor, opad, ks, teraz).map(t => "<li>" + t + "</li>").join("") + "</ul>" +
         obiekty(teraz) + '<small>Aktualizacja: ' + teraz.toLocaleString("pl-PL") + ' · Pogoda: <a style="color:#80c4ff" href="https://open-meteo.com/">Open-Meteo</a></small>';
     } catch (e) {
       out.innerHTML = "<p>Nie udało się pobrać pogody. Spróbujemy ponownie za kilka minut.</p>" + obiekty(new Date());
