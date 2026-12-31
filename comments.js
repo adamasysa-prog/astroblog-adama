@@ -47,13 +47,16 @@
     container.textContent = "Ładowanie komentarzy…";
 
     try {
-      const { data, error } = await client
+      const pobierz = pola => client
         .from("comments")
-        .select("nickname, body, created_at")
+        .select(pola)
         .eq("article_slug", slug)
         .eq("status", "approved")
         .order("created_at", { ascending: false })
         .limit(100);
+
+      let { data, error } = await pobierz("nickname, body, created_at, badge");
+      if (error) ({ data, error } = await pobierz("nickname, body, created_at"));
 
       if (error) {
         console.error("Błąd pobierania komentarzy:", error);
@@ -76,7 +79,7 @@
         const meta = document.createElement("div");
         meta.className = "comment-meta";
         meta.textContent =
-          esc(item.nickname) + " · " + formatDate(item.created_at);
+          esc(item.nickname) + (item.badge ? " " + item.badge : "") + " · " + formatDate(item.created_at);
 
         const body = document.createElement("p");
         body.textContent = esc(item.body);
@@ -141,7 +144,8 @@
           nickname,
           body,
           article_slug: slug,
-          status: "pending"
+          status: "pending",
+          ...(localStorage.getItem("nr-token") ? { player_token: localStorage.getItem("nr-token") } : {})
         });
 
         if (error) {

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odliczanie do 2027 — Astroblog Adama</title>
+<style>body{margin:0;background:#050b14;color:#eef;font:17px system-ui,sans-serif;text-align:center}main{max-width:640px;margin:auto;padding:14px}a{color:#80c4ff}
+section{background:#0d1f36;border:1px solid #2580cc;border-radius:14px;padding:16px;margin:16px 0}#czas{font-size:clamp(32px,10vw,64px);font-weight:700;font-variant-numeric:tabular-nums}
+input,button{font:inherit;padding:9px;border-radius:8px;border:1px solid #42a5f5;background:#12304f;color:#fff;margin:4px}button:disabled{opacity:.4}li{text-align:left}</style></head><body><main>
+<p><a href="index.html">← Strona główna</a></p>
+<section id="odliczanie"><h1>🎆 Do 2027 roku zostało</h1><div id="czas"></div></section>
+<section><div id="konto"><p>Wpisz pseudonim (nie prawdziwe nazwisko):</p><input id="nick" maxlength="24"><button id="start">Gram</button></div><p id="info" role="status"></p></section>
+<section id="gra" hidden><h2>🧩 Łamigłówka</h2><p id="pytanie"></p><div id="odp"><input id="a" autocomplete="off"><button id="ok">Sprawdź</button><button id="dalej">Inna</button></div></section>
+<section id="sklep" hidden><h2>🏅 Odznaki członkostwa</h2><div id="odznaki"></div></section>
+<section><h2>🏆 Ranking</h2><ol id="ranking"></ol></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id), KONIEC=Date.parse("2027-01-01T00:00:00+01:00");
+function zegar(){
+  const r=KONIEC-Date.now();
+  if(r<=-60000){$("odliczanie").hidden=true;$("gra").hidden=true;return}
+  if(r<=0){$("odliczanie").innerHTML="<h1>🎉 Szczęśliwego Nowego Roku! 🎆</h1>";$("gra").hidden=true;return}
+  const s=Math.ceil(r/1000);
+  $("czas").textContent=[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");
+}
+zegar();setInterval(zegar,250);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let t=null,zadania=[],i=0;
+try{t=localStorage.getItem("nr-token")}catch(e){}
+async function rpc(n,a){const{data,error}=await db.rpc(n,a);if(error){$("info").textContent=error.code==="23505"?"Ten pseudonim jest zajęty.":"Błąd połączenia z bazą.";throw error}return data}
+function pytanie(){const z=zadania[i%zadania.length];$("pytanie").textContent=z?z.question:"Wszystko rozwiązane! 🌟";$("odp").hidden=!z;$("a").value=""}
+async function odswiez(){
+  const lista=await rpc("nr_ranking");
+  $("ranking").replaceChildren(...lista.map(g=>{const li=document.createElement("li");li.textContent=g.nickname+" — "+g.points+" pkt "+(g.badge||"");return li}));
+  if(!t)return;
+  const ja=await rpc("nr_me",{t});
+  if(!ja){t=null;return}
+  $("konto").hidden=true;$("sklep").hidden=false;
+  $("info").textContent=ja.nickname+" "+(ja.badge||"")+" · zdobyte punkty: "+ja.points+" · do wydania: "+ja.wallet;
+  $("odznaki").replaceChildren(...[["🌙 Obserwator",2],["🪐 Odkrywca",4],["⭐ Astronom",6]].map(([n,c],k)=>{
+    const b=document.createElement("button");b.textContent=n+" — "+c+" pkt";b.disabled=ja.tier>k||ja.wallet<c;
+    b.onclick=async()=>{b.disabled=true;await rpc("nr_buy",{t,lvl:k+1});odswiez()};return b}));
+  if(Date.now()<KONIEC){zadania=await rpc("nr_puzzles",{t});$("gra").hidden=false;pytanie()}
+}
+$("start").onclick=async()=>{const nick=$("nick").value.trim();if(nick.length<2)return;t=await rpc("nr_join",{nick});try{localStorage.setItem("nr-token",t)}catch(e){}odswiez()};
+$("ok").onclick=async()=>{if(await rpc("nr_answer",{t,p:zadania[i%zadania.length].id,a:$("a").value}))odswiez();else $("info").textContent="To nie to, spróbuj jeszcze raz."};
+$("dalej").onclick=()=>{i++;pytanie()};
+odswiez();
+</script></body></html>
