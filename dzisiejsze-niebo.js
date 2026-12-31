@@ -9,13 +9,19 @@
   try { const m = localStorage.getItem("niebo-miasto"); if (miasta[m]) miasto = m; } catch (e) {}
   try { const g = localStorage.getItem("niebo-godzina"); if (godziny.includes(g)) godzina = g; } catch (e) {}
 
-  box.style.cssText = "max-width:900px;margin:25px auto;padding:22px;border:1px solid #42a5f5;border-radius:16px;background:linear-gradient(150deg,#0f2440,#1b1740);color:#e5efff;text-align:left";
-  box.innerHTML = '<h2 style="margin:0 0 10px;color:#80c4ff">🌌 Dzisiejsze niebo</h2>' +
-    '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' +
+  box.style.cssText = "margin:0 0 25px;padding:14px;border:1px solid #42a5f5;border-radius:16px;background:linear-gradient(150deg,#0f2440,#1b1740);color:#e5efff;text-align:left";
+  box.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' +
     '<label>Miejscowość: <select id="niebo-miasto" style="padding:6px;border-radius:6px">' + Object.keys(miasta).map(m => "<option>" + m + "</option>").join("") + "</select></label>" +
     '<label>Godzina prognozy: <select id="niebo-godzina" style="padding:6px;border-radius:6px">' + godziny.map(g => '<option value="' + g + '">' + g + ":00</option>").join("") + "</select></label>" +
     '<button id="niebo-odswiez" type="button" style="padding:7px 12px;border:1px solid #42a5f5;border-radius:6px;background:#2580cc;color:#fff;cursor:pointer">Odśwież pogodę</button>' +
     "</div>" +
+    '<h3 style="color:#80c4ff;margin:18px 0 8px">🛰️ Mapa chmur na żywo</h3>' +
+    '<div id="mapa-przyciski" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+    [["clouds", "☁️ Chmury"], ["radar", "📡 Radar"], ["rain", "🌧️ Deszcz"], ["polska", "🇵🇱 Cała Polska"]]
+      .map(p => '<button type="button" data-mapa="' + p[0] + '" style="padding:9px 14px;border:1px solid #42a5f5;border-radius:8px;background:#12304f;color:#fff;cursor:pointer;font-size:15px">' + p[1] + "</button>").join("") +
+    "</div>" +
+    '<iframe id="mapa-windy" title="Mapa chmur i opadów (Windy.com)" allowfullscreen style="display:block;width:100%;height:75vh;min-height:460px;max-height:800px;border:1px solid #42a5f5;border-radius:12px;background:#050b14"></iframe>' +
+    '<small style="display:block;color:#a9bfd8">Przeciągaj mapę i przybliżaj ją. Przycisk odtwarzania na dole pokazuje, jak zmienia się pogoda. Chmury i deszcz to prognoza, radar pokazuje opady, nie chmury. Mapa: <a style="color:#80c4ff" href="https://www.windy.com/" target="_blank" rel="noopener">Windy.com</a></small>' +
     '<div id="niebo-wynik" aria-live="polite">Ładowanie pogody…</div>';
   const selectMiasto = box.querySelector("#niebo-miasto");
   const selectGodzina = box.querySelector("#niebo-godzina");
@@ -23,6 +29,29 @@
   const out = box.querySelector("#niebo-wynik");
   selectMiasto.value = miasto;
   selectGodzina.value = godzina;
+
+  const mapa = box.querySelector("#mapa-windy");
+  const przyciskiMapy = box.querySelectorAll("[data-mapa]");
+  let warstwa = "clouds";
+  let calaPolska = true;
+
+  function pokazMape() {
+    const [lat, lon] = calaPolska ? [52.0, 19.3] : miasta[miasto];
+    mapa.src = "https://embed.windy.com/embed2.html?lat=" + lat + "&lon=" + lon +
+      "&detailLat=" + miasta[miasto][0] + "&detailLon=" + miasta[miasto][1] +
+      "&zoom=" + (calaPolska ? 6 : 8) + "&level=surface&overlay=" + warstwa +
+      "&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1";
+    przyciskiMapy.forEach(b => {
+      if (b.dataset.mapa !== "polska") b.style.background = b.dataset.mapa === warstwa ? "#2580cc" : "#12304f";
+    });
+  }
+
+  przyciskiMapy.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.mapa === "polska") calaPolska = true;
+    else warstwa = b.dataset.mapa;
+    pokazMape();
+  }));
+  pokazMape();
 
   function ksiezyc(d) {
     const okres = 29.530588853;
@@ -32,13 +61,18 @@
     return { jasnosc, nazwa };
   }
 
+  // 0 = zima, 1 = wiosna, 2 = lato, 3 = jesień
+  const poraRoku = d => Math.floor(((d.getMonth() + 1) % 12) / 3);
+
   function porady(chmury, opad, prawdopodobienstwoOpadu, ks, d) {
     const p = [];
     if (opad > 0 || prawdopodobienstwoOpadu >= 50 || chmury > 75) p.push("W wybranej godzinie niebo może być zasłonięte lub mokre. To dobry wieczór na artykuł lub quiz.");
     else if (chmury > 35) p.push("Szukaj przerw w chmurach: najłatwiej dojrzysz Księżyc i jasne planety.");
     else p.push("Zapowiada się niezłe niebo. Daj oczom 20 minut na przyzwyczajenie się do ciemności.");
-    p.push(ks.jasnosc > 60 ? "Księżyc świeci mocno: obejrzyj go przez lornetkę. Słabe mgławice będą trudniejsze."
-      : "Księżyc nie przeszkadza zbyt mocno: spróbuj dojrzeć Plejady i Wielką Mgławicę w Andromedzie.");
+    const pogodnie = opad === 0 && prawdopodobienstwoOpadu < 50 && chmury <= 75;
+    const cele = ["Plejady i Wielką Mgławicę w Orionie (M42)", "gromadę Żłóbek (M44) w Raku", "gromadę M13 w Herkulesie", "Galaktykę Andromedy (M31)"][poraRoku(d)];
+    if (pogodnie) p.push(ks.jasnosc > 60 ? "Księżyc jest jasny, więc słabe mgławice i galaktyki będą trudniejsze do zobaczenia."
+      : "Księżyc nie przeszkadza zbyt mocno: spróbuj dojrzeć " + cele + " przez lornetkę.");
     const mies = d.getMonth();
     const dzien = d.getFullYear() * 10000 + (mies + 1) * 100 + d.getDate();
     [[20261228, 20270102, "Zbliżają się Kwadrantydy (noc 3/4 stycznia)."], [20270103, 20270104, "☄️ Kwadrantydy! Maksimum w nocy z 3 na 4 stycznia."], [20270809, 20270814, "☄️ Czas na Perseidy!"], [20270802, 20270802, "Zaćmienie Słońca! Patrz tylko przez certyfikowane okulary do zaćmień."]]
@@ -54,11 +88,12 @@
       [["Lew i Regulus", "Gwiazdozbiór z „sierpem” gwiazd."], ["Arktur", "Jasna, pomarańczowa gwiazda w Wolarzu."], ["Żłóbek (M44)", "Gromada gwiazd w Raku, najlepiej przez lornetkę."]],
       [["Wega, Deneb i Altair", "Tworzą Trójkąt Letni."], ["Droga Mleczna", "Widoczna z dala od miejskich świateł."], ["M13", "Gromada kulista w Herkulesie, potrzebna lornetka."]],
       [["Kwadrat Pegaza", "Duży czworokąt, dobry punkt orientacyjny."], ["Galaktyka Andromedy (M31)", "Mglista plamka w ciemnym miejscu."], ["Kasjopeja", "Gwiazdy w kształcie litery W."]]
-    ][Math.floor(((m + 1) % 12) / 3)];
+    ][poraRoku(d)];
     const lista = sezon.concat([["Wielki Wóz i Gwiazda Polarna", "Widoczne z Polski przez cały rok. Gwiazda Polarna wskazuje północ."]]);
     if (dzien >= 20261201 && dzien <= 20270331) {
-      lista.push(["Jowisz", "Bardzo jasny, przez lornetkę widać jego największe księżyce."], ["Saturn", "Wieczorem po zachodniej stronie nieba. Pierścienie zobaczysz w teleskopie."], ["Mars", "Pomarańczowy punkt, najlepiej późnym wieczorem i w nocy."]);
+      lista.push(["Jowisz", "Bardzo jasny, przez lornetkę widać jego największe księżyce."], ["Mars", "Pomarańczowy punkt, najlepiej późnym wieczorem i w nocy."]);
     }
+    if (dzien >= 20261201 && dzien <= 20270228) lista.push(["Saturn", "Wieczorem po zachodniej stronie nieba. Pierścienie zobaczysz w teleskopie."]);
     if (dzien >= 20261201 && dzien <= 20270228) lista.push(["Wenus", "Bardzo jasna „gwiazda poranna”, przed wschodem Słońca na południowym wschodzie."]);
     return '<h3>🔭 Co jest dziś na niebie?</h3><p>Te obiekty są tam także wtedy, gdy zasłaniają je chmury. Wróć do nich przy lepszej pogodzie.</p><ul>' +
       lista.map(o => "<li><strong>" + o[0] + "</strong>: " + o[1] + "</li>").join("") + "</ul>";
@@ -72,7 +107,7 @@
     return Number.isFinite(wynik) ? wynik : domyslna;
   }
 
-  async function odswiez(wymus = false) {
+  async function odswiez() {
     const [lat, lon] = miasta[miasto];
     const wybraneMiasto = miasto;
     const wybranaGodzina = godzina;
@@ -81,7 +116,6 @@
     out.textContent = "Aktualizowanie prognozy…";
     try {
       const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
-        "&current=temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,precipitation" +
         "&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,cloud_cover,wind_speed_10m" +
         "&daily=sunset&timezone=Europe%2FWarsaw&forecast_days=1");
       if (!r.ok) throw new Error(r.status);
@@ -107,10 +141,6 @@
       }
       if (indeks < 0) throw new Error("Brak prognozy godzinowej");
 
-      const liczba = (wartosc, domyslna = 0) => {
-        const wynik = Number(wartosc);
-        return Number.isFinite(wynik) ? wynik : domyslna;
-      };
       const temperatura = liczba(j.hourly.temperature_2m[indeks]);
       const wilgotnosc = liczba(j.hourly.relative_humidity_2m[indeks]);
       const prawdopodobienstwoOpadu = liczba(j.hourly.precipitation_probability[indeks]);
@@ -122,7 +152,11 @@
         : chmury > 35 || ks.jasnosc > 60
           ? "średnie"
           : "dobre";
-      out.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0">' +
+      const godzinaTeraz = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", hourCycle: "h23" }).format(teraz));
+      const minela = godzinaTeraz > Number(wybranaGodzina)
+        ? "<p><em>Godzina " + wybranaGodzina + ":00 już dziś minęła. Wybierz późniejszą, jeśli jest na liście.</em></p>"
+        : "";
+      out.innerHTML = minela + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0">' +
         kafel("🌡️ Temperatura o " + wybranaGodzina + ":00", Math.round(temperatura) + " °C") +
         kafel("💧 Wilgotność o " + wybranaGodzina + ":00", wilgotnosc + "%") +
         kafel("☁️ Chmury o " + wybranaGodzina + ":00", chmury + "%") +
@@ -147,6 +181,8 @@
   selectMiasto.addEventListener("change", () => {
     miasto = selectMiasto.value;
     try { localStorage.setItem("niebo-miasto", miasto); } catch (e) {}
+    calaPolska = false;
+    pokazMape();
     odswiez();
   });
   selectGodzina.addEventListener("change", () => {
@@ -154,7 +190,7 @@
     try { localStorage.setItem("niebo-godzina", godzina); } catch (e) {}
     odswiez();
   });
-  przycisk.addEventListener("click", () => odswiez(true));
+  przycisk.addEventListener("click", () => odswiez());
   odswiez();
   setInterval(odswiez, 10 * 60 * 1000);
 })();
