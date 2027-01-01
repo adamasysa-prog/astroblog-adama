@@ -1,7 +1,7 @@
 /* Wspólny wygląd artykułów. Kolor tematu: --akcent ustawiany w każdej stronie. */
 body{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--akcent) 18%,#07111f),#07111f 650px) no-repeat #07111f}
 header{background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent) 0 0/170px 130px,radial-gradient(1px 1px at 90px 80px,#cfe3ff,transparent) 0 0/120px 150px,linear-gradient(160deg,#0b182b,color-mix(in srgb,var(--akcent) 30%,#0b182b));border-bottom:3px solid var(--akcent);padding:56px 20px}
-header h1{color:#fff;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 0 12px}
+header h1{color:#fff;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 auto 12px;max-width:1000px}
 main{font-size:18px}
 main h2{color:var(--akcent);border-bottom:1px solid color-mix(in srgb,var(--akcent) 35%,transparent);padding-bottom:6px;margin-top:40px;line-height:1.35}
 main h3{color:var(--akcent)}

@@ -160,7 +160,7 @@
         kafel("🌡️ Temperatura o " + wybranaGodzina + ":00", Math.round(temperatura) + " °C") +
         kafel("💧 Wilgotność o " + wybranaGodzina + ":00", wilgotnosc + "%") +
         kafel("☁️ Chmury o " + wybranaGodzina + ":00", chmury + "%") +
-        kafel("🌧️ Prawdopodobieństwo opadu", prawdopodobienstwoOpadu + "%") +
+        kafel("🌧️ Szansa opadu", prawdopodobienstwoOpadu + "%") +
         kafel("🌧️ Opad o " + wybranaGodzina + ":00", opad + " mm") +
         kafel("💨 Wiatr o " + wybranaGodzina + ":00", Math.round(wiatr) + " km/h") +
         kafel("🌙 Księżyc (" + ks.nazwa + ")", ks.jasnosc + "%") +
