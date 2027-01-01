@@ -163,6 +163,8 @@
       justify-content: center;
     }
 
+    .space-simulations .europa-sim-card { margin: 0; }
+
     .europa-sim-card {
       background: rgba(16, 35, 61, 0.96);
       border: 1px solid #48b9e8;
@@ -882,9 +884,11 @@
     <h1>🌌 ASTROBLOG ADAMA</h1>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
     <nav id="menu">
-      <a href="#kalendarze">📅 Archiwum kalendarzy</a>
-      <a href="#astro-quiz">Quiz astronomiczny</a>
+      <a href="uklad-sloneczny/index.html">🪐 Układ Słoneczny 3D</a>
       <a href="dzisiejsze-niebo.html">🌤️ Dzisiejsze niebo</a>
+      <a href="#kalendarze">📅 Kalendarze</a>
+      <a href="#astro-quiz">🧠 Quiz</a>
+      <a href="#onas">👨‍🚀 O mnie</a>
     </nav>
   </header>
 
@@ -981,6 +985,7 @@
         masywnych gwiazd. Naukowcy badają je, aby lepiej
         zrozumieć Wszechświat.
       </p>
+      <a href="czarne-dziury.html" class="article-button">Czytaj więcej o czarnych dziurach →</a>
     </article>
 
     <!-- DWIE ANIMACJE OBOK SIEBIE -->
@@ -1023,6 +1028,39 @@
 
     </div>
     <!-- KONIEC DWÓCH ANIMACJI -->
+
+    <section id="fazy-ksiezyca" class="article-card" data-date="2027-01-01">
+      <div class="article-card-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/FullMoon2010.jpg?width=900" alt="Księżyc w pełni" loading="lazy">
+      </div>
+      <small>Fot. Gregory H. Revera, CC BY-SA 3.0, Wikimedia Commons</small>
+      <h2>🌕 Fazy Księżyca 2027 – kiedy pełnia i nów?</h2>
+      <p>Wszystkie pełnie, nowie i kwadry 2027 roku w jednej tabeli, z godzinami w czasie polskim.</p>
+      <a href="fazy-ksiezyca-2027.html" class="article-button" data-quiz-source>
+        Sprawdź daty →
+      </a>
+    </section>
+    <section id="kalendarz-styczen" class="article-card" data-date="2026-12-28">
+      <div class="article-card-image">
+        <img src="kalendarz-styczen-2027.jpg" alt="Kalendarz astronomiczny Astroblogu Adama – styczeń 2027" loading="lazy">
+      </div>
+      <h2>📅 Kalendarz astronomiczny – styczeń 2027</h2>
+      <p>Kwadrantydy, fazy Księżyca, planety i zimowe gwiazdozbiory. Sprawdź, co zobaczysz w styczniu.</p>
+      <a href="kalendarz-styczen-2027.html" class="article-button">
+        Otwórz kalendarz →
+      </a>
+    </section>
+    <section id="misja-europa-clipper" class="article-card" data-date="2026-12-12">
+      <div class="article-card-image">
+        <img src="https://science.nasa.gov/wp-content/uploads/2024/06/europa-clipper-europa-flyby4-16x9-1.jpg?crop=1&amp;format=jpeg&amp;w=1024" alt="Artystyczna wizja sondy Europa Clipper nad Europą" loading="lazy">
+      </div>
+      <small>Ilustracja: NASA/JPL-Caltech</small>
+      <h2>🛰️ Europa Clipper – misja do lodowego księżyca Jowisza</h2>
+      <p>Czy pod lodem Europy kryje się ocean? Poznaj sondę NASA, która leci to sprawdzić.</p>
+      <a href="europa-clipper.html" class="article-button" data-quiz-source>
+        Czytaj artykuł o misji →
+      </a>
+    </section>
 
     <section id="betelgeza" class="article-card" data-date="2026-11-23">
       <div class="article-card-image">
@@ -1103,8 +1141,8 @@
 
     <section id="niebo-zima" class="article-card" data-date="2026-12-08">
       <div class="article-card-image">
-        <img src="https://cdn.astrobin.com/thumbs/Z7sVpA0Jr1cm_620x0_YU5xgF4r.jpg"
-             alt="Zimowa Droga Mleczna z obszarami mgławic" loading="lazy">
+        <img src="zimowe-niebo-mapa.jpg"
+             alt="Mapa zimowego nieba z Orionem, Bykiem, Bliźniętami i Wielkim Psem" loading="lazy">
       </div>
       <h2>❄️ Co można zobaczyć zimą na niebie?</h2>
       <p>
@@ -1116,7 +1154,7 @@
         Dowiedz się, jak odnaleźć najciekawsze gwiazdy
         i co warto obserwować podczas zimowych wieczorów.
       </p>
-      <a href="niebo-zima.html" class="article-button">
+      <a href="niebo-zima.html" class="article-button" data-quiz-source>
         Czytaj artykuł o zimowym niebie →
       </a>
     </section>
@@ -1149,8 +1187,8 @@
       </div>
       <h2>🌠 Geminidy 2026 – najsilniejszy rój meteorów roku</h2>
       <p>
-        W nocy z 13 na 14 grudnia na niebie pojawi się nawet kilkadziesiąt
-        spadających gwiazd na godzinę, a Księżyc prawie nie będzie przeszkadzał.
+        Maksimum 2026 już za nami, ale rój wraca co roku w grudniu.
+        Przygotuj się na następne Geminidy!
       </p>
       <p>
         Dowiedz się, skąd bierze się ten rój, jak odnaleźć radiant w Bliźniętach
@@ -1274,14 +1312,14 @@
       <h2>📅 Kalendarz Astronomiczny – Grudzień 2026</h2>
 
       <p>
-        Co ciekawego wydarzy się na grudniowym niebie?
+        Co ciekawego działo się na grudniowym niebie?
         Poznaj najważniejsze zjawiska astronomiczne,
         fazy Księżyca, roje meteorów i widoczność planet.
       </p>
 
       <p>
         Geminidy, Ursydy, przesilenie zimowe i wiele
-        innych ciekawostek czeka na odkrycie!
+        innych ciekawostek z ostatniego miesiąca 2026 roku.
       </p>
 
       <a href="kalendarz-astronomiczny.html" class="article-button">
@@ -1374,8 +1412,7 @@
       <h2>🧠 Wielki Quiz Astronomiczny</h2>
       <p class="quiz-intro">
         Sprawdź swoją wiedzę o kosmosie!
-        Pytania pochodzą z artykułów o teleskopach,
-        Betelgezie, komecie Halleya i Geminidach.
+        Pytania pochodzą z artykułów na tym blogu.
       </p>
       <p class="quiz-loading">
         Przygotowujemy kosmiczne pytania...
@@ -1431,6 +1468,19 @@
     </div>
   </section>
 
+  <!-- Link „Kalendarze” od razu rozwija archiwum -->
+  <script>
+    (function () {
+      var k = document.getElementById("kalendarze");
+      function otworz() { if (location.hash === "#kalendarze") { k.open = true; k.scrollIntoView(); } }
+      window.addEventListener("hashchange", otworz);
+      document.querySelectorAll('a[href="#kalendarze"]').forEach(function (a) {
+        a.addEventListener("click", function () { k.open = true; });
+      });
+      otworz();
+    })();
+  </script>
+
   <!-- KARUZELA NAJNOWSZYCH ARTYKUŁÓW -->
   <script>
     (function () {
@@ -1442,7 +1492,7 @@
         var el = document.createElement("p"), t = document.createElement("time");
         t.dateTime = card.dataset.date;
         t.textContent = Number(p[2]) + " " + m[p[1] - 1] + " " + p[0];
-        el.style.cssText = "display:inline-block;margin:0 0 10px;padding:4px 12px;border:1px solid #42a5f5;border-radius:20px;background:#172d48;color:#e5efff;font-size:14px";
+        el.style.cssText = "display:inline-block;align-self:flex-start;margin:0 0 10px;padding:4px 12px;border:1px solid #42a5f5;border-radius:20px;background:#172d48;color:#e5efff;font-size:14px";
         el.append("📅 Dodano: ", t);
         h.insertAdjacentElement("afterend", el);
       });
@@ -1577,7 +1627,7 @@
       if (!input || !results) return;
 
       var articles = Array.prototype.slice.call(
-        document.querySelectorAll(".article-card[data-date], main > article")
+        document.querySelectorAll(".article-card[data-date], .space-simulations > section")
       );
 
       function normalize(text) {
@@ -1678,7 +1728,7 @@
   <script src="quiz.js" defer></script>
 
   <footer>
-    <p>© 2026 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
+    <p>© 2026–2027 ASTROBLOG ADAMA | Kosmos jest fascynujący!</p>
     <p>Zdjęcia: NASA, ESA, APOD, AstroBin, Science Learning Hub i autorzy fotografii.</p>
   </footer>
 
