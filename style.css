@@ -21,7 +21,7 @@ header {
   position: relative;
   background:
     linear-gradient(rgba(3, 12, 30, .65), rgba(7, 20, 38, .96)),
-    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1800")
+    url("zdjecia/tlo-naglowek.jpg")
     center 45% / cover no-repeat;
   padding: 55px 22px 30px;
   text-align: center;
@@ -94,7 +94,7 @@ h3 {
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(3, 12, 32, .94), rgba(3, 12, 32, .48)),
-    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600")
+    url("zdjecia/tlo-powitanie.jpg")
     center / cover no-repeat;
   box-shadow: 0 10px 35px rgba(0, 0, 0, .35);
 }
@@ -244,7 +244,7 @@ article p {
 .solar-sim-card {
   background:
     linear-gradient(rgba(5, 18, 40, .88), rgba(5, 18, 40, .96)),
-    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1200")
+    url("zdjecia/tlo-animacja.jpg")
     center / cover;
   border: 1px solid #75c7ff;
   border-radius: 14px;
