@@ -1613,6 +1613,7 @@
 
       function goToHash() {
         var id = location.hash.replace("#", "");
+        if (!id) return; // bez # w adresie strona zostaje na górze
         var idx = cards.findIndex(function (c) { return c.id === id; });
         if (idx >= 0) {
           show(Math.floor(idx / PER_PAGE));
