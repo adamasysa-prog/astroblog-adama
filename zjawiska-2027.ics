@@ -1,0 +1,330 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Astroblog Adama//Zjawiska 2027//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Astroblog Adama: niebo 2027
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:kwadrantydy-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:🌠 Kwadrantydy: noc 3/4 stycznia
+DESCRIPTION:Najwięcej meteorów nad ranem\, ok. 4:25 4 stycznia. Jak pat
+ rzeć: https://astroblog.com.pl/kwadrantydy.html
+URL:https://astroblog.com.pl/kwadrantydy.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌠 Kwadrantydy: noc 3/4 stycznia
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0122-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:🌕 Pełnia Księżyca (13:17)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (13:17)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jowisz-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:🪐 Jowisz w opozycji
+DESCRIPTION:Świeci jasno przez całą noc. Jak go znaleźć: https://ast
+ roblog.com.pl/jowisz.html
+URL:https://astroblog.com.pl/jowisz.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🪐 Jowisz w opozycji
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mars-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:🔴 Mars w opozycji
+DESCRIPTION:Szukaj pomarańczowego punktu. Więcej: https://astroblog.com
+ .pl/niebo-2027.html
+URL:https://astroblog.com.pl/niebo-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔴 Mars w opozycji
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zacmienie-ksiezyca-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:🌘 Półcieniowe zaćmienie Księżyca: noc 20/21 lutego
+DESCRIPTION:Delikatne przyciemnienie tarczy. Więcej: https://astroblog.c
+ om.pl/niebo-2027.html
+URL:https://astroblog.com.pl/niebo-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌘 Półcieniowe zaćmienie Księżyca: noc 20/21 lutego
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0221-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:🌕 Pełnia Księżyca (00:24)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (00:24)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0322-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🌕 Pełnia Księżyca (11:44)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (11:44)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0421-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:🌕 Pełnia Księżyca (00:27)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (00:27)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0520-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:🌕 Pełnia Księżyca (12:59)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (12:59)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0619-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:🌕 Pełnia Księżyca (02:44)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (02:44)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0718-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:🌕 Pełnia Księżyca (17:45)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (17:45)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zacmienie-slonca-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:🌞 Częściowe zaćmienie Słońca w Polsce
+DESCRIPTION:Patrz tylko przez certyfikowane okulary do zaćmień (ISO 123
+ 12-2) i z dorosłym. Więcej: https://astroblog.com.pl/niebo-2027.html
+URL:https://astroblog.com.pl/niebo-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌞 Częściowe zaćmienie Słońca w Polsce
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:perseidy-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:🌠 Perseidy: noc 12/13 sierpnia
+DESCRIPTION:Najlepiej nad ranem\, po zachodzie Księżyca. Więcej: https
+ ://astroblog.com.pl/niebo-2027.html
+URL:https://astroblog.com.pl/niebo-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌠 Perseidy: noc 12/13 sierpnia
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0817-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:🌕 Pełnia Księżyca (09:29)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (09:29)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-0916-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:🌕 Pełnia Księżyca (01:03)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (01:03)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-1015-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:🌕 Pełnia Księżyca (15:47)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (15:47)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:saturn-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:🪐 Saturn w opozycji
+DESCRIPTION:Pierścienie zobaczysz przez teleskop. Więcej: https://astro
+ blog.com.pl/niebo-2027.html
+URL:https://astroblog.com.pl/niebo-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🪐 Saturn w opozycji
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-1114-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:🌕 Pełnia Księżyca (04:26)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (04:26)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pelnia-1213-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:🌕 Pełnia Księżyca (17:09)
+DESCRIPTION:Godzina w czasie polskim. Wszystkie fazy Księżyca: https://
+ astroblog.com.pl/fazy-ksiezyca-2027.html
+URL:https://astroblog.com.pl/fazy-ksiezyca-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌕 Pełnia Księżyca (17:09)
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:geminidy-2027@astroblog.com.pl
+DTSTAMP:20270101T120000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:🌠 Geminidy: noc 13/14 grudnia
+DESCRIPTION:Wypada pełnia\, więc widać będzie tylko jaśniejsze meteo
+ ry. Więcej: https://astroblog.com.pl/geminidy.html
+URL:https://astroblog.com.pl/geminidy.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌠 Geminidy: noc 13/14 grudnia
+TRIGGER:PT17H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

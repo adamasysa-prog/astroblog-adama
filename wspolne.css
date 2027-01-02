@@ -100,3 +100,33 @@ nav.ab-czytaj a:hover { color: #b9e1ff !important; }
 @media (max-width: 600px) {
   nav.ab-czytaj { margin: 20px 12px 10px; padding: 14px 16px; }
 }
+
+/* Przyciski „Udostępnij” i „Dodaj do kalendarza” */
+.ab-udostepnij, .ab-kalendarz {
+  box-sizing: border-box;
+  max-width: 900px;
+  margin: 26px auto;
+  padding: 18px 20px;
+  text-align: center;
+  color: #eaf2ff;
+  background: rgba(13, 31, 57, .96);
+  border: 1px solid #347fc2;
+  border-radius: 14px;
+  font: 16px/1.5 Arial, sans-serif;
+}
+.ab-udostepnij p, .ab-kalendarz p { margin: 0 0 10px; color: #eaf2ff; }
+.ab-kalendarz p.ab-drobne { margin: 10px 0 0; font-size: 13px; color: #a9bfd8; }
+.ab-udostepnij a, .ab-udostepnij button, .ab-kalendarz a.ab-guzik {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px 16px;
+  color: white;
+  background: #1f6fb5;
+  border: 0;
+  border-radius: 8px;
+  font: bold 15px/1.3 Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ab-udostepnij a:hover, .ab-udostepnij button:hover, .ab-kalendarz a.ab-guzik:hover { background: #2a86d6; }
+@media (max-width: 940px) { .ab-udostepnij, body > .ab-kalendarz { margin-left: 12px; margin-right: 12px; } }
